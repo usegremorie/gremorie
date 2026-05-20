@@ -93,7 +93,7 @@ import {
   PromptInputSubmitEvent,
   PromptInputTextarea,
   PromptInputToolbar,
-} from '@gremorie/ng-prompt-input';
+} from '@gremorie/prompt-input';
 
 @Component({
   selector: 'app-chat',

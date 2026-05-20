@@ -1,6 +1,7 @@
 @import 'tailwindcss';
-@import '../../gremorie-prompt-input/src/lib/theme.css';
+@import '../../gremorie-core/styles/theme.css';
 
+@source '../../gremorie-core/src/**/*.{ts,html}';
 @source '../../gremorie-prompt-input/src/**/*.{ts,html}';
 
 html,
