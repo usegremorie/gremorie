@@ -39,10 +39,12 @@ Every component must pass the full documentation checklist before being released
 ```
 gremorie/
 ├── packages/
-│   ├── docs/                       # Analog.js SSR site
+│   ├── docs/                       # Analog.js SSR site (gremorie.dev)
 │   ├── docs-e2e/                   # Playwright E2E
 │   ├── playground/                 # Angular demo app (visual smoke tests)
-│   └── gremorie-prompt-input/        # The library (Phase 1 in progress)
+│   ├── gremorie-core/                # @gremorie/core — tokens + cn() + Button primitive
+│   ├── gremorie-prompt-input/        # @gremorie/prompt-input — PromptInput family
+│   └── gremorie-cli/                 # @gremorie/cli — `npx gremorie init/add/list`
 ├── .github/workflows/
 │   └── ci.yml                      # lint • test • build (Nx affected)
 └── tsconfig.base.json              # path mappings
@@ -64,7 +66,9 @@ npm run serve:playground            # localhost:4200 — visual smoke test
 npm run serve:docs                  # localhost:4200 — Analog docs (SSR)
 
 # Library
-npm run build:lib                   # build @gremorie/ng-prompt-input
+npm run build:core                  # build @gremorie/core
+npm run build:lib                   # build @gremorie/prompt-input
+npx nx build gremorie-cli             # build @gremorie/cli (binary in packages/gremorie-cli/dist)
 npm run storybook                   # localhost:4400 — Storybook 10
 
 # Quality
