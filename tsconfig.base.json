@@ -19,6 +19,7 @@
     "customConditions": ["gremorie"],
     "paths": {
       "@gremorie/core": ["./packages/gremorie-core/src/index.ts"],
+      "@gremorie/attachments": ["./packages/gremorie-attachments/src/index.ts"],
       "@gremorie/prompt-input": ["./packages/gremorie-prompt-input/src/index.ts"]
     }
   }
