@@ -4,6 +4,7 @@
 @source '../../gremorie-core/src/**/*.{ts,html}';
 @source '../../gremorie-attachments/src/**/*.{ts,html}';
 @source '../../gremorie-prompt-input/src/**/*.{ts,html}';
+@source '../../gremorie-charts/src/**/*.{ts,html}';
 
 html,
 body {
