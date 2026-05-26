@@ -15,7 +15,7 @@ O gremorie ("shadcn para Angular, focado em AI") precisa de componentes de **cha
 
 **Own-the-code sobre primitivas D3** (`d3-scale`, `d3-shape`, `d3-array`, `d3-format`, `d3-time-format`, `d3-interpolate`), renderizando **SVG via templates Angular**. Escolhida sobre wrapper de ngx-charts (não suporta Angular 21; acopla a lib pública ao calendário de releases deles; theming SCSS próprio) e sobre wrapper de Unovis (runtime dep, quebra o "own the code", API de terceiros).
 
-Unovis entra **depois e opcional** (`@gremorie/charts-advanced`) só para viz exótica (sankey, network, mapas) e datasets de N alto (canvas).
+Unovis entra **depois e opcional** (`@gremorie/ng-charts-advanced`) só para viz exótica (sankey, network, mapas) e datasets de N alto (canvas).
 
 ### Por que não as alternativas
 - **ngx-charts (Swimlane):** em `24.x` suporta Angular 18/19, **não Angular 21**; histórico de atraso a cada versão. Acoplaria a compatibilidade da lib pública ao release deles. Theming SCSS próprio, atrito com tokens Tailwind. Não é "own the code".
@@ -27,18 +27,18 @@ Unovis entra **depois e opcional** (`@gremorie/charts-advanced`) só para viz ex
 Padrão **headless + styled** (o mesmo brain/helm do spartan-ng que o gremorie já usa), em **um pacote** com dois entry points:
 
 ```
-@gremorie/charts                 (pacote único)
-├── @gremorie/charts/headless    ← FASE 1: o "Recharts for Angular", sem visual
-└── @gremorie/charts             ← FASE 2: charts gremorie (Card + tokens + tooltip/legend)
+@gremorie/ng-charts                 (pacote único)
+├── @gremorie/ng-charts/headless    ← FASE 1: o "Recharts for Angular", sem visual
+└── @gremorie/ng-charts             ← FASE 2: charts gremorie (Card + tokens + tooltip/legend)
 
-@gremorie/charts-advanced        ← FUTURO/OPCIONAL: wrapper Unovis (sankey, network, mapas, canvas/N alto)
+@gremorie/ng-charts-advanced        ← FUTURO/OPCIONAL: wrapper Unovis (sankey, network, mapas, canvas/N alto)
 ```
 
 **Decisão:** um pacote (não dois). Headless e styled sempre sobem juntos; dois pacotes = version drift sem ganho (Recharts é 1 pacote). `charts-advanced` fica separado porque tem dependência externa pesada (Unovis) — isolá-la é justificável.
 
 Distribuição dupla, como o resto do gremorie: **pacote npm publicado** + **entradas no registry do `gremorie-cli`** (copy-paste, "own the code").
 
-### Fase 1 — `@gremorie/charts/headless` (mecânica, sem estilo)
+### Fase 1 — `@gremorie/ng-charts/headless` (mecânica, sem estilo)
 
 ```
 ChartFrame        mede o container (ResizeObserver → signals w/h), define viewBox, provê ChartContext
@@ -52,7 +52,7 @@ Behaviors         Tooltip (estado), Legend (estado), hover/focus, keyboard nav �
 AnimationService  injetável, roda fora do Angular (ver "Animação")
 ```
 
-### Fase 2 — `@gremorie/charts` (styled, marca gremorie)
+### Fase 2 — `@gremorie/ng-charts` (styled, marca gremorie)
 
 ```
 ChartContainer    Card + wiring dos CSS tokens (--chart-1..N) → cores das séries
@@ -136,7 +136,7 @@ A ordem de registro é irrelevante porque tudo é signal/`computed`.
 
 - SVG é a escolha certa para o core (declarativo, temável, acessível, SSR), mas tem teto (~dezenas de milhares de pontos) — o Recharts sofre do mesmo.
 - O renderer de série é **plugável** (mesma API, renderer trocável) para um renderer **canvas** poder entrar no futuro **sem quebrar API**.
-- Documentar o threshold de N onde se recomenda `@gremorie/charts-advanced` (Unovis/canvas) em vez de fingir que SVG resolve tudo.
+- Documentar o threshold de N onde se recomenda `@gremorie/ng-charts-advanced` (Unovis/canvas) em vez de fingir que SVG resolve tudo.
 
 ## Tooltip
 
@@ -165,14 +165,14 @@ A ordem de registro é irrelevante porque tudo é signal/`computed`.
 
 ## Distribuição
 
-- Pacote npm `@gremorie/charts` publicado (+ `@gremorie/charts-advanced` futuro).
+- Pacote npm `@gremorie/ng-charts` publicado (+ `@gremorie/ng-charts-advanced` futuro).
 - Entradas no registry do `gremorie-cli` para copy-paste (headless primitives + presets styled).
 - Stories Storybook + docs (Analog) por chart.
 
 ## Fora de escopo (agora)
 
 - Generative UI (fase futura — a API config-JSON já habilita).
-- `@gremorie/charts-advanced` / Unovis (futuro/opcional).
+- `@gremorie/ng-charts-advanced` / Unovis (futuro/opcional).
 - Renderer canvas (API fica plugável para habilitá-lo depois).
 - Interações pesadas (brush, zoom, pan) — fase posterior.
 - Maps, sankey, network, treemap, heatmap, gauge — viz exótica vai para `-advanced`.

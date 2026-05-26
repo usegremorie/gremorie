@@ -18,11 +18,11 @@
     "target": "es2022",
     "customConditions": ["gremorie"],
     "paths": {
-      "@gremorie/core": ["./packages/gremorie-core/src/index.ts"],
-      "@gremorie/attachments": ["./packages/gremorie-attachments/src/index.ts"],
-      "@gremorie/prompt-input": ["./packages/gremorie-prompt-input/src/index.ts"],
-      "@gremorie/scroll-area": ["./packages/gremorie-scroll-area/src/index.ts"],
-      "@gremorie/charts": ["./packages/gremorie-charts/src/index.ts"]
+      "@gremorie/ng-core": ["./packages/ng-core/src/index.ts"],
+      "@gremorie/ng-attachments": ["./packages/ng-attachments/src/index.ts"],
+      "@gremorie/ng-prompt-input": ["./packages/ng-prompt-input/src/index.ts"],
+      "@gremorie/ng-scroll-area": ["./packages/ng-scroll-area/src/index.ts"],
+      "@gremorie/ng-charts": ["./packages/ng-charts/src/index.ts"]
     }
   }
 }

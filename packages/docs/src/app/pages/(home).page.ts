@@ -19,7 +19,7 @@ import { DocsLayout } from '../shared/doc-layout.component';
             AI-native components<br />for Angular.
           </h1>
           <p class="max-w-prose text-base text-muted-foreground sm:text-lg">
-            Gremorie is the Angular library of AI-native components that should exist but doesn't.
+            Gremorie NG is the Angular library of AI-native components that should exist but doesn't.
             Built on <a href="https://www.spartan.ng" target="_blank" rel="noopener" class="underline decoration-muted-foreground hover:decoration-foreground">spartan-ng</a>
             primitives, integrates cleanly with <a href="https://hashbrown.dev" target="_blank" rel="noopener" class="underline decoration-muted-foreground hover:decoration-foreground">Hashbrown</a>
             for LLM logic. Tribute to <a href="https://ui.shadcn.com" target="_blank" rel="noopener" class="underline decoration-muted-foreground hover:decoration-foreground">shadcn/ui</a>.
@@ -80,7 +80,7 @@ import { DocsLayout } from '../shared/doc-layout.component';
           <h2 class="text-xl font-semibold tracking-tight text-foreground">Install</h2>
           <docs-code-block
             lang="bash"
-            code="npm install @gremorie/prompt-input"
+            code="npm install @gremorie/ng-prompt-input"
           />
           <p class="text-sm text-muted-foreground">
             Then import the components you need:
@@ -100,5 +100,5 @@ export default class HomePage {
   PromptInputTextarea,
   PromptInputSubmit,
   PromptInputToolbar,
-} from '@gremorie/prompt-input';`;
+} from '@gremorie/ng-prompt-input';`;
 }

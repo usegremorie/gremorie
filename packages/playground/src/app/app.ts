@@ -55,7 +55,7 @@ import { ChartsDemo } from './charts-demo';
   `,
 })
 export class App {
-  protected readonly title = 'Gremorie — Playground';
+  protected readonly title = 'Gremorie NG — Playground';
 
   // Placeholder reactive state to keep change detection lively.
   protected readonly hash = signal(Date.now());

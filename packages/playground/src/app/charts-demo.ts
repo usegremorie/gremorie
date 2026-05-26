@@ -8,10 +8,10 @@ import {
   RadarChart,
   RadialChart,
   ScatterChart,
-} from '@gremorie/charts';
-import type { ChartConfig, Datum } from '@gremorie/charts';
+} from '@gremorie/ng-charts';
+import type { ChartConfig, Datum } from '@gremorie/ng-charts';
 
-/** Visual smoke test of the full @gremorie/charts set in a responsive grid. */
+/** Visual smoke test of the full @gremorie/ng-charts set in a responsive grid. */
 @Component({
   selector: 'app-charts-demo',
   imports: [
@@ -26,7 +26,7 @@ import type { ChartConfig, Datum } from '@gremorie/charts';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="flex flex-col gap-4">
-      <h2 class="text-lg font-medium text-foreground">@gremorie/charts — all charts</h2>
+      <h2 class="text-lg font-medium text-foreground">@gremorie/ng-charts — all charts</h2>
       <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
         <area-chart [data]="monthly()" [config]="duo()" xKey="month" />
         <line-chart [data]="monthly()" [config]="duo()" xKey="month" />
