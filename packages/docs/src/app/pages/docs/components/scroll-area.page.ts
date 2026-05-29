@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { NgScrollbar, ScrollArea } from '@gremorie/scroll-area';
+import { NgScrollbar, ScrollArea } from '@gremorie/ng-containers';
 
 import { ApiRow, DocsApiTable } from '../../../shared/api-table.component';
 import { DocsCodeBlock } from '../../../shared/code-block.component';
@@ -27,7 +27,7 @@ import { DocsPreview } from '../../../shared/preview.component';
       <docs-page
         eyebrow="Component · Layout"
         title="Scroll Area"
-        lede="Cross-browser, overlay scrollbar styled with Gremorie design tokens. A thin directive over ngx-scrollbar — the same primitive Spartan uses — so you get smooth, consistent scrollbars without fighting native browser styles."
+        lede="Cross-browser, overlay scrollbar styled with Gremorie NG design tokens. A thin directive over ngx-scrollbar — the same primitive Spartan uses — so you get smooth, consistent scrollbars without fighting native browser styles."
       >
         <docs-section title="Installation" anchor="install">
           <docs-prose>
@@ -36,7 +36,7 @@ import { DocsPreview } from '../../../shared/preview.component';
             so install both:
           </docs-prose>
           <docs-code-block lang="bash" [code]="install" />
-          <docs-prose>Or via the Gremorie CLI:</docs-prose>
+          <docs-prose>Or via the Gremorie NG CLI:</docs-prose>
           <docs-code-block lang="bash" [code]="installCli" />
         </docs-section>
 
@@ -85,7 +85,7 @@ import { DocsPreview } from '../../../shared/preview.component';
 export default class ScrollAreaPage {
   protected readonly items = Array.from({ length: 24 }, (_, i) => 'Item ' + (i + 1));
 
-  protected readonly install = 'npm install ngx-scrollbar @gremorie/scroll-area';
+  protected readonly install = 'npm install ngx-scrollbar @gremorie/ng-containers';
 
   protected readonly installCli = 'npx gremorie add scroll-area';
 
@@ -101,7 +101,7 @@ export default class ScrollAreaPage {
 
   protected readonly component = [
     "import { Component } from '@angular/core';",
-    "import { ScrollAreaImports } from '@gremorie/scroll-area';",
+    "import { ScrollAreaImports } from '@gremorie/ng-containers';",
     '',
     '@Component({',
     "  selector: 'app-example',",
@@ -114,7 +114,7 @@ export default class ScrollAreaPage {
   protected readonly customize = [
     '<!-- Thicker bar, accent thumb, for this instance only -->',
     '<ng-scrollbar',
-    '  gremorie',
+    '  Gremorie NG',
     '  class="h-72"',
     '  [style.--scrollbar-thickness]="10"',
     "  [style.--scrollbar-thumb-color]=\"'var(--primary)'\"",

@@ -15,7 +15,7 @@ import { DocsPage, DocsSection, DocsProse } from '../../shared/doc-page.componen
       <docs-page
         eyebrow="Tooling"
         title="CLI"
-        lede="The gremorie CLI scaffolds the theme + dependencies, installs component families, and shows what is available. Use it once for setup, then once per component you adopt."
+        lede="The Gremorie NG CLI scaffolds the theme + dependencies, installs component families, and shows what is available. Use it once for setup, then once per component you adopt."
       >
         <docs-section title="Install" anchor="install">
           <docs-prose>
@@ -25,12 +25,12 @@ import { DocsPage, DocsSection, DocsProse } from '../../shared/doc-page.componen
           <docs-prose>
             <p>Or install globally if you prefer:</p>
           </docs-prose>
-          <docs-code-block lang="bash" code="npm install -g @gremorie/cli" />
+          <docs-code-block lang="bash" code="npm install -g @gremorie/ng-cli" />
         </docs-section>
 
         <docs-section title="gremorie init" anchor="init">
           <docs-prose>
-            <p>Set up the theme + dependencies in an existing Angular project. Detects your package manager (npm / pnpm / yarn / bun), installs <code>&#64;gremorie/core</code> with its peer deps, and prepends the theme import to <code>src/styles.css</code>.</p>
+            <p>Set up the theme + dependencies in an existing Angular project. Detects your package manager (npm / pnpm / yarn / bun), installs <code>&#64;Gremorie NG/core</code> with its peer deps, and prepends the theme import to <code>src/styles.css</code>.</p>
           </docs-prose>
           <docs-code-block lang="bash" code="gremorie init" />
           <docs-prose>
@@ -68,8 +68,8 @@ import { DocsPage, DocsSection, DocsProse } from '../../shared/doc-page.componen
           <docs-prose>
             <ul class="ml-5 list-disc space-y-1">
               <li><strong>v0.1 (current)</strong> — installs pre-built packages from npm.</li>
-              <li><strong>v0.2</strong> — copies source files into your project (shadcn-style). You own the code.</li>
-              <li><strong>v0.3</strong> — hosted registry at <code>gremorie.dev/registry</code> so new components don't need a CLI release.</li>
+              <li><strong>v0.2</strong> - copies source files into your project. You own the code.</li>
+              <li><strong>v0.3</strong> — hosted registry at <code>gremorie.com/registry</code> so new components don't need a CLI release.</li>
             </ul>
           </docs-prose>
         </docs-section>
