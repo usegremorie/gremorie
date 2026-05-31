@@ -5,10 +5,12 @@
   "icon": "LayoutGrid",
   "pages": [
     "index",
+    "---Application---",
     "sign-in",
     "dashboard",
     "chat-surface",
     "settings-form",
+    "---Marketing & states---",
     "marketing-hero",
     "empty-state"
   ]
