@@ -5,16 +5,16 @@
   "icon": "BookOpen",
   "pages": [
     "index",
-    "---Princípios---",
+    "---Principles---",
     "heuristics",
     "visual-hierarchy",
-    "---Padrões---",
+    "---Patterns---",
     "components",
     "patterns",
-    "---Estados & feedback---",
+    "---States & feedback---",
     "states",
     "feedback-system",
-    "---Escrita---",
+    "---Writing---",
     "ux-writing"
   ]
 }
