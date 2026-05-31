@@ -5,10 +5,12 @@
   "icon": "Wrench",
   "pages": [
     "index",
-    "architecture",
+    "---Tooling---",
     "cli",
     "registry",
     "mcp",
+    "---Under the hood---",
+    "architecture",
     "internal"
   ]
 }

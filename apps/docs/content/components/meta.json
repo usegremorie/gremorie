@@ -5,13 +5,17 @@
   "icon": "Component",
   "pages": [
     "index",
+    "---AI---",
     "ai",
+    "---Inputs---",
     "forms",
-    "overlays",
+    "---Layout & display---",
     "display",
+    "data",
     "containers",
-    "feedback",
+    "---Interaction---",
+    "overlays",
     "navigation",
-    "data"
+    "feedback"
   ]
 }
