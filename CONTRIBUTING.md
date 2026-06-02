@@ -1,6 +1,6 @@
 # Contributing to Gremorie
 
-Thanks for the interest. Gremorie is in early bootstrapping — APIs and structure are still moving.
+Thanks for the interest. Gremorie is in early bootstrapping, so APIs and structure are still moving.
 
 ## Ground rules
 
