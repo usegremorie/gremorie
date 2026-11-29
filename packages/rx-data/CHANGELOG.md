@@ -1,5 +1,24 @@
 # @gremorie/rx-data
 
+## 0.12.0
+
+### Minor Changes
+
+- 538cacd: PieChart: React now draws the same geometry as Angular (first slice at 12 o'clock, clockwise; donut hole at 60% of the radius). `centerValue` and `centerLabel` write a total in the donut hole; `framed` (as on BarChart) and `legend` turn off the chart's own frame and legend when it sits inside a Card that already lists the slices.
+
+### Patch Changes
+
+- 538cacd: Components in both editions style with tokens instead of hard-coded values.
+
+  - New tokens: `--radius-xs` (`calc(var(--radius-base) * 0.2)`, `rounded-xs`), `--text-2xs` (0.625rem, `text-2xs`), `--animate-pop-in` and `--animate-fade-in`.
+  - Checkbox corners use `rounded-xs` (2px at the default base, was 4px). Chart-artifact legend swatches go from 3px to `rounded-xs`.
+  - InputGroup addon `kbd`, InputGroup `xs`/`icon-xs` buttons and the Angular PromptInput header/footer referenced an undefined `--radius`, which rendered square corners; they now use `rounded-sm`.
+  - The Toaster (Sonner) set `--border-radius: var(--radius)`, an undefined token, so toasts had square corners; both editions now use `var(--radius-md)`, like Popover and DropdownMenu.
+  - The outline SidebarMenuButton wrapped its oklch border token in `hsl()`, which dropped the outline; it now uses the token directly.
+  - Pixel values moved to the spacing scale with the same rendered size (`ring-3`, `min-w-32`, `w-60`, `text-2xs`, ...); InputGroup negative offsets snap to the scale (under 1px of difference).
+
+- 538cacd: Tooltips, including chart tooltips, round their corners with `--radius-sm` (6px at the default base) instead of `--radius-md` / `--radius-lg`.
+
 ## 0.11.0
 
 ### Minor Changes
