@@ -14,7 +14,13 @@ export default defineConfig({
       '@gremorie/headless/color-picker': fileURLToPath(
         new URL('../headless/src/color-picker/index.ts', import.meta.url),
       ),
+      '@gremorie/headless/switch': fileURLToPath(
+        new URL('../headless/src/switch/index.ts', import.meta.url),
+      ),
     },
+    // The spike's zag packages live outside the workspace (symlinked), so
+    // React must resolve from here, not next to @zag-js/react.
+    dedupe: ['react', 'react-dom'],
   },
   test: {
     environment: 'node',
