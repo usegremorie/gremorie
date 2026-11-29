@@ -31,6 +31,7 @@
       "@gremorie/headless/color-picker": [
         "./packages/headless/src/color-picker/index.ts"
       ],
+      "@gremorie/headless/switch": ["./packages/headless/src/switch/index.ts"],
       "@gremorie/rx-core": ["./packages/rx-core/src/index.ts"],
       "@gremorie/rx-ai": ["./packages/rx-ai/src/index.ts"],
       "@gremorie/rx-forms": ["./packages/rx-forms/src/index.ts"],
