@@ -16,6 +16,7 @@ import {
   TooltipTrigger,
   useIsMobile,
 } from '@gremorie/rx-overlays';
+import { cn } from '@gremorie/rx-core';
 import type { ReactNode } from 'react';
 
 /**
@@ -28,12 +29,15 @@ export function ResponsiveMenu({
   title,
   description,
   icon,
+  popoverClassName,
   children,
 }: {
   label: string;
   title: string;
   description: string;
   icon: ReactNode;
+  /** Extra classes for the desktop popover, such as a wider width. */
+  popoverClassName?: string;
   children: ReactNode;
 }) {
   const isMobile = useIsMobile();
@@ -68,7 +72,7 @@ export function ResponsiveMenu({
         </TooltipTrigger>
         <TooltipContent>{label}</TooltipContent>
       </Tooltip>
-      <PopoverContent align="end" className="w-80 p-3">
+      <PopoverContent align="end" className={cn('w-80 p-3', popoverClassName)}>
         <p className="font-medium text-sm">{title}</p>
         <p className="mb-3 text-muted-foreground text-xs">{description}</p>
         {children}
