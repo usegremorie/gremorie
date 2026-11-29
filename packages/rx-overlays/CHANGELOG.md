@@ -1,5 +1,37 @@
 # @gremorie/rx-overlays
 
+## 0.12.0
+
+### Minor Changes
+
+- 109508f: Appearance presets and a responsive drawer.
+
+  - Tokens: three optional attributes on `<html>`. `data-accent` (neutral, violet, blue, teal, green, orange, rose, red or `custom` with your own `--seed`) moves primary, ring and the checked switch onto the colour's scale (`--seed-50` to `--seed-950`); `data-translucency` switches floating surfaces between `solid`, `subtle` (default) and `immersive` (page on the colour, translucent surfaces); `data-tonal="on"` tints the neutral semantics with the colour's hue. `data-menu="solid"` stays as an alias.
+  - `useIsMobile()` (rx-overlays) and `injectIsMobile()` (ng-overlays) to open a menu as a popover on desktop and a bottom drawer on a phone; the Drawer page documents the pattern.
+  - Angular Drawer now drags to dismiss, built on the brain Drawer. Breaking for Angular: set `direction` on `gr-drawer` (was `side`) and render the panel from `<ng-template brnDrawerContent>`.
+  - The React sidebar uses the shared `useIsMobile`.
+
+### Patch Changes
+
+- 538cacd: Background tokens: every component part paints with one semantic token, and the theme sets its value per mode.
+
+  - Hover colours are derived from the fill itself: `bg-primary-hover`, `bg-secondary-hover`, `bg-destructive-hover` and `bg-field-hover` darken on light and lighten on dark, driven by `--hover-shift` and `--hover-opacity`. No hover token per colour.
+  - New `--selected` (the active tab on its track); Card and PromptInput draw their contour with `--border`, plus a black and white alpha scale (`--color-black-a*`, `--color-white-a*`).
+  - Fields, checkboxes, radios and input groups fill with `bg-field` (the input colour at 30%) in both modes.
+  - `--destructive-foreground` is near-black in dark mode, so text on the lighter red fill reads.
+  - PromptInput fills with `--card` in both modes. No component swaps a background or ring with `dark:` any more, and none paints a background with `--foreground`.
+
+- 538cacd: Components in both editions style with tokens instead of hard-coded values.
+
+  - New tokens: `--radius-xs` (`calc(var(--radius-base) * 0.2)`, `rounded-xs`), `--text-2xs` (0.625rem, `text-2xs`), `--animate-pop-in` and `--animate-fade-in`.
+  - Checkbox corners use `rounded-xs` (2px at the default base, was 4px). Chart-artifact legend swatches go from 3px to `rounded-xs`.
+  - InputGroup addon `kbd`, InputGroup `xs`/`icon-xs` buttons and the Angular PromptInput header/footer referenced an undefined `--radius`, which rendered square corners; they now use `rounded-sm`.
+  - The Toaster (Sonner) set `--border-radius: var(--radius)`, an undefined token, so toasts had square corners; both editions now use `var(--radius-md)`, like Popover and DropdownMenu.
+  - The outline SidebarMenuButton wrapped its oklch border token in `hsl()`, which dropped the outline; it now uses the token directly.
+  - Pixel values moved to the spacing scale with the same rendered size (`ring-3`, `min-w-32`, `w-60`, `text-2xs`, ...); InputGroup negative offsets snap to the scale (under 1px of difference).
+
+- 538cacd: Tooltips, including chart tooltips, round their corners with `--radius-sm` (6px at the default base) instead of `--radius-md` / `--radius-lg`.
+
 ## 0.11.0
 
 ### Minor Changes
