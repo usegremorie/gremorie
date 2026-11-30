@@ -44,7 +44,10 @@ import {
   type ColorFormat,
 } from '@gremorie/headless/color-picker';
 import { PipetteIcon, PlusIcon, XIcon } from 'lucide-react';
-import { Popover as PopoverPrimitive } from 'radix-ui';
+import {
+  Popover as PopoverPrimitive,
+  Tooltip as TooltipPrimitive,
+} from 'radix-ui';
 import * as React from 'react';
 
 import { cn } from '@gremorie/rx-core';
@@ -480,7 +483,7 @@ function ColorPickerTrigger({
   );
 }
 
-const CONTENT_CLASS = 'flex w-80 flex-col gap-4';
+const CONTENT_CLASS = 'flex w-92 flex-col gap-4';
 
 function ColorPickerContent({
   className,
@@ -981,7 +984,7 @@ function ColorPickerFormatSelect({
       >
         <SelectTrigger
           aria-label={ariaLabel}
-          className={cn('w-20 font-medium uppercase', className)}
+          className={cn('w-26 font-medium uppercase', className)}
         >
           <SelectValue />
         </SelectTrigger>
@@ -1412,6 +1415,10 @@ interface ColorPickerChannelFieldsProps extends React.ComponentProps<'div'> {
   alpha?: boolean;
 }
 
+/** The DS tooltip surface, naming each channel field on hover and focus. */
+const FIELD_TOOLTIP_CLASS =
+  'z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-sm border bg-popover-surface px-3 py-1.5 text-xs text-balance text-popover-foreground shadow-md fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95';
+
 /**
  * One field per channel of the current format (R, G, B; H, S, L; L, C, H; or
  * the hex text), plus alpha in percent. Arrow keys step a number, ten with
@@ -1439,89 +1446,109 @@ function ColorPickerChannelFields({
   };
 
   return (
-    <div
-      data-slot="color-picker-channel-fields"
-      data-format={format}
-      aria-invalid={invalid || undefined}
-      className={cn(
-        'flex h-8 min-w-0 flex-1 divide-x divide-border overflow-hidden rounded-sm border border-border bg-field transition-[color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20',
-        disabled && 'pointer-events-none opacity-50',
-        className,
-      )}
-      {...props}
-    >
-      {fields.map((field) => {
-        const numeric = field.key !== 'hex';
-        const step = format === 'oklch' && field.key === 'c' ? 0.01 : 1;
-        return (
-          <label
-            key={field.key}
-            data-slot="color-picker-channel-field"
-            data-channel={field.key}
-            className={cn(
-              'flex min-w-0 items-center justify-center px-1.5',
-              // Weights: hex 15, alpha 7, a channel 5.
-              field.key === 'hex'
-                ? 'flex-15'
-                : field.key === 'alpha'
-                  ? 'flex-7'
-                  : 'flex-5',
-            )}
-          >
-            <input
-              type="text"
-              spellCheck={false}
-              autoComplete="off"
-              inputMode={numeric ? 'decimal' : undefined}
-              aria-label={field.label}
-              disabled={disabled}
-              readOnly={readOnly}
-              value={drafts[field.key] ?? field.value}
-              onChange={(event) =>
-                setDrafts((d) => ({ ...d, [field.key]: event.target.value }))
-              }
-              onFocus={(event) => event.currentTarget.select()}
-              onBlur={(event) => apply(field.key, event.currentTarget.value)}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter') {
-                  event.preventDefault();
-                  apply(field.key, event.currentTarget.value);
-                } else if (event.key === 'Escape') {
-                  event.stopPropagation();
-                  setDrafts((d) => {
-                    const { [field.key]: _gone, ...rest } = d;
-                    return rest;
-                  });
-                } else if (
-                  numeric &&
-                  (event.key === 'ArrowUp' || event.key === 'ArrowDown')
-                ) {
-                  event.preventDefault();
-                  const by =
-                    (event.key === 'ArrowUp' ? 1 : -1) *
-                    step *
-                    (event.shiftKey ? 10 : 1);
-                  const n = Number(event.currentTarget.value) + by;
-                  apply(field.key, String(Math.round(n * 1000) / 1000));
-                }
-              }}
-              className={cn(
-                'w-full min-w-0 bg-transparent text-center text-sm tabular-nums outline-none',
-                field.key === 'hex' && 'font-mono',
-              )}
-            />
-            {field.suffix ? (
-              <span
-                aria-hidden="true"
-                className="text-muted-foreground text-xs"
-              >
-                {field.suffix}
-              </span>
-            ) : null}
-          </label>
-        );
-      })}
-    </div>
+    <TooltipPrimitive.Provider delayDuration={300}>
+      <div
+        data-slot="color-picker-channel-fields"
+        data-format={format}
+        aria-invalid={invalid || undefined}
+        className={cn(
+          'flex h-8 min-w-0 flex-1 divide-x divide-border overflow-hidden rounded-sm border border-border bg-field transition-[color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20',
+          disabled && 'pointer-events-none opacity-50',
+          className,
+        )}
+        {...props}
+      >
+        {fields.map((field) => {
+          const numeric = field.key !== 'hex';
+          const step = format === 'oklch' && field.key === 'c' ? 0.01 : 1;
+          return (
+            <TooltipPrimitive.Root key={field.key}>
+              <TooltipPrimitive.Trigger asChild>
+                <label
+                  data-slot="color-picker-channel-field"
+                  data-channel={field.key}
+                  className={cn(
+                    'flex min-w-0 items-center justify-center px-1',
+                    // Weights: hex 15, alpha 7, a channel 5.
+                    field.key === 'hex'
+                      ? 'flex-15'
+                      : field.key === 'alpha'
+                        ? 'flex-7'
+                        : 'flex-5',
+                  )}
+                >
+                  <input
+                    type="text"
+                    spellCheck={false}
+                    autoComplete="off"
+                    inputMode={numeric ? 'decimal' : undefined}
+                    aria-label={field.label}
+                    disabled={disabled}
+                    readOnly={readOnly}
+                    value={drafts[field.key] ?? field.value}
+                    onChange={(event) =>
+                      setDrafts((d) => ({
+                        ...d,
+                        [field.key]: event.target.value,
+                      }))
+                    }
+                    onFocus={(event) => event.currentTarget.select()}
+                    onBlur={(event) =>
+                      apply(field.key, event.currentTarget.value)
+                    }
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter') {
+                        event.preventDefault();
+                        apply(field.key, event.currentTarget.value);
+                      } else if (event.key === 'Escape') {
+                        event.stopPropagation();
+                        setDrafts((d) => {
+                          const { [field.key]: _gone, ...rest } = d;
+                          return rest;
+                        });
+                      } else if (
+                        numeric &&
+                        (event.key === 'ArrowUp' || event.key === 'ArrowDown')
+                      ) {
+                        event.preventDefault();
+                        const by =
+                          (event.key === 'ArrowUp' ? 1 : -1) *
+                          step *
+                          (event.shiftKey ? 10 : 1);
+                        const n = Number(event.currentTarget.value) + by;
+                        apply(field.key, String(Math.round(n * 1000) / 1000));
+                      }
+                    }}
+                    className={cn(
+                      'w-full min-w-0 bg-transparent text-center text-sm tabular-nums outline-none',
+                      field.key === 'hex' && 'font-mono',
+                    )}
+                  />
+                  {field.suffix ? (
+                    <span
+                      aria-hidden="true"
+                      className="text-muted-foreground text-xs"
+                    >
+                      {field.suffix}
+                    </span>
+                  ) : null}
+                </label>
+              </TooltipPrimitive.Trigger>
+              <TooltipPrimitive.Portal>
+                <TooltipPrimitive.Content
+                  data-slot="color-picker-channel-field-tooltip"
+                  side="top"
+                  sideOffset={4}
+                  className={FIELD_TOOLTIP_CLASS}
+                >
+                  {field.label}
+                </TooltipPrimitive.Content>
+              </TooltipPrimitive.Portal>
+            </TooltipPrimitive.Root>
+          );
+        })}
+      </div>
+    </TooltipPrimitive.Provider>
   );
 }
 
