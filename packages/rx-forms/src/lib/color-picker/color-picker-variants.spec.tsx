@@ -261,6 +261,9 @@ describe('ColorPickerChannelFields', () => {
     expect(box.className).toContain('bg-field');
     expect(box.className).toContain('h-8');
     expect(box.className).toContain('rounded-sm');
+    // The soft line runs around the group, not only between fields.
+    expect(box.className).toContain('border-border');
+    expect(box.className).not.toContain('border-transparent');
     expect(box.className).not.toContain('bg-background');
   });
 
