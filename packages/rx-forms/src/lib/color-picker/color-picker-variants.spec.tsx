@@ -26,6 +26,10 @@ let host: HTMLDivElement;
 let root: Root;
 
 beforeEach(() => {
+  // jsdom lacks what the DS Select listbox calls.
+  Element.prototype.scrollIntoView = () => undefined;
+  Element.prototype.hasPointerCapture = () => false;
+  Element.prototype.releasePointerCapture = () => undefined;
   // jsdom has no canvas; the OKLCH area paints nothing.
   HTMLCanvasElement.prototype.getContext = (() =>
     null) as unknown as HTMLCanvasElement['getContext'];
@@ -247,6 +251,19 @@ describe('ColorPickerChannelFields', () => {
     key(input, k);
   };
 
+  it('matches the DS Input surface', () => {
+    show(
+      <Inline defaultFormat="rgb">
+        <ColorPickerChannelFields />
+      </Inline>,
+    );
+    const box = q('[data-slot="color-picker-channel-fields"]');
+    expect(box.className).toContain('bg-field');
+    expect(box.className).toContain('h-8');
+    expect(box.className).toContain('rounded-sm');
+    expect(box.className).not.toContain('bg-background');
+  });
+
   it('shows one field per channel of the format, and alpha in percent', () => {
     show(
       <Inline defaultFormat="rgb">
@@ -257,13 +274,19 @@ describe('ColorPickerChannelFields', () => {
     expect(
       ['Red', 'Green', 'Blue', 'Alpha'].map((l) => field(l).value),
     ).toEqual(['51', '102', '204', '100']);
-    const select = q<HTMLSelectElement>(
-      '[data-slot="color-picker-format-select"]',
+    // The format is picked from the DS Select (a listbox), not a native one.
+    const trigger = q<HTMLButtonElement>(
+      '[data-slot="color-picker-format-select"] [data-slot="select-trigger"]',
     );
-    act(() => {
-      select.value = 'hex';
-      select.dispatchEvent(new Event('change', { bubbles: true }));
-    });
+    expect(trigger.tagName).toBe('BUTTON');
+    expect(trigger.getAttribute('role')).toBe('combobox');
+    expect(trigger.textContent).toBe('rgb');
+    expect(trigger.getAttribute('aria-label')).toBe('Color format');
+    key(trigger, 'Enter');
+    const hex = all('[role="option"]').find(
+      (o) => o.textContent === 'hex',
+    ) as HTMLElement;
+    key(hex, 'Enter');
     expect(field('Hex').value).toBe('#3366cc');
     expect(field('Red')).toBeNull();
   });

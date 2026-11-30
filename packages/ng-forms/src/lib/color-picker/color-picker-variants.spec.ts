@@ -297,16 +297,37 @@ describe('ColorPickerChannelFields', () => {
   };
   const rgb = (h: Inline) => h.format.set('rgb');
 
+  it('matches the DS Input surface', () => {
+    show('fields', rgb);
+    const box = q('[data-slot="color-picker-channel-fields"]');
+    expect(box.className).toContain('bg-field');
+    expect(box.className).toContain('h-8');
+    expect(box.className).toContain('rounded-sm');
+    expect(box.className).not.toContain('bg-background');
+  });
+
   it('shows one field per channel of the format, and alpha in percent', () => {
     const f = show('fields-select', rgb);
     expect(
       ['Red', 'Green', 'Blue', 'Alpha'].map((l) => field(l).value),
     ).toEqual(['51', '102', '204', '100']);
-    const select = q<HTMLSelectElement>(
-      '[data-slot="color-picker-format-select"]',
+    // The format is picked from the DS Select (a listbox), not a native one.
+    const trigger = q<HTMLButtonElement>(
+      '[data-slot="color-picker-format-select"] [data-slot="select-trigger"]',
     );
-    select.value = 'hex';
-    select.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(trigger.tagName).toBe('BUTTON');
+    expect(trigger.textContent?.trim()).toBe('rgb');
+    expect(
+      q(`label[for="${trigger.id}"]`)?.textContent?.trim(),
+    ).toBe('Color format');
+    // jsdom lacks what the listbox calls to keep the active option in view.
+    Element.prototype.scrollIntoView = () => undefined;
+    trigger.click();
+    f.detectChanges();
+    const hex = all('[data-slot="select-item"], [role="option"]').find(
+      (o) => o.textContent?.trim() === 'hex',
+    ) as HTMLElement;
+    hex.click();
     f.detectChanges();
     expect(field('Hex').value).toBe('#3366cc');
     expect(field('Red')).toBeNull();

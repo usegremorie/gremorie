@@ -66,6 +66,13 @@ import {
 } from '@gremorie/headless/color-picker';
 import { BrnPopover, BrnPopoverTrigger } from '@spartan-ng/brain/popover';
 import { buttonVariants, cn } from '@gremorie/ng-core';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../select/select';
 
 export type { ChannelLabels, Color, ColorChannel, ColorFormat, Hsv };
 
@@ -1015,53 +1022,45 @@ export class ColorPickerChannelInput {
 
 const FORMATS: ColorFormat[] = ['oklch', 'hex', 'rgb', 'hsl'];
 
+let formatSelectId = 0;
+
+/** The format of the value and of the channel fields, on the DS Select. */
 @Component({
   selector: 'gr-color-picker-format-select',
   standalone: true,
+  imports: [Select, SelectTrigger, SelectValue, SelectContent, SelectItem],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <select
-      data-slot="color-picker-format-select"
-      [attr.aria-label]="ariaLabel()"
-      [disabled]="root.isDisabled()"
+    <label class="sr-only" [attr.for]="id">{{ ariaLabel() }}</label>
+    <gr-select
       [value]="root.format()"
-      (change)="root.format.set($any($event.target).value)"
-      [class]="selectClass()"
+      (valueChange)="root.format.set($any($event))"
+      [disabled]="root.isDisabled()"
     >
-      @for (f of formats; track f) {
-        <option [value]="f" [selected]="f === root.format()">{{ f }}</option>
-      }
-    </select>
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-      class="pointer-events-none absolute top-1/2 right-2 size-4 -translate-y-1/2"
-    >
-      <path d="m6 9 6 6 6-6" />
-    </svg>
+      <gr-select-trigger [id]="id" [class]="triggerClass()">
+        <gr-select-value />
+      </gr-select-trigger>
+      <gr-select-content>
+        @for (f of formats; track f) {
+          <gr-select-item [value]="f" class="uppercase">{{ f }}</gr-select-item>
+        }
+      </gr-select-content>
+    </gr-select>
   `,
   host: {
-    'data-slot': 'color-picker-format-select-wrapper',
-    class: 'relative inline-flex shrink-0',
+    'data-slot': 'color-picker-format-select',
+    class: 'inline-flex shrink-0',
   },
 })
 export class ColorPickerFormatSelect {
   protected readonly root = inject(ColorPicker);
   protected readonly formats = FORMATS;
+  protected readonly id = `gr-color-picker-format-${formatSelectId++}`;
   readonly ariaLabel = input<string>('Color format', { alias: 'aria-label' });
   readonly class = input<string>('');
-  protected readonly selectClass = computed(() =>
-    cn(
-      'h-9 w-20 appearance-none rounded-md border border-transparent bg-muted py-0 pr-6 pl-2.5 text-sm font-medium uppercase outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50',
-      this.class(),
-    ),
+  protected readonly triggerClass = computed(() =>
+    cn('w-20 font-medium uppercase', this.class()),
   );
 }
 
@@ -1647,7 +1646,7 @@ export class ColorPickerChannelFields {
   });
   protected readonly hostClass = computed(() =>
     cn(
-      'flex h-9 min-w-0 flex-1 divide-x divide-border overflow-hidden rounded-md border border-border bg-background shadow-xs focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 aria-invalid:border-destructive',
+      'flex h-8 min-w-0 flex-1 divide-x divide-border overflow-hidden rounded-sm border border-transparent bg-field transition-[color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20',
       this.root.isDisabled() && 'pointer-events-none opacity-50',
       this.class(),
     ),
