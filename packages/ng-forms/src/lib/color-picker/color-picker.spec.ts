@@ -40,6 +40,7 @@ const PARTS = [
   template: `
     <gr-color-picker
       inline
+      space="oklch"
       [(value)]="value"
       [format]="format()"
       [disabled]="disabled()"
@@ -84,7 +85,7 @@ class Host {
   standalone: true,
   imports: [ColorPicker, ColorPickerChannelSlider, ColorPickerValueText],
   template: `
-    <gr-color-picker inline defaultValue="oklch(0.7 0.1 200)">
+    <gr-color-picker inline space="oklch" defaultValue="oklch(0.7 0.1 200)">
       <gr-color-picker-channel-slider channel="hue" />
       <gr-color-picker-value-text />
     </gr-color-picker>
@@ -133,7 +134,12 @@ class PopoverHost {}
   standalone: true,
   imports: [...PARTS],
   template: `
-    <gr-color-picker inline [value]="value()" (valueChange)="onChange($event)">
+    <gr-color-picker
+      inline
+      space="oklch"
+      [value]="value()"
+      (valueChange)="onChange($event)"
+    >
       <gr-color-picker-content>
         <gr-color-picker-channel-slider channel="chroma" />
         <input gr-color-picker-channel-input />
