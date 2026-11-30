@@ -12,7 +12,23 @@ import {
   channelToEnd,
   channelValueText,
   colorAtRatio,
+  alphaField,
+  channelFields,
+  colorFromFields,
+  discPosition,
   formatColor,
+  fromHsv,
+  HUE_GRADIENT,
+  hsvAreaPosition,
+  hsvFromAreaPoint,
+  hsvFromDiscPoint,
+  hueCss,
+  hueFromRingPoint,
+  paletteGrid,
+  ringThumbPosition,
+  stepHsvArea,
+  toHsv,
+  type Hsv,
   getChannelValue,
   paintArea,
   parseColor,
@@ -27,7 +43,7 @@ import {
   type ColorChannel,
   type ColorFormat,
 } from '@gremorie/headless/color-picker';
-import { PipetteIcon, PlusIcon } from 'lucide-react';
+import { ChevronDownIcon, PipetteIcon, PlusIcon, XIcon } from 'lucide-react';
 import { Popover as PopoverPrimitive } from 'radix-ui';
 import * as React from 'react';
 
@@ -36,8 +52,9 @@ import { cn } from '@gremorie/rx-core';
 import { buttonVariants } from '../button/button';
 
 /**
- * ColorPicker - pick a colour on an OKLCH area and channel sliders, type it in
- * any CSS format, choose from swatches and keep saved colours.
+ * ColorPicker - pick a colour on an area, a palette grid, a hue ring or a hue
+ * disc, with channel sliders; type it in any CSS format, choose from swatches
+ * and keep saved colours.
  *
  * A composed set of parts sharing one state. The logic (colour model, keyboard,
  * geometry) lives in `@gremorie/headless/color-picker` and is the same in the Angular edition.
@@ -47,6 +64,13 @@ import { buttonVariants } from '../button/button';
  */
 
 const BLACK: Color = { l: 0, c: 0, h: 0, alpha: 1 };
+
+/**
+ * Coordinates the area, hue slider, ring and disc use. `hsv`: saturation and
+ * brightness, the classic picker square. `oklch`: chroma and lightness, even
+ * steps for the eye. The value is OKLCH either way.
+ */
+export type ColorPickerSpace = 'hsv' | 'oklch';
 
 export interface ColorPickerValueChangeDetails {
   value: Color;
@@ -91,6 +115,8 @@ export interface ColorPickerProps extends Omit<
   name?: string;
   /** Words for channel names in assistive text, to translate them. */
   channelLabels?: ChannelLabels;
+  /** Coordinates of the area and hue parts. Defaults to `hsv`. */
+  space?: ColorPickerSpace;
 }
 
 interface ColorPickerContextValue {
@@ -113,6 +139,12 @@ interface ColorPickerContextValue {
   select: (value: string) => void;
   labels: ChannelLabels;
   labelId: string;
+  space: ColorPickerSpace;
+  /** The colour in HSV, keeping hue and saturation at black, white and grey. */
+  hsv: Hsv;
+  setHsv: (next: Hsv, end?: boolean) => void;
+  /** Closes the popover. */
+  close: () => void;
 }
 
 const ColorPickerContext = React.createContext<ColorPickerContextValue | null>(
@@ -173,6 +205,7 @@ function ColorPicker({
   invalid = false,
   name,
   channelLabels,
+  space = 'hsv',
   className,
   children,
   ...props
@@ -239,6 +272,21 @@ function ColorPicker({
   const labelId = React.useId();
   const valueAsString = formatColor(color, format);
 
+  // HSV is derived from the colour, except right after an HSV part set it:
+  // then the exact point is kept, so black, white and greys keep their hue.
+  const hsvRef = React.useRef<{ hsv: Hsv; key: string } | null>(null);
+  const colorKey = formatColor(color, 'oklch');
+  const hsv =
+    hsvRef.current && hsvRef.current.key === colorKey
+      ? { ...hsvRef.current.hsv, alpha: color.alpha }
+      : toHsv(color, hsvRef.current?.hsv);
+  const setHsv = (next: Hsv, end = false) => {
+    if (!interactive) return;
+    const c = fromHsv({ ...next, alpha: colorRef.current.alpha });
+    hsvRef.current = { hsv: next, key: formatColor(c, 'oklch') };
+    setColor(c, end);
+  };
+
   const ctx: ColorPickerContextValue = {
     color,
     valueAsString,
@@ -270,6 +318,10 @@ function ColorPicker({
     },
     labels: channelLabels ?? {},
     labelId,
+    space,
+    hsv,
+    setHsv,
+    close: () => setOpen(false),
   };
 
   const body = inline ? (
@@ -288,6 +340,7 @@ function ColorPicker({
         data-readonly={readOnly ? '' : undefined}
         data-invalid={invalid ? '' : undefined}
         data-dragging={dragging ? '' : undefined}
+        data-space={space}
         className={cn('grid gap-2', className)}
         {...props}
       >
@@ -420,7 +473,7 @@ function ColorPickerTrigger({
   );
 }
 
-const CONTENT_CLASS = 'flex w-72 flex-col gap-3';
+const CONTENT_CLASS = 'flex w-80 flex-col gap-4';
 
 function ColorPickerContent({
   className,
@@ -446,7 +499,7 @@ function ColorPickerContent({
         align={align}
         sideOffset={sideOffset}
         className={cn(
-          'z-50 origin-(--radix-popover-content-transform-origin) rounded-md border bg-popover-surface p-3 text-popover-foreground shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
+          'z-50 origin-(--radix-popover-content-transform-origin) rounded-xl border bg-popover-surface p-4 text-popover-foreground shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
           CONTENT_CLASS,
           className,
         )}
@@ -492,43 +545,52 @@ function useDrag(
   }
 }
 
+/** Thumb on the area, ring and disc: a white ring around the colour. */
 const THUMB_CLASS =
-  'absolute block size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-md ring-ring/50 transition-[box-shadow] outline-hidden hover:ring-4 focus-visible:ring-4 motion-reduce:transition-none';
+  'absolute block size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white shadow-md ring-ring/50 transition-[box-shadow] outline-hidden hover:ring-4 focus-visible:ring-4 motion-reduce:transition-none';
+/** Thumb on a slider: a white disc with the colour as a dot in the middle. */
+const SLIDER_THUMB_CLASS =
+  'absolute block size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[5px] border-white shadow-md ring-ring/50 transition-[box-shadow] outline-hidden hover:ring-4 focus-visible:ring-4 motion-reduce:transition-none';
 
 interface ColorPickerAreaProps extends React.ComponentProps<'div'> {
-  /** Channel on the horizontal axis. */
+  /**
+   * Channel on the horizontal axis. Setting either channel draws the OKLCH
+   * area; by default the picker's `space` decides (`hsv`: saturation by
+   * brightness, `oklch`: chroma by lightness).
+   */
   xChannel?: ColorChannel;
   /** Channel on the vertical axis (grows upwards). */
   yChannel?: ColorChannel;
 }
 
-const AreaContext = React.createContext<{ x: ColorChannel; y: ColorChannel }>({
-  x: 'chroma',
-  y: 'lightness',
-});
+const AreaContext = React.createContext<{
+  x: ColorChannel;
+  y: ColorChannel;
+  hsv: boolean;
+}>({ x: 'chroma', y: 'lightness', hsv: false });
 
 function ColorPickerArea({
-  xChannel = 'chroma',
-  yChannel = 'lightness',
+  xChannel,
+  yChannel,
   className,
   children,
   ...props
 }: ColorPickerAreaProps) {
-  const { color, setColor, disabled } = useColorPicker();
+  const { color, setColor, disabled, space, hsv, setHsv } = useColorPicker();
+  const hsvMode = space === 'hsv' && !xChannel && !yChannel;
+  const x = xChannel ?? 'chroma';
+  const y = yChannel ?? 'lightness';
   const canvas = React.useRef<HTMLCanvasElement>(null);
-  const axes = { xChannel, yChannel };
+  const axes = { xChannel: x, yChannel: y };
   const hue = color.h;
   // Only the channels off the axes change the picture.
   const backdrop = formatColor(
-    setChannelValue(
-      setChannelValue({ ...color, alpha: 1 }, xChannel, 0),
-      yChannel,
-      0,
-    ),
+    setChannelValue(setChannelValue({ ...color, alpha: 1 }, x, 0), y, 0),
     'oklch',
   );
 
   React.useEffect(() => {
+    if (hsvMode) return;
     const el = canvas.current;
     const ctx = el?.getContext('2d');
     if (!el || !ctx) return;
@@ -536,75 +598,101 @@ function ColorPickerArea({
     const base = parseColor(backdrop, hue);
     if (base) {
       paintArea(ctx, base, {
-        xChannel,
-        yChannel,
+        xChannel: x,
+        yChannel: y,
         width: el.width,
         height: el.height,
       });
     }
-  }, [backdrop, hue, xChannel, yChannel]);
+  }, [hsvMode, backdrop, hue, x, y]);
 
   const drag = useDrag((event, el) => {
+    const point = { x: event.clientX, y: event.clientY };
+    const rect = el.getBoundingClientRect();
+    if (hsvMode) {
+      setHsv(hsvFromAreaPoint(hsv, point, rect, { dir: directionOf(el) }));
+      return;
+    }
     setColor(
-      areaColorFromPoint(
-        color,
-        { x: event.clientX, y: event.clientY },
-        el.getBoundingClientRect(),
-        { ...axes, dir: directionOf(el) },
-      ),
+      areaColorFromPoint(color, point, rect, { ...axes, dir: directionOf(el) }),
     );
   });
 
   return (
-    <AreaContext.Provider value={{ x: xChannel, y: yChannel }}>
+    <AreaContext.Provider value={{ x, y, hsv: hsvMode }}>
       <div
         data-slot="color-picker-area"
+        data-space={hsvMode ? 'hsv' : 'oklch'}
         data-disabled={disabled ? '' : undefined}
         data-vaul-no-drag=""
         className={cn(
-          'relative h-40 w-full touch-none rounded-md select-none data-disabled:opacity-50',
+          'relative h-48 w-full touch-none rounded-lg select-none data-disabled:opacity-50',
           className,
         )}
         {...drag}
         {...props}
       >
-        <canvas
-          ref={canvas}
-          width={96}
-          height={64}
-          aria-hidden="true"
-          data-slot="color-picker-area-background"
-          className="absolute inset-0 size-full rounded-[inherit] ring-1 ring-border ring-inset"
-        />
+        {hsvMode ? (
+          <div
+            aria-hidden="true"
+            data-slot="color-picker-area-background"
+            className="absolute inset-0 rounded-[inherit] ring-1 ring-border ring-inset"
+            style={{
+              background: `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, ${hueCss(hsv.h)})`,
+            }}
+          />
+        ) : (
+          <canvas
+            ref={canvas}
+            width={96}
+            height={64}
+            aria-hidden="true"
+            data-slot="color-picker-area-background"
+            className="absolute inset-0 size-full rounded-[inherit] ring-1 ring-border ring-inset"
+          />
+        )}
         {children ?? <ColorPickerAreaThumb />}
       </div>
     </AreaContext.Provider>
   );
 }
 
+const pct = (v: number) => `${Math.round(v * 100)}%`;
+
 function ColorPickerAreaThumb({
   className,
   'aria-label': ariaLabel = 'Color',
   ...props
 }: React.ComponentProps<'div'>) {
-  const { color, setColor, interactive, disabled, labels } = useColorPicker();
-  const { x, y } = React.useContext(AreaContext);
+  const { color, setColor, interactive, disabled, labels, hsv, setHsv } =
+    useColorPicker();
+  const { x, y, hsv: hsvMode } = React.useContext(AreaContext);
   const axes = { xChannel: x, yChannel: y };
-  const pos = areaThumbPosition(color, axes);
+  const pos = hsvMode ? hsvAreaPosition(hsv) : areaThumbPosition(color, axes);
+  const aria = hsvMode
+    ? {
+        'aria-valuemin': 0,
+        'aria-valuemax': 100,
+        'aria-valuenow': Math.round(hsv.v * 100),
+        'aria-valuetext': `${labels.saturation ?? 'Saturation'} ${pct(hsv.s)}, ${labels.brightness ?? 'Brightness'} ${pct(hsv.v)}`,
+      }
+    : {
+        // Numbers of the y channel; the text names both axes.
+        'aria-valuemin': CHANNEL_RANGE[y].min,
+        'aria-valuemax': CHANNEL_RANGE[y].max,
+        'aria-valuenow': Number(getChannelValue(color, y).toFixed(3)),
+        'aria-valuetext': `${channelValueText(color, x, labels)}, ${channelValueText(color, y, labels)}`,
+      };
   return (
     <div
       role="slider"
       tabIndex={disabled ? -1 : 0}
       aria-label={ariaLabel}
       aria-roledescription="2D slider"
-      // Numbers of the y channel; the text names both axes.
-      aria-valuemin={CHANNEL_RANGE[y].min}
-      aria-valuemax={CHANNEL_RANGE[y].max}
-      aria-valuenow={Number(getChannelValue(color, y).toFixed(3))}
-      aria-valuetext={`${channelValueText(color, x, labels)}, ${channelValueText(color, y, labels)}`}
+      {...aria}
       aria-disabled={disabled || undefined}
       data-slot="color-picker-area-thumb"
-      className={cn(THUMB_CLASS, className)}
+      className={cn(THUMB_CLASS, 'size-6', className)}
       style={{
         left: `${pos.x * 100}%`,
         top: `${pos.y * 100}%`,
@@ -617,7 +705,8 @@ function ColorPickerAreaThumb({
         });
         if (!step) return;
         event.preventDefault();
-        setColor(applyAreaStep(color, step, axes), true);
+        if (hsvMode) setHsv(stepHsvArea(hsv, step), true);
+        else setColor(applyAreaStep(color, step, axes), true);
       }}
       {...props}
     />
@@ -650,9 +739,12 @@ function ColorPickerChannelSlider({
   'aria-label': ariaLabel,
   ...props
 }: ColorPickerChannelSliderProps) {
-  const { color, setColor, interactive, disabled, labels } = useColorPicker();
+  const { color, setColor, interactive, disabled, labels, space, hsv, setHsv } =
+    useColorPicker();
   const vertical = orientation === 'vertical';
-  const ratio = channelRatio(color, channel);
+  // In HSV space the hue track is the HSV hue, matching the area above it.
+  const hsvHue = channel === 'hue' && space === 'hsv';
+  const ratio = hsvHue ? hsv.h / 360 : channelRatio(color, channel);
   const name =
     ariaLabel ?? labels[CHANNEL_NAMES[channel]] ?? DEFAULT_NAMES[channel];
 
@@ -662,7 +754,8 @@ function ColorPickerChannelSlider({
       ? 1 - (event.clientY - rect.top) / rect.height
       : (event.clientX - rect.left) / rect.width;
     if (!vertical && directionOf(el) === 'rtl') r = 1 - r;
-    setColor(colorAtRatio(color, channel, r));
+    if (hsvHue) setHsv({ ...hsv, h: Math.min(1, Math.max(0, r)) * 360 });
+    else setColor(colorAtRatio(color, channel, r));
   });
 
   const { min, max } = CHANNEL_RANGE[channel];
@@ -675,7 +768,7 @@ function ColorPickerChannelSlider({
       data-vaul-no-drag=""
       className={cn(
         'relative shrink-0 touch-none rounded-full select-none data-disabled:opacity-50',
-        vertical ? 'h-40 w-3' : 'h-3 w-full',
+        vertical ? 'h-48 w-2.5' : 'h-2.5 w-full',
         className,
       )}
       {...drag}
@@ -685,7 +778,11 @@ function ColorPickerChannelSlider({
         {channel === 'alpha' ? <ColorPickerTransparencyGrid /> : null}
         <div
           className="absolute inset-0 rounded-[inherit] ring-1 ring-border ring-inset"
-          style={{ background: channelGradient(color, channel, orientation) }}
+          style={{
+            background: hsvHue
+              ? `linear-gradient(to ${vertical ? 'top' : 'right'}, ${HUE_GRADIENT})`
+              : channelGradient(color, channel, orientation),
+          }}
         />
       </div>
       <div
@@ -694,15 +791,23 @@ function ColorPickerChannelSlider({
         aria-label={name}
         aria-valuemin={min}
         aria-valuemax={max}
-        aria-valuenow={Number(getChannelValue(color, channel).toFixed(3))}
-        aria-valuetext={channelValueText(color, channel, {
-          ...labels,
-          [CHANNEL_NAMES[channel]]: name,
-        })}
+        aria-valuenow={
+          hsvHue
+            ? Math.round(hsv.h)
+            : Number(getChannelValue(color, channel).toFixed(3))
+        }
+        aria-valuetext={
+          hsvHue
+            ? `${name} ${Math.round(hsv.h)} ${labels.degrees ?? 'degrees'}`
+            : channelValueText(color, channel, {
+                ...labels,
+                [CHANNEL_NAMES[channel]]: name,
+              })
+        }
         aria-orientation={orientation}
         aria-disabled={disabled || undefined}
         data-slot="color-picker-channel-slider-thumb"
-        className={cn(THUMB_CLASS, vertical ? 'left-1/2' : 'top-1/2')}
+        className={cn(SLIDER_THUMB_CLASS, vertical ? 'left-1/2' : 'top-1/2')}
         style={{
           [vertical ? 'top' : 'left']:
             `${(vertical ? 1 - ratio : ratio) * 100}%`,
@@ -718,6 +823,16 @@ function ColorPickerChannelSlider({
           });
           if (!step) return;
           event.preventDefault();
+          if (hsvHue) {
+            const h =
+              step.kind === 'delta'
+                ? Math.min(360, Math.max(0, hsv.h + step.steps))
+                : step.kind === 'min'
+                  ? 0
+                  : 360;
+            setHsv({ ...hsv, h }, true);
+            return;
+          }
           setColor(
             step.kind === 'delta'
               ? stepChannel(color, channel, step.steps)
@@ -843,24 +958,33 @@ function ColorPickerFormatSelect({
 }: Omit<React.ComponentProps<'select'>, 'value' | 'onChange'>) {
   const { format, setFormat, disabled } = useColorPicker();
   return (
-    <select
-      data-slot="color-picker-format-select"
-      aria-label={ariaLabel}
-      disabled={disabled}
-      value={format}
-      onChange={(event) => setFormat(event.target.value as ColorFormat)}
-      className={cn(
-        'h-8 shrink-0 rounded-sm border border-transparent bg-field px-2 text-sm uppercase outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50',
-        className,
-      )}
-      {...props}
+    <span
+      data-slot="color-picker-format-select-wrapper"
+      className="relative inline-flex shrink-0"
     >
-      {FORMATS.map((f) => (
-        <option key={f} value={f}>
-          {f}
-        </option>
-      ))}
-    </select>
+      <select
+        data-slot="color-picker-format-select"
+        aria-label={ariaLabel}
+        disabled={disabled}
+        value={format}
+        onChange={(event) => setFormat(event.target.value as ColorFormat)}
+        className={cn(
+          'h-9 w-20 appearance-none rounded-md border border-transparent bg-muted py-0 pr-6 pl-2.5 text-sm font-medium uppercase outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50',
+          className,
+        )}
+        {...props}
+      >
+        {FORMATS.map((f) => (
+          <option key={f} value={f}>
+            {f}
+          </option>
+        ))}
+      </select>
+      <ChevronDownIcon
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 right-2 size-4 -translate-y-1/2"
+      />
+    </span>
   );
 }
 
@@ -956,18 +1080,25 @@ function ColorPickerSavedColors({
   );
 }
 
+interface ColorPickerSaveTriggerProps extends React.ComponentProps<'button'> {
+  /** `swatch`: a dashed circle among the swatches. `icon`: a plain plus button. */
+  variant?: 'swatch' | 'icon';
+}
+
 function ColorPickerSaveTrigger({
+  variant = 'swatch',
   className,
   children,
   onClick,
   'aria-label': ariaLabel = 'Save color',
   ...props
-}: React.ComponentProps<'button'>) {
+}: ColorPickerSaveTriggerProps) {
   const { saveColor, disabled, readOnly } = useColorPicker();
   return (
     <button
       type="button"
       data-slot="color-picker-save-trigger"
+      data-variant={variant}
       aria-label={ariaLabel}
       title={ariaLabel}
       disabled={disabled || readOnly}
@@ -976,7 +1107,9 @@ function ColorPickerSaveTrigger({
         onClick?.(event);
       }}
       className={cn(
-        'inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-dashed border-border text-muted-foreground transition-colors outline-offset-2 hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-3.5',
+        variant === 'icon'
+          ? buttonVariants({ variant: 'ghost', size: 'icon-sm' })
+          : 'inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-dashed border-border text-muted-foreground transition-colors outline-offset-2 hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-3.5',
         className,
       )}
       {...props}
@@ -990,12 +1123,18 @@ interface EyeDropperResult {
   sRGBHex: string;
 }
 
+interface ColorPickerEyeDropperTriggerProps extends React.ComponentProps<'button'> {
+  /** Button look: bordered (default) or plain. */
+  variant?: 'outline' | 'ghost';
+}
+
 function ColorPickerEyeDropperTrigger({
+  variant = 'outline',
   className,
   children,
   'aria-label': ariaLabel = 'Pick a color from the screen',
   ...props
-}: React.ComponentProps<'button'>) {
+}: ColorPickerEyeDropperTriggerProps) {
   const { setColor, color, disabled, readOnly } = useColorPicker();
   // Known only in the browser; rendering after mount keeps hydration stable.
   const [supported, setSupported] = React.useState(false);
@@ -1024,13 +1163,382 @@ function ColorPickerEyeDropperTrigger({
           // The user cancelled.
         }
       }}
+      className={cn(buttonVariants({ variant, size: 'icon' }), className)}
+      {...props}
+    >
+      {children ?? <PipetteIcon aria-hidden="true" />}
+    </button>
+  );
+}
+
+interface ColorPickerWheelProps extends React.ComponentProps<'div'> {
+  /**
+   * `ring`: a hue ring around a saturation and brightness square (the
+   * children; an area by default). `disc`: hue by angle and saturation by
+   * distance from the centre, at the current brightness.
+   */
+  variant?: 'ring' | 'disc';
+}
+
+/** Hue wheel: angle is hue, 0 at the top, clockwise. Always HSV. */
+function ColorPickerWheel({
+  variant = 'ring',
+  className,
+  children,
+  ...props
+}: ColorPickerWheelProps) {
+  const { color, hsv, setHsv, interactive, disabled, labels } =
+    useColorPicker();
+  const disc = variant === 'disc';
+  const drag = useDrag((event, el) => {
+    // A press on the square inside the ring belongs to the square.
+    const point = { x: event.clientX, y: event.clientY };
+    const rect = el.getBoundingClientRect();
+    if (disc) setHsv(hsvFromDiscPoint(hsv, point, rect));
+    else setHsv({ ...hsv, h: hueFromRingPoint(point, rect) });
+  });
+  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (
+      !disc &&
+      (event.target as HTMLElement).closest('[data-slot="color-picker-area"]')
+    )
+      return;
+    drag.onPointerDown(event);
+  };
+  const pos = disc ? discPosition(hsv) : ringThumbPosition(hsv.h, 0.45);
+  const hueName = labels.hue ?? 'Hue';
+  const degrees = labels.degrees ?? 'degrees';
+  return (
+    <div
+      data-slot="color-picker-wheel"
+      data-variant={variant}
+      data-disabled={disabled ? '' : undefined}
+      data-vaul-no-drag=""
       className={cn(
-        buttonVariants({ variant: 'outline', size: 'icon' }),
+        'relative aspect-square w-full touch-none rounded-full select-none data-disabled:opacity-50',
+        className,
+      )}
+      {...drag}
+      onPointerDown={onPointerDown}
+      {...props}
+    >
+      <div
+        aria-hidden="true"
+        data-slot="color-picker-wheel-background"
+        className="absolute inset-0 rounded-full"
+        style={
+          disc
+            ? {
+                background: `radial-gradient(closest-side, #fff, transparent), conic-gradient(${HUE_GRADIENT})`,
+              }
+            : {
+                background: `conic-gradient(${HUE_GRADIENT})`,
+                mask: 'radial-gradient(farthest-side, transparent calc(80% - 1px), #000 80%)',
+              }
+        }
+      />
+      {disc ? (
+        // Brightness darkens the whole disc, as the area does.
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 rounded-full bg-black"
+          style={{ opacity: 1 - hsv.v }}
+        />
+      ) : (
+        <div className="absolute inset-1/4">
+          {children ?? <ColorPickerArea className="size-full rounded-md" />}
+        </div>
+      )}
+      <div
+        role="slider"
+        tabIndex={disabled ? -1 : 0}
+        aria-label={hueName}
+        aria-roledescription={disc ? '2D slider' : undefined}
+        aria-valuemin={0}
+        aria-valuemax={360}
+        aria-valuenow={Math.round(hsv.h)}
+        aria-valuetext={
+          disc
+            ? `${hueName} ${Math.round(hsv.h)} ${degrees}, ${labels.saturation ?? 'Saturation'} ${pct(hsv.s)}`
+            : `${hueName} ${Math.round(hsv.h)} ${degrees}`
+        }
+        aria-disabled={disabled || undefined}
+        data-slot="color-picker-wheel-thumb"
+        className={THUMB_CLASS}
+        style={{
+          left: `${pos.x * 100}%`,
+          top: `${pos.y * 100}%`,
+          background: disc ? toCss({ ...color, alpha: 1 }) : hueCss(hsv.h),
+        }}
+        onKeyDown={(event) => {
+          if (!interactive) return;
+          const one = event.shiftKey ? 10 : 1;
+          const spin = (by: number) => (((hsv.h + by) % 360) + 360) % 360;
+          const clampS = (v: number) =>
+            Math.min(1, Math.max(0, Math.round(v * 100) / 100));
+          let next: Hsv | null = null;
+          if (event.key === 'ArrowRight') next = { ...hsv, h: spin(one) };
+          else if (event.key === 'ArrowLeft') next = { ...hsv, h: spin(-one) };
+          else if (disc && event.key === 'ArrowUp')
+            next = { ...hsv, s: clampS(hsv.s + one / 100) };
+          else if (disc && event.key === 'ArrowDown')
+            next = { ...hsv, s: clampS(hsv.s - one / 100) };
+          else if (!disc && event.key === 'ArrowUp')
+            next = { ...hsv, h: spin(one) };
+          else if (!disc && event.key === 'ArrowDown')
+            next = { ...hsv, h: spin(-one) };
+          else if (event.key === 'Home') next = { ...hsv, h: 0 };
+          else if (event.key === 'End') next = { ...hsv, h: 359 };
+          if (!next) return;
+          event.preventDefault();
+          setHsv(next, true);
+        }}
+      />
+    </div>
+  );
+}
+
+interface ColorPickerGridProps extends React.ComponentProps<'div'> {
+  /** Rows of colours. Defaults to a grey row and twelve hues, dark to light. */
+  colors?: string[][];
+}
+
+const DEFAULT_GRID = paletteGrid();
+
+/** A palette grid: pick a cell with a click, or move with the arrow keys. */
+function ColorPickerGrid({
+  colors = DEFAULT_GRID,
+  className,
+  'aria-label': ariaLabel = 'Palette',
+  ...props
+}: ColorPickerGridProps) {
+  const { color, select, interactive, disabled } = useColorPicker();
+  const cells = React.useRef<(HTMLButtonElement | null)[][]>([]);
+  const selected = React.useMemo(() => {
+    for (let r = 0; r < colors.length; r++)
+      for (let c = 0; c < colors[r].length; c++) {
+        const parsed = parseColor(colors[r][c]);
+        if (parsed && sameColor(parsed, { ...color, alpha: 1 })) return [r, c];
+      }
+    return null;
+  }, [colors, color]);
+  // The roving tab stop: the selected cell, or the first one.
+  const [focus, setFocus] = React.useState<[number, number]>([0, 0]);
+  const stop = selected ?? focus;
+  const columns = Math.max(...colors.map((row) => row.length));
+  const move = (r: number, c: number) => {
+    const row = Math.min(colors.length - 1, Math.max(0, r));
+    const col = Math.min(colors[row].length - 1, Math.max(0, c));
+    setFocus([row, col]);
+    cells.current[row]?.[col]?.focus();
+  };
+  return (
+    <div
+      role="grid"
+      aria-label={ariaLabel}
+      aria-disabled={disabled || undefined}
+      data-slot="color-picker-grid"
+      data-disabled={disabled ? '' : undefined}
+      className={cn(
+        // The hairline sits on top, so a white or black cell keeps its edge.
+        'relative grid w-full overflow-hidden rounded-lg after:pointer-events-none after:absolute after:inset-0 after:z-20 after:rounded-[inherit] after:ring-1 after:ring-border after:ring-inset data-disabled:opacity-50',
+        className,
+      )}
+      style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
+      {...props}
+    >
+      {colors.map((row, r) => (
+        <div role="row" key={r} className="contents">
+          {row.map((value, c) => {
+            const isSelected = selected?.[0] === r && selected?.[1] === c;
+            return (
+              <div role="gridcell" key={c} className="relative aspect-square">
+                <button
+                  ref={(el) => {
+                    (cells.current[r] ??= [])[c] = el;
+                  }}
+                  type="button"
+                  data-slot="color-picker-grid-cell"
+                  data-state={isSelected ? 'checked' : 'unchecked'}
+                  aria-label={value}
+                  aria-pressed={isSelected}
+                  tabIndex={stop[0] === r && stop[1] === c ? 0 : -1}
+                  disabled={!interactive}
+                  onClick={() => {
+                    setFocus([r, c]);
+                    select(value);
+                  }}
+                  onKeyDown={(event) => {
+                    const dir =
+                      getComputedStyle(event.currentTarget).direction === 'rtl'
+                        ? -1
+                        : 1;
+                    const to: Record<string, [number, number]> = {
+                      ArrowRight: [r, c + dir],
+                      ArrowLeft: [r, c - dir],
+                      ArrowDown: [r + 1, c],
+                      ArrowUp: [r - 1, c],
+                      Home: [r, 0],
+                      End: [r, row.length - 1],
+                    };
+                    const target = to[event.key];
+                    if (!target) return;
+                    event.preventDefault();
+                    move(...target);
+                  }}
+                  className="absolute inset-0 outline-hidden focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring data-[state=checked]:z-10 data-[state=checked]:-m-0.5 data-[state=checked]:rounded-sm data-[state=checked]:border-[3px] data-[state=checked]:border-white data-[state=checked]:shadow-md"
+                  style={{ background: value }}
+                />
+              </div>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+interface ColorPickerChannelFieldsProps extends React.ComponentProps<'div'> {
+  /** Show the alpha field (percent). */
+  alpha?: boolean;
+}
+
+/**
+ * One field per channel of the current format (R, G, B; H, S, L; L, C, H; or
+ * the hex text), plus alpha in percent. Arrow keys step a number, ten with
+ * Shift; Enter or leaving the field applies it.
+ */
+function ColorPickerChannelFields({
+  alpha = true,
+  className,
+  ...props
+}: ColorPickerChannelFieldsProps) {
+  const { color, format, setColor, disabled, readOnly, invalid } =
+    useColorPicker();
+  const fields = channelFields(color, format);
+  if (alpha) fields.push(alphaField(color));
+  const [drafts, setDrafts] = React.useState<Record<string, string>>({});
+
+  const apply = (key: string, text: string) => {
+    setDrafts((d) => {
+      const { [key]: _gone, ...rest } = d;
+      return rest;
+    });
+    const next = colorFromFields(color, format, key, text);
+    if (next && formatColor(next, 'oklch') !== formatColor(color, 'oklch'))
+      setColor(next, true);
+  };
+
+  return (
+    <div
+      data-slot="color-picker-channel-fields"
+      data-format={format}
+      aria-invalid={invalid || undefined}
+      className={cn(
+        'flex h-9 min-w-0 flex-1 divide-x divide-border overflow-hidden rounded-md border border-border bg-background shadow-xs focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 aria-invalid:border-destructive',
+        disabled && 'pointer-events-none opacity-50',
         className,
       )}
       {...props}
     >
-      {children ?? <PipetteIcon aria-hidden="true" />}
+      {fields.map((field) => {
+        const numeric = field.key !== 'hex';
+        const step = format === 'oklch' && field.key === 'c' ? 0.01 : 1;
+        return (
+          <label
+            key={field.key}
+            data-slot="color-picker-channel-field"
+            data-channel={field.key}
+            className={cn(
+              'flex min-w-0 items-center justify-center px-1.5',
+              field.key === 'hex'
+                ? 'flex-[3]'
+                : field.key === 'alpha'
+                  ? 'flex-[1.4]'
+                  : 'flex-1',
+            )}
+          >
+            <input
+              type="text"
+              spellCheck={false}
+              autoComplete="off"
+              inputMode={numeric ? 'decimal' : undefined}
+              aria-label={field.label}
+              disabled={disabled}
+              readOnly={readOnly}
+              value={drafts[field.key] ?? field.value}
+              onChange={(event) =>
+                setDrafts((d) => ({ ...d, [field.key]: event.target.value }))
+              }
+              onFocus={(event) => event.currentTarget.select()}
+              onBlur={(event) => apply(field.key, event.currentTarget.value)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter') {
+                  event.preventDefault();
+                  apply(field.key, event.currentTarget.value);
+                } else if (event.key === 'Escape') {
+                  event.stopPropagation();
+                  setDrafts((d) => {
+                    const { [field.key]: _gone, ...rest } = d;
+                    return rest;
+                  });
+                } else if (
+                  numeric &&
+                  (event.key === 'ArrowUp' || event.key === 'ArrowDown')
+                ) {
+                  event.preventDefault();
+                  const by =
+                    (event.key === 'ArrowUp' ? 1 : -1) *
+                    step *
+                    (event.shiftKey ? 10 : 1);
+                  const n = Number(event.currentTarget.value) + by;
+                  apply(field.key, String(Math.round(n * 1000) / 1000));
+                }
+              }}
+              className={cn(
+                'w-full min-w-0 bg-transparent text-center text-sm tabular-nums outline-none',
+                field.key === 'hex' && 'font-mono',
+              )}
+            />
+            {field.suffix ? (
+              <span
+                aria-hidden="true"
+                className="text-muted-foreground text-xs"
+              >
+                {field.suffix}
+              </span>
+            ) : null}
+          </label>
+        );
+      })}
+    </div>
+  );
+}
+
+function ColorPickerCloseTrigger({
+  className,
+  children,
+  onClick,
+  'aria-label': ariaLabel = 'Close',
+  ...props
+}: React.ComponentProps<'button'>) {
+  const { close } = useColorPicker();
+  return (
+    <button
+      type="button"
+      data-slot="color-picker-close-trigger"
+      aria-label={ariaLabel}
+      onClick={(event) => {
+        close();
+        onClick?.(event);
+      }}
+      className={cn(
+        buttonVariants({ variant: 'ghost', size: 'icon-sm' }),
+        className,
+      )}
+      {...props}
+    >
+      {children ?? <XIcon aria-hidden="true" />}
     </button>
   );
 }
@@ -1061,12 +1569,15 @@ export {
   ColorPicker,
   ColorPickerArea,
   ColorPickerAreaThumb,
+  ColorPickerChannelFields,
   ColorPickerChannelInput,
   ColorPickerChannelSlider,
+  ColorPickerCloseTrigger,
   ColorPickerContent,
   ColorPickerControl,
   ColorPickerEyeDropperTrigger,
   ColorPickerFormatSelect,
+  ColorPickerGrid,
   ColorPickerLabel,
   ColorPickerSaveTrigger,
   ColorPickerSavedColors,
@@ -1076,13 +1587,19 @@ export {
   ColorPickerTransparencyGrid,
   ColorPickerTrigger,
   ColorPickerValueText,
+  ColorPickerWheel,
   useColorPicker,
 };
 export type {
   ColorPickerAreaProps,
+  ColorPickerChannelFieldsProps,
   ColorPickerChannelInputProps,
   ColorPickerChannelSliderProps,
+  ColorPickerEyeDropperTriggerProps,
+  ColorPickerGridProps,
+  ColorPickerSaveTriggerProps,
   ColorPickerSwatchProps,
   ColorPickerSwatchTriggerProps,
   ColorPickerValueTextProps,
+  ColorPickerWheelProps,
 };

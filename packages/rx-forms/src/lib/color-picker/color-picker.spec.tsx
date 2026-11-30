@@ -43,7 +43,7 @@ afterEach(() => {
 
 function Picker(props: ColorPickerProps) {
   return (
-    <ColorPicker inline {...props}>
+    <ColorPicker inline space="oklch" {...props}>
       <ColorPickerContent>
         <ColorPickerArea />
         <ColorPickerChannelSlider channel="hue" />
@@ -319,6 +319,7 @@ describe('ColorPicker', () => {
       return (
         <ColorPicker
           inline
+          space="oklch"
           value={value}
           onValueChange={(d) => setValue(d.valueAsString)}
         >
