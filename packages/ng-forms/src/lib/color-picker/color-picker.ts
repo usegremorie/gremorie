@@ -1646,7 +1646,7 @@ export class ColorPickerChannelFields {
   });
   protected readonly hostClass = computed(() =>
     cn(
-      'flex h-8 min-w-0 flex-1 divide-x divide-border overflow-hidden rounded-sm border border-transparent bg-field transition-[color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20',
+      'flex h-8 min-w-0 flex-1 divide-x divide-border overflow-hidden rounded-sm border border-border bg-field transition-[color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20',
       this.root.isDisabled() && 'pointer-events-none opacity-50',
       this.class(),
     ),
