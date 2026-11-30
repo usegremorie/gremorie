@@ -547,10 +547,10 @@ function useDrag(
 
 /** Thumb on the area, ring and disc: a white ring around the colour. */
 const THUMB_CLASS =
-  'absolute block size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white shadow-md ring-ring/50 transition-[box-shadow] outline-hidden hover:ring-4 focus-visible:ring-4 motion-reduce:transition-none';
+  'absolute block size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-3 border-white shadow-md ring-ring/50 transition-[box-shadow] outline-hidden hover:ring-4 focus-visible:ring-4 motion-reduce:transition-none';
 /** Thumb on a slider: a white disc with the colour as a dot in the middle. */
 const SLIDER_THUMB_CLASS =
-  'absolute block size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[5px] border-white shadow-md ring-ring/50 transition-[box-shadow] outline-hidden hover:ring-4 focus-visible:ring-4 motion-reduce:transition-none';
+  'absolute block size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-5 border-white shadow-md ring-ring/50 transition-[box-shadow] outline-hidden hover:ring-4 focus-visible:ring-4 motion-reduce:transition-none';
 
 interface ColorPickerAreaProps extends React.ComponentProps<'div'> {
   /**
@@ -638,7 +638,7 @@ function ColorPickerArea({
             data-slot="color-picker-area-background"
             className="absolute inset-0 rounded-[inherit] ring-1 ring-border ring-inset"
             style={{
-              background: `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, ${hueCss(hsv.h)})`,
+              background: `linear-gradient(to top, black, transparent), linear-gradient(to right, white, ${hueCss(hsv.h)})`,
             }}
           />
         ) : (
@@ -1229,11 +1229,11 @@ function ColorPickerWheel({
         style={
           disc
             ? {
-                background: `radial-gradient(closest-side, #fff, transparent), conic-gradient(${HUE_GRADIENT})`,
+                background: `radial-gradient(closest-side, white, transparent), conic-gradient(${HUE_GRADIENT})`,
               }
             : {
                 background: `conic-gradient(${HUE_GRADIENT})`,
-                mask: 'radial-gradient(farthest-side, transparent calc(80% - 1px), #000 80%)',
+                mask: 'radial-gradient(farthest-side, transparent calc(80% - 1px), black 80%)',
               }
         }
       />
@@ -1386,7 +1386,7 @@ function ColorPickerGrid({
                     event.preventDefault();
                     move(...target);
                   }}
-                  className="absolute inset-0 outline-hidden focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring data-[state=checked]:z-10 data-[state=checked]:-m-0.5 data-[state=checked]:rounded-sm data-[state=checked]:border-[3px] data-[state=checked]:border-white data-[state=checked]:shadow-md"
+                  className="absolute inset-0 outline-hidden focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring data-[state=checked]:z-10 data-[state=checked]:-m-0.5 data-[state=checked]:rounded-sm data-[state=checked]:border-3 data-[state=checked]:border-white data-[state=checked]:shadow-md"
                   style={{ background: value }}
                 />
               </div>
@@ -1451,11 +1451,12 @@ function ColorPickerChannelFields({
             data-channel={field.key}
             className={cn(
               'flex min-w-0 items-center justify-center px-1.5',
+              // Weights: hex 15, alpha 7, a channel 5.
               field.key === 'hex'
-                ? 'flex-[3]'
+                ? 'flex-15'
                 : field.key === 'alpha'
-                  ? 'flex-[1.4]'
-                  : 'flex-1',
+                  ? 'flex-7'
+                  : 'flex-5',
             )}
           >
             <input
