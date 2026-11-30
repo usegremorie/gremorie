@@ -308,6 +308,17 @@ describe('ColorPickerChannelFields', () => {
     expect(valueText()).toBe('rgb(51 0 214 / 0.5)');
   });
 
+  it('names each field in a tooltip', () => {
+    show(
+      <Inline defaultFormat="rgb">
+        <ColorPickerChannelFields />
+      </Inline>,
+    );
+    act(() => field('Green').focus());
+    const tip = q('[data-slot="color-picker-channel-field-tooltip"]');
+    expect(tip?.textContent).toContain('Green');
+  });
+
   it('drops a field that is not a number', () => {
     show(
       <Inline defaultFormat="rgb">
