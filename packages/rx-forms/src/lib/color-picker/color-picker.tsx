@@ -1444,7 +1444,7 @@ function ColorPickerChannelFields({
       data-format={format}
       aria-invalid={invalid || undefined}
       className={cn(
-        'flex h-8 min-w-0 flex-1 divide-x divide-border overflow-hidden rounded-sm border border-transparent bg-field transition-[color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20',
+        'flex h-8 min-w-0 flex-1 divide-x divide-border overflow-hidden rounded-sm border border-border bg-field transition-[color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20',
         disabled && 'pointer-events-none opacity-50',
         className,
       )}
