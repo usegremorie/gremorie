@@ -320,9 +320,9 @@ describe('ColorPickerChannelFields', () => {
     );
     expect(trigger.tagName).toBe('BUTTON');
     expect(trigger.textContent?.trim()).toBe('rgb');
-    expect(
-      q(`label[for="${trigger.id}"]`)?.textContent?.trim(),
-    ).toBe('Color format');
+    expect(q(`label[for="${trigger.id}"]`)?.textContent?.trim()).toBe(
+      'Color format',
+    );
     // jsdom lacks what the listbox calls to keep the active option in view.
     Element.prototype.scrollIntoView = () => undefined;
     trigger.click();

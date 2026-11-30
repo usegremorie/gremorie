@@ -65,6 +65,10 @@ import {
   type ColorFormat,
 } from '@gremorie/headless/color-picker';
 import { BrnPopover, BrnPopoverTrigger } from '@spartan-ng/brain/popover';
+import {
+  BrnTooltip,
+  provideBrnTooltipDefaultOptions,
+} from '@spartan-ng/brain/tooltip';
 import { buttonVariants, cn } from '@gremorie/ng-core';
 import {
   Select,
@@ -525,7 +529,7 @@ export class ColorPickerTrigger {
   );
 }
 
-const CONTENT_CLASS = 'flex w-80 flex-col gap-4';
+const CONTENT_CLASS = 'flex w-92 flex-col gap-4';
 
 @Component({
   selector: 'gr-color-picker-content',
@@ -1060,7 +1064,7 @@ export class ColorPickerFormatSelect {
   readonly ariaLabel = input<string>('Color format', { alias: 'aria-label' });
   readonly class = input<string>('');
   protected readonly triggerClass = computed(() =>
-    cn('w-20 font-medium uppercase', this.class()),
+    cn('w-26 font-medium uppercase', this.class()),
   );
 }
 
@@ -1589,14 +1593,35 @@ export class ColorPickerGrid {
 @Component({
   selector: 'gr-color-picker-channel-fields',
   standalone: true,
+  imports: [BrnTooltip],
+  providers: [
+    // Arrowless, like the DS tooltip.
+    provideBrnTooltipDefaultOptions({
+      arrowClasses: () => 'hidden',
+      svgClasses: 'hidden',
+    }),
+  ],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @for (field of fields(); track field.key) {
+      <ng-template #tip>
+        <div
+          data-slot="color-picker-channel-field-tooltip"
+          [class]="tooltipClass"
+          style="translate: 0 4px"
+        >
+          {{ field.label }}
+        </div>
+      </ng-template>
       <label
         data-slot="color-picker-channel-field"
         [attr.data-channel]="field.key"
         [class]="fieldClass(field.key)"
+        [brnTooltip]="tip"
+        position="top"
+        [showDelay]="300"
+        [hideDelay]="0"
       >
         <input
           type="text"
@@ -1634,6 +1659,9 @@ export class ColorPickerGrid {
 })
 export class ColorPickerChannelFields {
   protected readonly root = inject(ColorPicker);
+  /** The DS tooltip surface, naming each field on hover and focus. */
+  protected readonly tooltipClass =
+    'z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-sm border bg-popover-surface px-3 py-1.5 text-xs text-balance text-popover-foreground shadow-md fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95';
   /** Show the alpha field (percent). */
   readonly alpha = input(true, { transform: booleanAttribute });
   readonly class = input<string>('');
@@ -1655,7 +1683,7 @@ export class ColorPickerChannelFields {
   protected fieldClass(key: string): string {
     // Weights: hex 15, alpha 7, a channel 5.
     return cn(
-      'flex min-w-0 items-center justify-center px-1.5',
+      'flex min-w-0 items-center justify-center px-1',
       key === 'hex' ? 'flex-15' : key === 'alpha' ? 'flex-7' : 'flex-5',
     );
   }
