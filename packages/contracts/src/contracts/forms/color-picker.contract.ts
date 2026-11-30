@@ -72,6 +72,8 @@ export const colorPicker = defineContract({
       name: 'defaultFormat',
       type: "'oklch' | 'hex' | 'rgb' | 'hsl'",
       default: 'oklch',
+      options: ['oklch', 'hex', 'rgb', 'hsl'],
+      control: 'select',
       adapts: { ng: 'model: format' },
       desc: 'Initial format (uncontrolled).',
     },
