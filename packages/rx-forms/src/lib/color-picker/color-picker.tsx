@@ -43,13 +43,20 @@ import {
   type ColorChannel,
   type ColorFormat,
 } from '@gremorie/headless/color-picker';
-import { ChevronDownIcon, PipetteIcon, PlusIcon, XIcon } from 'lucide-react';
+import { PipetteIcon, PlusIcon, XIcon } from 'lucide-react';
 import { Popover as PopoverPrimitive } from 'radix-ui';
 import * as React from 'react';
 
 import { cn } from '@gremorie/rx-core';
 
 import { buttonVariants } from '../button/button';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../select/select';
 
 /**
  * ColorPicker - pick a colour on an area, a palette grid, a hue ring or a hue
@@ -951,39 +958,41 @@ function ColorPickerChannelInput({
 
 const FORMATS: ColorFormat[] = ['oklch', 'hex', 'rgb', 'hsl'];
 
+interface ColorPickerFormatSelectProps {
+  className?: string;
+  'aria-label'?: string;
+}
+
+/** The format of the value and of the channel fields, on the DS Select. */
 function ColorPickerFormatSelect({
   className,
   'aria-label': ariaLabel = 'Color format',
-  ...props
-}: Omit<React.ComponentProps<'select'>, 'value' | 'onChange'>) {
+}: ColorPickerFormatSelectProps) {
   const { format, setFormat, disabled } = useColorPicker();
   return (
     <span
-      data-slot="color-picker-format-select-wrapper"
-      className="relative inline-flex shrink-0"
+      data-slot="color-picker-format-select"
+      className="inline-flex shrink-0"
     >
-      <select
-        data-slot="color-picker-format-select"
-        aria-label={ariaLabel}
-        disabled={disabled}
+      <Select
         value={format}
-        onChange={(event) => setFormat(event.target.value as ColorFormat)}
-        className={cn(
-          'h-9 w-20 appearance-none rounded-md border border-transparent bg-muted py-0 pr-6 pl-2.5 text-sm font-medium uppercase outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50',
-          className,
-        )}
-        {...props}
+        onValueChange={(value) => setFormat(value as ColorFormat)}
+        disabled={disabled}
       >
-        {FORMATS.map((f) => (
-          <option key={f} value={f}>
-            {f}
-          </option>
-        ))}
-      </select>
-      <ChevronDownIcon
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 right-2 size-4 -translate-y-1/2"
-      />
+        <SelectTrigger
+          aria-label={ariaLabel}
+          className={cn('w-20 font-medium uppercase', className)}
+        >
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {FORMATS.map((f) => (
+            <SelectItem key={f} value={f} className="uppercase">
+              {f}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
     </span>
   );
 }
@@ -1435,7 +1444,7 @@ function ColorPickerChannelFields({
       data-format={format}
       aria-invalid={invalid || undefined}
       className={cn(
-        'flex h-9 min-w-0 flex-1 divide-x divide-border overflow-hidden rounded-md border border-border bg-background shadow-xs focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 aria-invalid:border-destructive',
+        'flex h-8 min-w-0 flex-1 divide-x divide-border overflow-hidden rounded-sm border border-transparent bg-field transition-[color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20',
         disabled && 'pointer-events-none opacity-50',
         className,
       )}
@@ -1593,6 +1602,7 @@ export {
 };
 export type {
   ColorPickerAreaProps,
+  ColorPickerFormatSelectProps,
   ColorPickerChannelFieldsProps,
   ColorPickerChannelInputProps,
   ColorPickerChannelSliderProps,
