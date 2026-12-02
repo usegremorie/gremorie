@@ -156,7 +156,7 @@ export function AppearanceControls({ lang }: { lang: string }) {
           />
         }
         label={t.accent}
-        popoverClassName="w-92"
+        popoverClassName="w-100"
         title={t.accent}
       >
         <ColorPicker
@@ -226,6 +226,7 @@ export function AppearanceControls({ lang }: { lang: string }) {
         description={t.translucencyHint}
         icon={<LayersIcon aria-hidden="true" />}
         label={t.translucency}
+        popoverClassName="w-100"
         title={t.translucency}
       >
         <div
