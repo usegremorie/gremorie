@@ -4,6 +4,12 @@
   "buildCommand": "npx nx build docs",
   "installCommand": "npm install --legacy-peer-deps",
   "outputDirectory": "apps/docs/.next",
+  "git": {
+    "deploymentEnabled": {
+      "**": false,
+      "main": true
+    }
+  },
   "headers": [
     {
       "source": "/(.*)",
