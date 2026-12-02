@@ -7,6 +7,7 @@ export {
   sameColor,
   toCss,
   toGamut,
+  toSrgb,
   type Color,
   type ColorFormat,
 } from './color';
@@ -37,3 +38,22 @@ export {
   type AreaAxes,
 } from './area';
 export { addSavedColor, removeSavedColor } from './saved';
+export {
+  alphaField,
+  channelFields,
+  colorFromFields,
+  discPosition,
+  fromHsv,
+  HUE_GRADIENT,
+  hsvAreaPosition,
+  hsvFromAreaPoint,
+  hsvFromDiscPoint,
+  hueCss,
+  hueFromRingPoint,
+  paletteGrid,
+  ringThumbPosition,
+  stepHsvArea,
+  toHsv,
+  type ChannelField,
+  type Hsv,
+} from './hsv';
