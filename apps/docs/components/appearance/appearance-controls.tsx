@@ -5,9 +5,11 @@ import { cn } from '@gremorie/rx-core';
 import {
   Button,
   ColorPicker,
-  ColorPickerChannelInput,
+  ColorPickerChannelFields,
   ColorPickerChannelSlider,
   ColorPickerContent,
+  ColorPickerEyeDropperTrigger,
+  ColorPickerFormatSelect,
   ColorPickerSaveTrigger,
   ColorPickerSavedColors,
   type ColorPickerValueChangeDetails,
@@ -154,7 +156,7 @@ export function AppearanceControls({ lang }: { lang: string }) {
           />
         }
         label={t.accent}
-        popoverClassName="w-88"
+        popoverClassName="w-92"
         title={t.accent}
       >
         <ColorPicker
@@ -165,12 +167,29 @@ export function AppearanceControls({ lang }: { lang: string }) {
           onValueChangeEnd={(d) => pick(d, true)}
           savedColors={state.saved}
           onSavedColorsChange={(saved) => update({ saved })}
-          channelLabels={{ hue: t.hue, chroma: t.chroma, degrees: t.degrees }}
+          channelLabels={t.channels}
         >
+          {/* Every part but the colour map: the accent keeps its lightness,
+              so hue and intensity are the two choices left. */}
           <ColorPickerContent className="w-full">
-            <ColorPickerChannelSlider aria-label={t.hue} channel="hue" />
-            <ColorPickerChannelSlider aria-label={t.chroma} channel="chroma" />
-            <ColorPickerChannelInput aria-label={t.hex} channel="hex" />
+            <div className="flex items-center gap-3">
+              <ColorPickerEyeDropperTrigger
+                aria-label={t.eyeDropper}
+                className="-ml-2"
+                variant="ghost"
+              />
+              <div className="grid flex-1 gap-3">
+                <ColorPickerChannelSlider aria-label={t.hue} channel="hue" />
+                <ColorPickerChannelSlider
+                  aria-label={t.chroma}
+                  channel="chroma"
+                />
+              </div>
+            </div>
+            <div className="flex gap-2">
+              <ColorPickerFormatSelect aria-label={t.format} />
+              <ColorPickerChannelFields alpha={false} />
+            </div>
             {/* DS colours, saved colours and the save button flow as one row. */}
             <div
               className="flex flex-wrap gap-2"
