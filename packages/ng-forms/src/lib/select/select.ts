@@ -267,7 +267,11 @@ export class SelectItemAligned {
       // it overhangs the trigger by its own padding, and it is wide enough to
       // reach the trigger's right edge.
       const left = panel.getBoundingClientRect().left + (to.left - before.left);
-      panel.style.minWidth = `${trigger.getBoundingClientRect().right - left}px`;
+      // Never below the panel's own min-width (min-w-32): Radix sets the
+      // reach on a wrapper, so the class floor still holds there.
+      const floor = parseFloat(getComputedStyle(panel).minWidth) || 0;
+      const reach = trigger.getBoundingClientRect().right - left;
+      panel.style.minWidth = `${Math.max(floor, reach)}px`;
       // The overlay may re-anchor a wider panel, so measure again.
       const from = firstTextRect(item) ?? before;
       const box = panel.getBoundingClientRect();

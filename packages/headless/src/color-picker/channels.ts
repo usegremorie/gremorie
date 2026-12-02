@@ -133,6 +133,10 @@ export interface ChannelLabels {
   hue?: string;
   alpha?: string;
   degrees?: string;
+  /** HSV parts: the area's x axis and the disc's radius. */
+  saturation?: string;
+  /** HSV parts: the area's y axis. */
+  brightness?: string;
 }
 
 const LABELS: Required<ChannelLabels> = {
@@ -141,6 +145,8 @@ const LABELS: Required<ChannelLabels> = {
   hue: 'Hue',
   alpha: 'Alpha',
   degrees: 'degrees',
+  saturation: 'Saturation',
+  brightness: 'Brightness',
 };
 
 /** Readable value for `aria-valuetext`, e.g. "Hue 200 degrees". */
