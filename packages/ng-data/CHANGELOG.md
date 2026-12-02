@@ -1,40 +1,5 @@
 # @gremorie/ng-data
 
-## 0.12.0
-
-### Minor Changes
-
-- 538cacd: PieChart: React now draws the same geometry as Angular (first slice at 12 o'clock, clockwise; donut hole at 60% of the radius). `centerValue` and `centerLabel` write a total in the donut hole; `framed` (as on BarChart) and `legend` turn off the chart's own frame and legend when it sits inside a Card that already lists the slices.
-
-### Patch Changes
-
-- 538cacd: Parity fixes between the React and Angular editions.
-
-  - `gr-dropdown-menu` no longer crashes on render. The trigger handed a template ref to the brain popover trigger, which expects a popover; it now opens the popover of the enclosing root, and the sibling `<ng-template brnPopoverContent>` needs no ref. `[content]` stays accepted (a template ref is ignored). The same fix applies to `gr-popover-trigger`, `gr-context-menu-trigger` and `open-in-trigger`. `gr-dropdown-menu-trigger` gains an `ariaLabel` input for icon-only triggers.
-  - `gr-accordion-content` hides closed panels (they kept their full height). Item, trigger and content take a `class` input merged with `cn`.
-  - Checkbox draws a dash when indeterminate, in both editions (it drew a check). The `gr-checkbox` host no longer adds a text line box, so a checkbox row is as tall as in React (16px, was 24px).
-  - `gr-input-group-input` stretches like React (`flex-1`), reaches the group's padding rules through its host, uses the React `Input` height (32px), and exposes `valueChange`, `ControlValueAccessor` and `inputmode`, like `gr-input`. `gr-input-group-textarea` lets its group grow, and an addon holding `gr-input-group-button` gets the same edge offset as in React.
-  - `gr-*` hosts merge a consumer `class` with `cn`, so it overrides built-in classes as `className` does in React (badge outline border, card, sidebar group and menu button, toggle-group item, alert, avatar, item, table, tabs, pagination, breadcrumb, menubar, navigation menu, progress, skeleton, spinner, resizable and others). `gr-toggle-group-item` keeps the outer corners rounded only on the first and last item.
-  - `gr-select-trigger` takes an `id`, so a `<label for>` points at the trigger button.
-  - React `SidebarSeparator` no longer overflows its sidebar by 16px.
-  - Angular AreaChart puts `aspect-video` on the padded frame, as React does, and strokes only the top edge (1px, the React default) instead of the whole closed area.
-  - `gr-slider` keeps the per-thumb `thumbAriaLabel` (the brain thumb overwrote it).
-  - `gr-switch` takes an `ariaLabel` input, forwarded to the switch button (React `aria-label`).
-  - Angular Calendar shows the selected day: it styled `data-[selected]`, but the brain marks a picked day with `data-selected-single` (range start/end get the same fill, range middle the accent).
-  - React Calendar root is `relative`, so the previous/next buttons stay inside the calendar instead of escaping to the page corners.
-  - Angular bar charts key their bands by index, not label: repeated categories (J, F, M, A, M, J) keep one bar each, as in React.
-
-- 538cacd: Components in both editions style with tokens instead of hard-coded values.
-
-  - New tokens: `--radius-xs` (`calc(var(--radius-base) * 0.2)`, `rounded-xs`), `--text-2xs` (0.625rem, `text-2xs`), `--animate-pop-in` and `--animate-fade-in`.
-  - Checkbox corners use `rounded-xs` (2px at the default base, was 4px). Chart-artifact legend swatches go from 3px to `rounded-xs`.
-  - InputGroup addon `kbd`, InputGroup `xs`/`icon-xs` buttons and the Angular PromptInput header/footer referenced an undefined `--radius`, which rendered square corners; they now use `rounded-sm`.
-  - The Toaster (Sonner) set `--border-radius: var(--radius)`, an undefined token, so toasts had square corners; both editions now use `var(--radius-md)`, like Popover and DropdownMenu.
-  - The outline SidebarMenuButton wrapped its oklch border token in `hsl()`, which dropped the outline; it now uses the token directly.
-  - Pixel values moved to the spacing scale with the same rendered size (`ring-3`, `min-w-32`, `w-60`, `text-2xs`, ...); InputGroup negative offsets snap to the scale (under 1px of difference).
-
-- 538cacd: Tooltips, including chart tooltips, round their corners with `--radius-sm` (6px at the default base) instead of `--radius-md` / `--radius-lg`.
-
 ## 0.11.0
 
 ### Minor Changes

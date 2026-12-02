@@ -1668,9 +1668,8 @@ export class ColorPickerChannelFields {
   protected readonly drafts = signal<Record<string, string>>({});
   protected readonly fields = computed(() => {
     const color = this.root.color();
-    const labels = this.root.channelLabels();
-    const fields = channelFields(color, this.root.format(), labels);
-    if (this.alpha()) fields.push(alphaField(color, labels));
+    const fields = channelFields(color, this.root.format());
+    if (this.alpha()) fields.push(alphaField(color));
     return fields;
   });
   protected readonly hostClass = computed(() =>
