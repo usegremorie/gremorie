@@ -1,26 +1,18 @@
 ---
 title: Color Picker
-description: Pick a colour on an area, a palette grid, a hue ring or a disc, type it per channel in any CSS format, choose from swatches and keep saved colours. Popover or inline, with alpha.
+description: Pick a colour on an OKLCH area and channel sliders, type it in any CSS format, choose from swatches and keep saved colours. Popover or inline, with alpha.
 ---
 
 import { ColorPickerPreview } from '@/components/preview/forms/color-picker';
 import { ColorPickerInlinePreview } from '@/components/preview/forms/color-picker-inline';
 import { ColorPickerAlphaPreview } from '@/components/preview/forms/color-picker-alpha';
 import { ColorPickerSavedPreview } from '@/components/preview/forms/color-picker-saved';
-import { ColorPickerGridPreview } from '@/components/preview/forms/color-picker-grid';
-import { ColorPickerWheelPreview } from '@/components/preview/forms/color-picker-wheel';
-import { ColorPickerOklchPreview } from '@/components/preview/forms/color-picker-oklch';
 
 ## Overview
 
-`ColorPicker` is a set of parts sharing one state: a 2D area, a palette grid, a hue ring or disc, channel sliders, channel fields, swatches and saved colours. Compose only the parts you need. It opens in a popover from `ColorPickerTrigger`, or renders in place with `inline`.
+`ColorPicker` is a set of parts sharing one state: a 2D area, channel sliders, a text field, swatches and saved colours. Compose only the parts you need. It opens in a popover from `ColorPickerTrigger`, or renders in place with `inline`.
 
-The value is always kept in **OKLCH**, the same space as the design tokens, so a wide-gamut choice is kept as chosen. `space` only sets the coordinates of the area, the hue slider, the ring and the disc:
-
-- **`hsv`** (default): the classic saturation by brightness square that people know from design tools.
-- **`oklch`**: chroma by lightness, with even steps for the eye. A grey keeps its hue when chroma comes back.
-
-`format` only changes how the value is printed: `hex`, `rgb` and `hsl` print the closest colour an sRGB screen can show; `oklch` prints the exact value.
+Colours stay in **OKLCH** while editing, the same space as the design tokens. A step on the area or a slider changes perceived lightness evenly, a gray keeps its hue when chroma comes back, and a wide-gamut choice is kept as chosen. `format` only changes how the value is printed: `hex`, `rgb` and `hsl` print the closest colour an sRGB screen can show; `oklch` prints the exact value.
 
 Use it when people may choose **any** colour. For a short fixed palette, a `RadioGroup` of swatches is simpler.
 
@@ -39,14 +31,10 @@ ColorPicker                       root, shared state
 │  ├─ ColorPickerTrigger          opens the popover; shows the current colour
 │  └─ ColorPickerChannelInput     text field: css, hex or one channel
 └─ ColorPickerContent             panel (popover, or in place with inline)
-   ├─ ColorPickerCloseTrigger     closes the popover
-   ├─ ColorPickerArea             2D area: saturation × brightness, or chroma × lightness
+   ├─ ColorPickerArea             2D area, chroma × lightness by default
    │  └─ ColorPickerAreaThumb
-   ├─ ColorPickerGrid             palette grid, in place of the area
-   ├─ ColorPickerWheel            hue ring around a square, or a disc
    ├─ ColorPickerChannelSlider    hue, alpha, lightness or chroma
    ├─ ColorPickerFormatSelect     oklch, hex, rgb, hsl
-   ├─ ColorPickerChannelFields    one field per channel of the format, plus alpha
    ├─ ColorPickerEyeDropperTrigger  only where the browser supports it
    ├─ ColorPickerSwatchGroup
    │  └─ ColorPickerSwatchTrigger
@@ -187,34 +175,26 @@ export class Example {
 | `required`                              | `boolean`                                                    | `false`          | Marks the hidden form input as required.                                                                                         |
 | `invalid`                               | `boolean`                                                    | `false`          | Error styling on the trigger and field.                                                                                          |
 | `name`                                  | `string`                                                     | -                | Form field name: renders a hidden input with the value.                                                                          |
-| `space`                                 | `"hsv" \| "oklch"`                                           | `"hsv"`          | Coordinates of the area, hue slider, ring and disc. The value stays OKLCH.                                                       |
-| `channelLabels`                         | `ChannelLabels`                                              | -                | Channel names in assistive text and in the channel fields (`{ hue: "Matiz", red: "Vermelho", degrees: "graus" }`).               |
+| `channelLabels`                         | `ChannelLabels`                                              | -                | Words used in assistive text (`{ hue: "Matiz", degrees: "graus" }`).                                                             |
 
 ### Parts
 
-| Part                           | Props                               | Notes                                                                                                                                                                          |
-| ------------------------------ | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `ColorPickerArea`              | `xChannel`, `yChannel`              | Follows `space` by default. Setting a channel draws the OKLCH area on those axes; the y channel grows upwards and colours outside sRGB show faded.                             |
-| `ColorPickerGrid`              | `colors`                            | Rows of colours. By default a grey row and twelve hues, dark to light. Arrow keys move between cells.                                                                          |
-| `ColorPickerWheel`             | `variant = "ring"`                  | `ring`: a hue ring around a saturation and brightness square. `disc`: hue by angle and saturation by distance from the centre.                                                 |
-| `ColorPickerChannelSlider`     | `channel` (required), `orientation` | Alpha draws over a checkerboard. In `hsv` space the hue track is the HSV hue.                                                                                                  |
-| `ColorPickerChannelFields`     | `alpha = true`                      | One field per channel of the format, with its name in a tooltip. `Enter` applies, arrows step, `Shift` steps ten.                                                              |
-| `ColorPickerEyeDropperTrigger` | `variant = "outline"`               | Takes a colour from the screen. Not rendered where the browser lacks the EyeDropper API.                                                                                       |
-| `ColorPickerSaveTrigger`       | `variant = "swatch"`                | `swatch`: a plus in the saved row. `icon`: a small button for a section header.                                                                                                |
-| `ColorPickerCloseTrigger`      | -                                   | Closes the popover.                                                                                                                                                            |
-| `ColorPickerChannelInput`      | `channel = "css"`                   | `css` follows `format`; `hex` is always hex; a channel shows its number (percent for lightness and alpha). Invalid text is kept until blur, then the last valid value returns. |
-| `ColorPickerSwatchTrigger`     | `value` (required)                  | `aria-pressed` when it matches the current colour.                                                                                                                             |
-| `ColorPickerSwatch`            | `value`, `respectAlpha = true`      | Static swatch.                                                                                                                                                                 |
-| `ColorPickerSavedColors`       | -                                   | Renders the saved colours; put `ColorPickerSaveTrigger` inside.                                                                                                                |
-| `ColorPickerValueText`         | `format`                            | Prints the value, in the picker's format unless set.                                                                                                                           |
+| Part                       | Props                                           | Notes                                                                                                                                                                          |
+| -------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ColorPickerArea`          | `xChannel = "chroma"`, `yChannel = "lightness"` | The y channel grows upwards. Colours outside sRGB show faded.                                                                                                                  |
+| `ColorPickerChannelSlider` | `channel` (required), `orientation`             | Alpha draws over a checkerboard.                                                                                                                                               |
+| `ColorPickerChannelInput`  | `channel = "css"`                               | `css` follows `format`; `hex` is always hex; a channel shows its number (percent for lightness and alpha). Invalid text is kept until blur, then the last valid value returns. |
+| `ColorPickerSwatchTrigger` | `value` (required)                              | `aria-pressed` when it matches the current colour.                                                                                                                             |
+| `ColorPickerSwatch`        | `value`, `respectAlpha = true`                  | Static swatch.                                                                                                                                                                 |
+| `ColorPickerSavedColors`   | -                                               | Renders the saved colours; put `ColorPickerSaveTrigger` inside.                                                                                                                |
+| `ColorPickerValueText`     | `format`                                        | Prints the value, in the picker's format unless set.                                                                                                                           |
 
 ## Composition
 
-1. **Pick the parts.** A brand-colour field needs the trigger and a panel with area and hue. An opacity-aware fill adds the alpha slider. For a fixed lightness, such as a theme accent, leave the area out and keep the hue and chroma sliders.
-2. **Choose one 2D part.** The area, the grid, the ring and the disc all pick the same colour; show one of them.
-3. **Keep it inline** inside settings panels and sheets; use the popover next to other form fields.
-4. **Store saved colours** where the app keeps preferences: they are controlled with `savedColors` / `onSavedColorsChange`.
-5. **Use `onValueChangeEnd`** for anything expensive (saving, network). `onValueChange` fires on every drag step.
+1. **Pick the parts.** A brand-colour field needs the trigger, the field and a panel with area and hue. An opacity-aware fill adds the alpha slider.
+2. **Keep it inline** inside settings panels and sheets; use the popover next to other form fields.
+3. **Store saved colours** where the app keeps preferences: they are controlled with `savedColors` / `onSavedColorsChange`.
+4. **Use `onValueChangeEnd`** for anything expensive (saving, network). `onValueChange` fires on every drag step.
 
 ## Variations
 
@@ -222,30 +202,6 @@ export class Example {
 
 <ComponentPreview name="forms/color-picker-inline">
   <ColorPickerInlinePreview />
-</ComponentPreview>
-
-### OKLCH space
-
-`space="oklch"` turns the area into chroma by lightness and the hue slider into the OKLCH hue: even steps for the eye, as in the design tokens.
-
-<ComponentPreview name="forms/color-picker-oklch">
-  <ColorPickerOklchPreview />
-</ComponentPreview>
-
-### Palette grid
-
-A grid of ready colours in place of the area, with the channel fields to adjust one.
-
-<ComponentPreview name="forms/color-picker-grid">
-  <ColorPickerGridPreview />
-</ComponentPreview>
-
-### Hue ring and disc
-
-`ColorPickerWheel` draws a hue ring around a saturation and brightness square, or with `variant="disc"` a disc: hue by angle, saturation by distance from the centre.
-
-<ComponentPreview name="forms/color-picker-wheel">
-  <ColorPickerWheelPreview />
 </ComponentPreview>
 
 ### With alpha
@@ -269,9 +225,7 @@ No area: hue and chroma sliders, a field and saved colours. Press `Delete` on a 
 - **Roles**: the area thumb and each channel thumb are `role="slider"` with `aria-valuetext` in words, e.g. "Hue 200 degrees" or "Chroma 0.1, Lightness 70%". Translate the words with `channelLabels`.
 - **Keyboard on sliders**: arrows move one step, `Shift` + arrows ten, `PageUp` / `PageDown` ten, `Home` / `End` jump to the ends. In right-to-left pages the left and right arrows swap.
 - **Keyboard on the area**: left and right move the x channel, up and down the y channel, `PageUp` / `PageDown` page y, `Home` / `End` jump x.
-- **Ring and disc**: the thumb is a `role="slider"` for hue; arrows turn it. On the disc, up and down change saturation.
-- **Grid**: each colour is a button named by its value, with `aria-pressed` on the current one. Arrows move between cells, `Home` / `End` jump to the ends of the row.
-- **Fields**: `Enter` applies the text, `Escape` drops it. Each channel field is named, and the name shows in a tooltip; translate the names with `channelLabels`.
+- **Field**: `Enter` applies the text, `Escape` drops it.
 - **Saved colours**: each one is a button named by its value; `Delete` or `Backspace` removes it and focus stays in the group.
 - **Eye dropper**: rendered only where the browser has the EyeDropper API (desktop Chromium today).
 - **Motion**: the thumb has no transition under `prefers-reduced-motion`.

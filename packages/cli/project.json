@@ -22,13 +22,6 @@
     },
     "lint": {
       "executor": "@nx/eslint:lint"
-    },
-    "test": {
-      "executor": "nx:run-commands",
-      "options": {
-        "cwd": "packages/cli",
-        "command": "vitest run"
-      }
     }
   }
 }

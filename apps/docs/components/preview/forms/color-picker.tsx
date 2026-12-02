@@ -3,9 +3,8 @@
 import {
   ColorPicker,
   ColorPickerArea,
-  ColorPickerChannelFields,
+  ColorPickerChannelInput,
   ColorPickerChannelSlider,
-  ColorPickerCloseTrigger,
   ColorPickerContent,
   ColorPickerControl,
   ColorPickerEyeDropperTrigger,
@@ -13,43 +12,47 @@ import {
   ColorPickerLabel,
   ColorPickerSaveTrigger,
   ColorPickerSavedColors,
+  ColorPickerSwatchGroup,
+  ColorPickerSwatchTrigger,
   ColorPickerTrigger,
 } from '@gremorie/rx-forms';
 
+const PRESETS = [
+  'oklch(0.63 0.2 25)',
+  'oklch(0.7 0.18 55)',
+  'oklch(0.8 0.16 90)',
+  'oklch(0.65 0.17 150)',
+  'oklch(0.6 0.12 200)',
+  'oklch(0.55 0.2 260)',
+  'oklch(0.55 0.22 295)',
+  'oklch(0.6 0.2 350)',
+];
+
 export function ColorPickerPreview() {
   return (
-    <ColorPicker
-      defaultValue="#5b5bd6"
-      defaultFormat="rgb"
-      defaultSavedColors={['#e5484d', '#f76b15', '#30a46c', '#0090ff']}
-    >
-      <ColorPickerControl>
+    <ColorPicker defaultValue="oklch(0.55 0.2 260)">
+      <ColorPickerLabel>Brand color</ColorPickerLabel>
+      <ColorPickerControl className="w-60">
         <ColorPickerTrigger />
+        <ColorPickerChannelInput />
       </ColorPickerControl>
       <ColorPickerContent>
-        <div className="flex items-center justify-between">
-          <ColorPickerLabel className="text-base">Brand color</ColorPickerLabel>
-          <ColorPickerCloseTrigger className="-mr-1.5" />
-        </div>
         <ColorPickerArea />
-        <div className="flex items-center gap-3">
-          <ColorPickerEyeDropperTrigger variant="ghost" className="-ml-2" />
-          <div className="grid flex-1 gap-3">
-            <ColorPickerChannelSlider channel="hue" />
-            <ColorPickerChannelSlider channel="alpha" />
-          </div>
-        </div>
+        <ColorPickerChannelSlider channel="hue" />
+        <ColorPickerChannelSlider channel="alpha" />
         <div className="flex gap-2">
           <ColorPickerFormatSelect />
-          <ColorPickerChannelFields />
+          <ColorPickerChannelInput />
+          <ColorPickerEyeDropperTrigger />
         </div>
-        <div className="grid gap-2">
-          <div className="flex items-center justify-between">
-            <span className="font-medium text-sm">Saved colors</span>
-            <ColorPickerSaveTrigger variant="icon" className="-mr-1.5" />
-          </div>
-          <ColorPickerSavedColors />
-        </div>
+        <ColorPickerSwatchGroup aria-label="Presets">
+          {PRESETS.map((color) => (
+            <ColorPickerSwatchTrigger key={color} value={color} />
+          ))}
+        </ColorPickerSwatchGroup>
+        <ColorPickerSavedColors>
+          <ColorPickerSaveTrigger />
+        </ColorPickerSavedColors>
       </ColorPickerContent>
     </ColorPicker>
   );
