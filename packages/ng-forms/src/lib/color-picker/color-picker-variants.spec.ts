@@ -80,7 +80,7 @@ const PARTS = [
             <gr-color-picker-channel-fields [alpha]="false" />
           }
           @case ('save-icon') {
-            <button gr-color-picker-save-trigger variant="icon"></button>
+            <button gr-color-picker-save-trigger variant="icon" aria-label="Save color"></button>
           }
         }
         <gr-color-picker-value-text />
