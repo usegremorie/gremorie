@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
-import { TooltipProvider } from '@gremorie/rx-overlays';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { AppearanceControls } from './appearance-controls';
+import { TooltipProvider } from '@gremorie/rx-overlays';
 
 import { APPEARANCE_KEY } from '@/lib/appearance';
+import { AppearanceControls } from './appearance-controls';
 
 (
   globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -102,6 +102,28 @@ describe('AppearanceControls', () => {
     expect(
       presets.compareDocumentPosition(saved) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
+  });
+
+  it('offers the picker fields and format, with no colour map', () => {
+    render();
+    act(() => button('Accent color')!.click());
+    expect(
+      document.querySelector('[data-slot="color-picker-channel-fields"]'),
+    ).not.toBeNull();
+    expect(
+      document.querySelector('[data-slot="color-picker-format-select"]'),
+    ).not.toBeNull();
+    // No 2D map: no area, wheel or palette grid.
+    for (const slot of ['area', 'wheel', 'grid'])
+      expect(
+        document.querySelector(`[data-slot="color-picker-${slot}"]`),
+        slot,
+      ).toBeNull();
+    // Accent colours carry no alpha.
+    expect(
+      document.querySelector('[role="slider"][aria-label="Alpha"]'),
+    ).toBeNull();
+    expect(document.querySelector('input[aria-label="Alpha"]')).toBeNull();
   });
 
   it('picks an accent from a radio group and saves it', () => {

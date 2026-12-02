@@ -225,41 +225,6 @@
   },
   {
     "file": "theme.css",
-    "selector": ":root",
-    "prop": "--chart-seq-1",
-    "to": "var(--color-blue-100)",
-    "reason": "Sequential is one scale for both themes: a bigger value is always darker."
-  },
-  {
-    "file": "theme.css",
-    "selector": ":root",
-    "prop": "--chart-seq-2",
-    "to": "var(--color-blue-300)",
-    "reason": "Sequential is one scale for both themes: a bigger value is always darker."
-  },
-  {
-    "file": "theme.css",
-    "selector": ":root",
-    "prop": "--chart-seq-3",
-    "to": "var(--color-blue-500)",
-    "reason": "Sequential is one scale for both themes: a bigger value is always darker."
-  },
-  {
-    "file": "theme.css",
-    "selector": ":root",
-    "prop": "--chart-seq-4",
-    "to": "var(--color-blue-700)",
-    "reason": "Sequential is one scale for both themes: a bigger value is always darker."
-  },
-  {
-    "file": "theme.css",
-    "selector": ":root",
-    "prop": "--chart-seq-5",
-    "to": "var(--color-blue-900)",
-    "reason": "Sequential is one scale for both themes: a bigger value is always darker."
-  },
-  {
-    "file": "theme.css",
     "selector": "@theme",
     "prop": "--color-black-a3",
     "to": "oklch(0 0 0 / 0.03)",

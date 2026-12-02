@@ -1,12 +1,9 @@
 import { Fragment, type ReactNode } from 'react';
 
 /**
- * One row of a showcase column:
- *   a card          fills the column
- *   { pair }        two cards side by side, half the column each
- *   { split }       two sub-columns that stack their own rows; only in a
- *                   double column (e.g. a menu pair over a form on the left,
- *                   two device cards on the right)
+ * The showcase grid: fixed 375px columns, 40px apart, cards stacked 40px
+ * apart inside each column. Columns are explicit (not CSS masonry) so every
+ * card keeps its place, column by column.
  */
 export type ShowcaseRow =
   | ReactNode
