@@ -104,6 +104,28 @@ describe('AppearanceControls', () => {
     ).toBeTruthy();
   });
 
+  it('offers the picker fields and format, with no colour map', () => {
+    render();
+    act(() => button('Accent color')!.click());
+    expect(
+      document.querySelector('[data-slot="color-picker-channel-fields"]'),
+    ).not.toBeNull();
+    expect(
+      document.querySelector('[data-slot="color-picker-format-select"]'),
+    ).not.toBeNull();
+    // No 2D map: no area, wheel or palette grid.
+    for (const slot of ['area', 'wheel', 'grid'])
+      expect(
+        document.querySelector(`[data-slot="color-picker-${slot}"]`),
+        slot,
+      ).toBeNull();
+    // Accent colours carry no alpha.
+    expect(
+      document.querySelector('[role="slider"][aria-label="Alpha"]'),
+    ).toBeNull();
+    expect(document.querySelector('input[aria-label="Alpha"]')).toBeNull();
+  });
+
   it('picks an accent from a radio group and saves it', () => {
     render();
     act(() => button('Accent color')!.click());
