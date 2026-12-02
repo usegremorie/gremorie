@@ -170,7 +170,7 @@ export const colorPicker = defineContract({
     {
       name: 'channelLabels',
       type: 'ChannelLabels',
-      desc: 'Words for channel names in assistive text, to translate them.',
+      desc: 'Channel names in assistive text and in the channel fields, to translate them.',
     },
     {
       name: 'space',
