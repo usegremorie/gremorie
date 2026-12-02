@@ -6,7 +6,6 @@ import { Geist_Mono, Inter } from 'next/font/google';
 
 import type { ReactNode } from 'react';
 
-import { PwaProvider } from '@/components/pwa/pwa-provider';
 import { SiteTabBar } from '@/components/site-tab-bar';
 import { provider } from '@/lib/layout.shared';
 
@@ -74,10 +73,8 @@ export default async function LangLayout({
             },
           }}
         >
-          <PwaProvider lang={lang}>
-            {children}
-            <SiteTabBar lang={lang} />
-          </PwaProvider>
+          {children}
+          <SiteTabBar lang={lang} />
         </RootProvider>
         <Analytics />
       </body>
