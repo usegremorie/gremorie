@@ -1,6 +1,6 @@
 {
   "name": "@gremorie/ng-forms",
-  "version": "0.12.0",
+  "version": "0.11.0",
   "description": "Form primitives for Angular - Input, Label, Textarea, Checkbox, RadioGroup, Field, Select, Switch, Slider, Toggle, ToggleGroup, ButtonGroup, InputOTP, InputGroup, Calendar, DatePicker, ColorPicker and Form. Companion to Spartan-ng. Part of Gremorie.",
   "license": "MIT",
   "repository": {
@@ -39,7 +39,7 @@
     "@gremorie/ng-core": ">=0.5.1"
   },
   "dependencies": {
-    "@gremorie/headless": "^0.12.0"
+    "@gremorie/headless": "^0.11.0"
   },
   "sideEffects": false,
   "homepage": "https://gremorie.com",

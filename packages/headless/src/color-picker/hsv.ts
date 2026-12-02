@@ -12,7 +12,6 @@ import {
   type Color,
   type ColorFormat,
 } from './color';
-import { DEFAULT_CHANNEL_LABELS, type ChannelLabels } from './channels';
 import type { AreaStep } from './keyboard';
 
 registerMode(modeHsv);
@@ -197,34 +196,25 @@ export interface ChannelField {
 
 const FIELD_SPECS: Record<
   ColorFormat,
-  {
-    key: string;
-    label: keyof ChannelLabels;
-    min?: number;
-    max?: number;
-    suffix?: string;
-  }[]
+  { key: string; label: string; min?: number; max?: number; suffix?: string }[]
 > = {
-  hex: [{ key: 'hex', label: 'hex' }],
+  hex: [{ key: 'hex', label: 'Hex' }],
   rgb: [
-    { key: 'r', label: 'red', min: 0, max: 255 },
-    { key: 'g', label: 'green', min: 0, max: 255 },
-    { key: 'b', label: 'blue', min: 0, max: 255 },
+    { key: 'r', label: 'Red', min: 0, max: 255 },
+    { key: 'g', label: 'Green', min: 0, max: 255 },
+    { key: 'b', label: 'Blue', min: 0, max: 255 },
   ],
   hsl: [
-    { key: 'h', label: 'hue', min: 0, max: 360 },
-    { key: 's', label: 'saturation', min: 0, max: 100, suffix: '%' },
-    { key: 'l', label: 'lightness', min: 0, max: 100, suffix: '%' },
+    { key: 'h', label: 'Hue', min: 0, max: 360 },
+    { key: 's', label: 'Saturation', min: 0, max: 100, suffix: '%' },
+    { key: 'l', label: 'Lightness', min: 0, max: 100, suffix: '%' },
   ],
   oklch: [
-    { key: 'l', label: 'lightness', min: 0, max: 100, suffix: '%' },
-    { key: 'c', label: 'chroma', min: 0, max: 0.4 },
-    { key: 'h', label: 'hue', min: 0, max: 360 },
+    { key: 'l', label: 'Lightness', min: 0, max: 100, suffix: '%' },
+    { key: 'c', label: 'Chroma', min: 0, max: 0.4 },
+    { key: 'h', label: 'Hue', min: 0, max: 360 },
   ],
 };
-
-const fieldLabel = (key: keyof ChannelLabels, labels: ChannelLabels) =>
-  labels[key] ?? DEFAULT_CHANNEL_LABELS[key];
 
 const RGB_RE = /^rgba?\((\d+) (\d+) (\d+)/;
 const HSL_RE = /^hsla?\((\d+) (\d+)% (\d+)%/;
@@ -233,7 +223,6 @@ const HSL_RE = /^hsla?\((\d+) (\d+)% (\d+)%/;
 export function channelFields(
   color: Color,
   format: ColorFormat,
-  labels: ChannelLabels = {},
 ): ChannelField[] {
   const opaque = { ...color, alpha: 1 };
   let values: string[];
@@ -250,18 +239,14 @@ export function channelFields(
     ];
   return FIELD_SPECS[format].map((spec, i) => ({
     ...spec,
-    label: fieldLabel(spec.label, labels),
     value: values[i] ?? '',
   }));
 }
 
 /** Alpha as a percent field. */
-export const alphaField = (
-  color: Color,
-  labels: ChannelLabels = {},
-): ChannelField => ({
+export const alphaField = (color: Color): ChannelField => ({
   key: 'alpha',
-  label: fieldLabel('alpha', labels),
+  label: 'Alpha',
   value: String(Math.round(color.alpha * 100)),
   min: 0,
   max: 100,

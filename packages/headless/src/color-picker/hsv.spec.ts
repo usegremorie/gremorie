@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 
 import { formatColor, parseColor } from './color';
 import {
-  alphaField,
   colorFromFields,
   channelFields,
   discPosition,
@@ -121,44 +120,6 @@ describe('hsv', () => {
       'c',
       'h',
     ]);
-  });
-
-  it('names each field with the given labels, English by default', () => {
-    const c = parseColor('rgb(10 20 30 / 0.5)')!;
-    const pt = {
-      red: 'Vermelho',
-      green: 'Verde',
-      blue: 'Azul',
-      hex: 'Hexadecimal',
-      hue: 'Matiz',
-      saturation: 'Saturação',
-      lightness: 'Luminosidade',
-      chroma: 'Intensidade',
-      alpha: 'Opacidade',
-    };
-    expect(channelFields(c, 'rgb', pt).map((f) => f.label)).toEqual([
-      'Vermelho',
-      'Verde',
-      'Azul',
-    ]);
-    expect(channelFields(c, 'hex', pt)[0].label).toBe('Hexadecimal');
-    expect(channelFields(c, 'hsl', pt).map((f) => f.label)).toEqual([
-      'Matiz',
-      'Saturação',
-      'Luminosidade',
-    ]);
-    expect(channelFields(c, 'oklch', pt).map((f) => f.label)).toEqual([
-      'Luminosidade',
-      'Intensidade',
-      'Matiz',
-    ]);
-    expect(alphaField(c, pt).label).toBe('Opacidade');
-    expect(channelFields(c, 'rgb').map((f) => f.label)).toEqual([
-      'Red',
-      'Green',
-      'Blue',
-    ]);
-    expect(alphaField(c).label).toBe('Alpha');
   });
 
   it('builds a colour back from edited fields, keeping alpha', () => {

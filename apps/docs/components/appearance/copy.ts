@@ -1,5 +1,3 @@
-import type { ChannelLabels } from '@gremorie/headless/color-picker';
-
 import type { Accent, Translucency } from '@/lib/appearance';
 
 type Copy = {
@@ -16,10 +14,8 @@ type Copy = {
   colors: Record<Accent, string>;
   hue: string;
   chroma: string;
-  eyeDropper: string;
-  format: string;
-  /** Names in the picker's sliders, fields and their tooltips. */
-  channels: ChannelLabels;
+  degrees: string;
+  hex: string;
   saveColor: string;
   savedColors: string;
 };
@@ -60,19 +56,8 @@ const en: Copy = {
   },
   hue: 'Hue',
   chroma: 'Intensity',
-  eyeDropper: 'Pick a color from the screen',
-  format: 'Color format',
-  channels: {
-    hue: 'Hue',
-    chroma: 'Intensity',
-    lightness: 'Lightness',
-    saturation: 'Saturation',
-    red: 'Red',
-    green: 'Green',
-    blue: 'Blue',
-    hex: 'Hex color',
-    degrees: 'degrees',
-  },
+  degrees: 'degrees',
+  hex: 'Hex color',
   saveColor: 'Save color',
   savedColors: 'Saved colors',
 };
@@ -110,19 +95,8 @@ const pt: Copy = {
   },
   hue: 'Matiz',
   chroma: 'Intensidade',
-  eyeDropper: 'Pegar uma cor da tela',
-  format: 'Formato da cor',
-  channels: {
-    hue: 'Matiz',
-    chroma: 'Intensidade',
-    lightness: 'Luminosidade',
-    saturation: 'Saturação',
-    red: 'Vermelho',
-    green: 'Verde',
-    blue: 'Azul',
-    hex: 'Cor em hex',
-    degrees: 'graus',
-  },
+  degrees: 'graus',
+  hex: 'Cor em hex',
   saveColor: 'Salvar cor',
   savedColors: 'Cores salvas',
 };

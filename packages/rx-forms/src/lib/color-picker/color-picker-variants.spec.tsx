@@ -319,26 +319,6 @@ describe('ColorPickerChannelFields', () => {
     expect(tip?.textContent).toContain('Green');
   });
 
-  it('names the fields with channelLabels', () => {
-    show(
-      <Inline
-        defaultFormat="rgb"
-        channelLabels={{
-          red: 'Vermelho',
-          green: 'Verde',
-          blue: 'Azul',
-          alpha: 'Opacidade',
-        }}
-      >
-        <ColorPickerChannelFields />
-      </Inline>,
-    );
-    expect(
-      ['Vermelho', 'Verde', 'Azul', 'Opacidade'].map((l) => field(l).value),
-    ).toEqual(['51', '102', '204', '100']);
-    expect(field('Red')).toBeNull();
-  });
-
   it('drops a field that is not a number', () => {
     show(
       <Inline defaultFormat="rgb">
