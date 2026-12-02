@@ -161,6 +161,7 @@ export function AppearanceControls({ lang }: { lang: string }) {
       >
         <ColorPicker
           inline
+          space="oklch"
           value={pickerValue}
           defaultFormat="hex"
           onValueChange={(d) => pick(d, false)}
