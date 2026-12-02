@@ -33,7 +33,23 @@ import {
   channelToEnd,
   channelValueText,
   colorAtRatio,
+  alphaField,
+  channelFields,
+  colorFromFields,
+  discPosition,
   formatColor,
+  fromHsv,
+  HUE_GRADIENT,
+  hsvAreaPosition,
+  hsvFromAreaPoint,
+  hsvFromDiscPoint,
+  hueCss,
+  hueFromRingPoint,
+  paletteGrid,
+  ringThumbPosition,
+  stepHsvArea,
+  toHsv,
+  type Hsv,
   getChannelValue,
   paintArea,
   parseColor,
@@ -49,14 +65,26 @@ import {
   type ColorFormat,
 } from '@gremorie/headless/color-picker';
 import { BrnPopover, BrnPopoverTrigger } from '@spartan-ng/brain/popover';
+import {
+  BrnTooltip,
+  provideBrnTooltipDefaultOptions,
+} from '@spartan-ng/brain/tooltip';
 import { buttonVariants, cn } from '@gremorie/ng-core';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../select/select';
 
-export type { ChannelLabels, Color, ColorChannel, ColorFormat };
+export type { ChannelLabels, Color, ColorChannel, ColorFormat, Hsv };
 
 /**
- * ColorPicker - pick a colour on an OKLCH area and channel sliders, type it in
- * any CSS format, choose from swatches and keep saved colours. Angular parity
- * port of React `ColorPicker` from `@gremorie/rx-forms`.
+ * ColorPicker - pick a colour on an area, a palette grid, a hue ring or a hue
+ * disc, with channel sliders; type it in any CSS format, choose from swatches
+ * and keep saved colours. Angular parity port of React `ColorPicker` from
+ * `@gremorie/rx-forms`.
  *
  * The logic (colour model, keyboard, geometry) comes from `@gremorie/headless/color-picker`,
  * the same module the React edition uses, so both behave the same. Parts find
@@ -89,6 +117,13 @@ export type { ChannelLabels, Color, ColorChannel, ColorFormat };
  */
 
 const BLACK: Color = { l: 0, c: 0, h: 0, alpha: 1 };
+
+/**
+ * Coordinates the area, hue slider, ring and disc use. `hsv`: saturation and
+ * brightness, the classic picker square. `oklch`: chroma and lightness, even
+ * steps for the eye. The value is OKLCH either way.
+ */
+export type ColorPickerSpace = 'hsv' | 'oklch';
 
 export interface ColorPickerValueChangeDetails {
   value: Color;
@@ -136,6 +171,7 @@ const directionOf = (el: Element | null): 'ltr' | 'rtl' =>
     '[attr.data-readonly]': 'readOnly() ? "" : null',
     '[attr.data-invalid]': 'invalid() ? "" : null',
     '[attr.data-dragging]': 'dragging() ? "" : null',
+    '[attr.data-space]': 'space()',
     '[class]': 'hostClass()',
   },
 })
@@ -170,6 +206,8 @@ export class ColorPicker implements ControlValueAccessor {
   readonly name = input<string>('');
   /** Words for channel names in assistive text, to translate them. */
   readonly channelLabels = input<ChannelLabels>({});
+  /** Coordinates of the area and hue parts. Defaults to `hsv`. */
+  readonly space = input<ColorPickerSpace>('hsv');
   readonly class = input<string>('');
   /** Fires when a change is committed: drag released, key, swatch or field. */
   readonly valueChangeEnd = output<ColorPickerValueChangeDetails>();
@@ -219,6 +257,21 @@ export class ColorPicker implements ControlValueAccessor {
   );
   protected readonly hostClass = computed(() => cn('grid gap-2', this.class()));
 
+  /** The last point an HSV part set, keyed by the colour it gave. */
+  private readonly hsvStore = signal<{ hsv: Hsv; key: string } | null>(null);
+  /**
+   * The colour in HSV. Derived from the colour, except right after an HSV
+   * part set it: then the exact point is kept, so black, white and greys keep
+   * their hue and saturation.
+   */
+  readonly hsv = computed<Hsv>(() => {
+    const color = this.color();
+    const stored = this.hsvStore();
+    return stored && stored.key === formatColor(color, 'oklch')
+      ? { ...stored.hsv, alpha: color.alpha }
+      : toHsv(color, stored?.hsv);
+  });
+
   constructor() {
     // Mirror the open model onto the brain popover, and back.
     effect(() => {
@@ -253,6 +306,19 @@ export class ColorPicker implements ControlValueAccessor {
         injector: this.injector,
       });
     }
+  }
+
+  /** Sets the colour from an HSV point, keeping the alpha. */
+  setHsv(next: Hsv, end = false): void {
+    if (!this.interactive()) return;
+    const c = fromHsv({ ...next, alpha: this.color().alpha });
+    this.hsvStore.set({ hsv: next, key: formatColor(c, 'oklch') });
+    this.setColor(c, end);
+  }
+
+  /** Closes the popover. */
+  close(): void {
+    this.open.set(false);
   }
 
   commit(): void {
@@ -327,8 +393,14 @@ function startDrag(
   el.addEventListener('pointercancel', up);
 }
 
+/** Thumb on the area, ring and disc: a white ring around the colour. */
 const THUMB_CLASS =
-  'absolute block size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-md ring-ring/50 transition-[box-shadow] outline-hidden hover:ring-4 focus-visible:ring-4 motion-reduce:transition-none';
+  'absolute block size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-3 border-white shadow-md ring-ring/50 transition-[box-shadow] outline-hidden hover:ring-4 focus-visible:ring-4 motion-reduce:transition-none';
+/** Thumb on a slider: a white disc with the colour as a dot in the middle. */
+const SLIDER_THUMB_CLASS =
+  'absolute block size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-5 border-white shadow-md ring-ring/50 transition-[box-shadow] outline-hidden hover:ring-4 focus-visible:ring-4 motion-reduce:transition-none';
+
+const pct = (v: number) => `${Math.round(v * 100)}%`;
 
 @Component({
   selector: 'label[gr-color-picker-label]',
@@ -457,7 +529,7 @@ export class ColorPickerTrigger {
   );
 }
 
-const CONTENT_CLASS = 'flex w-72 flex-col gap-3';
+const CONTENT_CLASS = 'flex w-92 flex-col gap-4';
 
 @Component({
   selector: 'gr-color-picker-content',
@@ -477,7 +549,7 @@ export class ColorPickerContent {
   protected readonly hostClass = computed(() =>
     cn(
       !this.root.inline() &&
-        'z-50 rounded-md border bg-popover-surface p-3 text-popover-foreground shadow-md outline-hidden',
+        'z-50 rounded-xl border bg-popover-surface p-4 text-popover-foreground shadow-md outline-hidden',
       CONTENT_CLASS,
       this.class(),
     ),
@@ -496,7 +568,6 @@ export class ColorPickerContent {
     'data-slot': 'color-picker-area-thumb',
     '[attr.tabindex]': 'root.isDisabled() ? -1 : 0',
     '[attr.aria-label]': 'ariaLabel()',
-    // Numbers of the y channel; the text names both axes.
     '[attr.aria-valuemin]': 'yRange().min',
     '[attr.aria-valuemax]': 'yRange().max',
     '[attr.aria-valuenow]': 'yNow()',
@@ -518,27 +589,43 @@ export class ColorPickerAreaThumb {
     xChannel: ColorChannel;
     yChannel: ColorChannel;
   }>(() => ({
-    xChannel: this.area.xChannel(),
-    yChannel: this.area.yChannel(),
+    xChannel: this.area.x(),
+    yChannel: this.area.y(),
   }));
   protected readonly position = computed(() =>
-    areaThumbPosition(this.root.color(), this.axes()),
+    this.area.hsvMode()
+      ? hsvAreaPosition(this.root.hsv())
+      : areaThumbPosition(this.root.color(), this.axes()),
   );
-  protected readonly yRange = computed(
-    () => CHANNEL_RANGE[this.axes().yChannel],
+  // In HSV a percent of brightness; otherwise the numbers of the y channel,
+  // and the text names both axes.
+  protected readonly yRange = computed(() =>
+    this.area.hsvMode()
+      ? { min: 0, max: 100 }
+      : CHANNEL_RANGE[this.axes().yChannel],
   );
   protected readonly yNow = computed(() =>
-    Number(getChannelValue(this.root.color(), this.axes().yChannel).toFixed(3)),
+    this.area.hsvMode()
+      ? Math.round(this.root.hsv().v * 100)
+      : Number(
+          getChannelValue(this.root.color(), this.axes().yChannel).toFixed(3),
+        ),
   );
   protected readonly valueText = computed(() => {
     const labels = this.root.channelLabels();
+    if (this.area.hsvMode()) {
+      const hsv = this.root.hsv();
+      return `${labels.saturation ?? 'Saturation'} ${pct(hsv.s)}, ${labels.brightness ?? 'Brightness'} ${pct(hsv.v)}`;
+    }
     const { xChannel, yChannel } = this.axes();
     return `${channelValueText(this.root.color(), xChannel, labels)}, ${channelValueText(this.root.color(), yChannel, labels)}`;
   });
   protected readonly css = computed(() =>
     toCss({ ...this.root.color(), alpha: 1 }),
   );
-  protected readonly hostClass = computed(() => cn(THUMB_CLASS, this.class()));
+  protected readonly hostClass = computed(() =>
+    cn(THUMB_CLASS, 'size-6', this.class()),
+  );
 
   protected onKeydown(event: KeyboardEvent): void {
     if (!this.root.interactive()) return;
@@ -547,10 +634,13 @@ export class ColorPickerAreaThumb {
     });
     if (!step) return;
     event.preventDefault();
-    this.root.setColor(
-      applyAreaStep(this.root.color(), step, this.axes()),
-      true,
-    );
+    if (this.area.hsvMode())
+      this.root.setHsv(stepHsvArea(this.root.hsv(), step), true);
+    else
+      this.root.setColor(
+        applyAreaStep(this.root.color(), step, this.axes()),
+        true,
+      );
   }
 }
 
@@ -561,18 +651,28 @@ export class ColorPickerAreaThumb {
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <canvas
-      #canvas
-      width="96"
-      height="64"
-      aria-hidden="true"
-      data-slot="color-picker-area-background"
-      class="absolute inset-0 size-full rounded-[inherit] ring-1 ring-border ring-inset"
-    ></canvas>
+    @if (hsvMode()) {
+      <div
+        aria-hidden="true"
+        data-slot="color-picker-area-background"
+        class="absolute inset-0 rounded-[inherit] ring-1 ring-border ring-inset"
+        [style.background]="hsvBackground()"
+      ></div>
+    } @else {
+      <canvas
+        #canvas
+        width="96"
+        height="64"
+        aria-hidden="true"
+        data-slot="color-picker-area-background"
+        class="absolute inset-0 size-full rounded-[inherit] ring-1 ring-border ring-inset"
+      ></canvas>
+    }
     <ng-content><gr-color-picker-area-thumb /></ng-content>
   `,
   host: {
     'data-slot': 'color-picker-area',
+    '[attr.data-space]': 'hsvMode() ? "hsv" : "oklch"',
     'data-vaul-no-drag': '',
     '[attr.data-disabled]': 'root.isDisabled() ? "" : null',
     '[class]': 'hostClass()',
@@ -581,16 +681,29 @@ export class ColorPickerAreaThumb {
 })
 export class ColorPickerArea {
   protected readonly root = inject(ColorPicker);
-  /** Channel on the horizontal axis. */
-  readonly xChannel = input<ColorChannel>('chroma');
+  /**
+   * Channel on the horizontal axis. Setting either channel draws the OKLCH
+   * area; by default the picker's `space` decides (`hsv`: saturation by
+   * brightness, `oklch`: chroma by lightness).
+   */
+  readonly xChannel = input<ColorChannel | undefined>(undefined);
   /** Channel on the vertical axis (grows upwards). */
-  readonly yChannel = input<ColorChannel>('lightness');
+  readonly yChannel = input<ColorChannel | undefined>(undefined);
   readonly class = input<string>('');
-  private readonly canvas =
-    viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
+  private readonly canvas = viewChild<ElementRef<HTMLCanvasElement>>('canvas');
+  /** Saturation by brightness, when the picker is in HSV and no axis is set. */
+  readonly hsvMode = computed(
+    () => this.root.space() === 'hsv' && !this.xChannel() && !this.yChannel(),
+  );
+  readonly x = computed<ColorChannel>(() => this.xChannel() ?? 'chroma');
+  readonly y = computed<ColorChannel>(() => this.yChannel() ?? 'lightness');
+  protected readonly hsvBackground = computed(
+    () =>
+      `linear-gradient(to top, black, transparent), linear-gradient(to right, white, ${hueCss(this.root.hsv().h)})`,
+  );
   protected readonly hostClass = computed(() =>
     cn(
-      'relative block h-40 w-full touch-none rounded-md select-none data-disabled:opacity-50',
+      'relative block h-48 w-full touch-none rounded-lg select-none data-disabled:opacity-50',
       this.class(),
     ),
   );
@@ -598,8 +711,8 @@ export class ColorPickerArea {
   private readonly backdrop = computed(() =>
     formatColor(
       setChannelValue(
-        setChannelValue({ ...this.root.color(), alpha: 1 }, this.xChannel(), 0),
-        this.yChannel(),
+        setChannelValue({ ...this.root.color(), alpha: 1 }, this.x(), 0),
+        this.y(),
         0,
       ),
       'oklch',
@@ -608,10 +721,12 @@ export class ColorPickerArea {
 
   constructor() {
     afterRenderEffect(() => {
-      const el = this.canvas().nativeElement;
+      if (this.hsvMode()) return;
+      const el = this.canvas()?.nativeElement;
+      if (!el) return;
       const text = this.backdrop();
-      const xChannel = this.xChannel();
-      const yChannel = this.yChannel();
+      const xChannel = this.x();
+      const yChannel = this.y();
       const ctx = el.getContext('2d');
       // Hue survives the round-trip through text even at chroma 0.
       const base = parseColor(
@@ -631,17 +746,22 @@ export class ColorPickerArea {
 
   protected onPointerDown(event: PointerEvent): void {
     startDrag(this.root, event, (e, el) => {
-      this.root.setColor(
-        areaColorFromPoint(
-          this.root.color(),
-          { x: e.clientX, y: e.clientY },
-          el.getBoundingClientRect(),
-          {
-            xChannel: this.xChannel(),
-            yChannel: this.yChannel(),
+      const point = { x: e.clientX, y: e.clientY };
+      const rect = el.getBoundingClientRect();
+      if (this.hsvMode()) {
+        this.root.setHsv(
+          hsvFromAreaPoint(this.root.hsv(), point, rect, {
             dir: directionOf(el),
-          },
-        ),
+          }),
+        );
+        return;
+      }
+      this.root.setColor(
+        areaColorFromPoint(this.root.color(), point, rect, {
+          xChannel: this.x(),
+          yChannel: this.y(),
+          dir: directionOf(el),
+        }),
       );
     });
   }
@@ -705,8 +825,14 @@ export class ColorPickerChannelSlider {
     () => this.orientation() === 'vertical',
   );
   protected readonly range = computed(() => CHANNEL_RANGE[this.channel()]);
+  // In HSV space the hue track is the HSV hue, matching the area above it.
+  protected readonly hsvHue = computed(
+    () => this.channel() === 'hue' && this.root.space() === 'hsv',
+  );
   protected readonly ratio = computed(() =>
-    channelRatio(this.root.color(), this.channel()),
+    this.hsvHue()
+      ? this.root.hsv().h / 360
+      : channelRatio(this.root.color(), this.channel()),
   );
   protected readonly name = computed(
     () =>
@@ -715,16 +841,22 @@ export class ColorPickerChannelSlider {
       DEFAULT_NAMES[this.channel()],
   );
   protected readonly valueNow = computed(() =>
-    Number(getChannelValue(this.root.color(), this.channel()).toFixed(3)),
+    this.hsvHue()
+      ? Math.round(this.root.hsv().h)
+      : Number(getChannelValue(this.root.color(), this.channel()).toFixed(3)),
   );
   protected readonly valueText = computed(() =>
-    channelValueText(this.root.color(), this.channel(), {
-      ...this.root.channelLabels(),
-      [this.channel()]: this.name(),
-    }),
+    this.hsvHue()
+      ? `${this.name()} ${Math.round(this.root.hsv().h)} ${this.root.channelLabels().degrees ?? 'degrees'}`
+      : channelValueText(this.root.color(), this.channel(), {
+          ...this.root.channelLabels(),
+          [this.channel()]: this.name(),
+        }),
   );
   protected readonly gradient = computed(() =>
-    channelGradient(this.root.color(), this.channel(), this.orientation()),
+    this.hsvHue()
+      ? `linear-gradient(to ${this.vertical() ? 'top' : 'right'}, ${HUE_GRADIENT})`
+      : channelGradient(this.root.color(), this.channel(), this.orientation()),
   );
   protected readonly thumbCss = computed(() =>
     toCss(
@@ -734,12 +866,12 @@ export class ColorPickerChannelSlider {
     ),
   );
   protected readonly thumbClass = computed(() =>
-    cn(THUMB_CLASS, this.vertical() ? 'left-1/2' : 'top-1/2'),
+    cn(SLIDER_THUMB_CLASS, this.vertical() ? 'left-1/2' : 'top-1/2'),
   );
   protected readonly hostClass = computed(() =>
     cn(
       'relative block shrink-0 touch-none rounded-full select-none data-disabled:opacity-50',
-      this.vertical() ? 'h-40 w-3' : 'h-3 w-full',
+      this.vertical() ? 'h-48 w-2.5' : 'h-2.5 w-full',
       this.class(),
     ),
   );
@@ -751,7 +883,13 @@ export class ColorPickerChannelSlider {
         ? 1 - (e.clientY - rect.top) / rect.height
         : (e.clientX - rect.left) / rect.width;
       if (!this.vertical() && directionOf(el) === 'rtl') r = 1 - r;
-      this.root.setColor(colorAtRatio(this.root.color(), this.channel(), r));
+      if (this.hsvHue())
+        this.root.setHsv({
+          ...this.root.hsv(),
+          h: Math.min(1, Math.max(0, r)) * 360,
+        });
+      else
+        this.root.setColor(colorAtRatio(this.root.color(), this.channel(), r));
     });
   }
 
@@ -763,6 +901,17 @@ export class ColorPickerChannelSlider {
     });
     if (!step) return;
     event.preventDefault();
+    if (this.hsvHue()) {
+      const hsv = this.root.hsv();
+      const h =
+        step.kind === 'delta'
+          ? Math.min(360, Math.max(0, hsv.h + step.steps))
+          : step.kind === 'min'
+            ? 0
+            : 360;
+      this.root.setHsv({ ...hsv, h }, true);
+      return;
+    }
     const color = this.root.color();
     this.root.setColor(
       step.kind === 'delta'
@@ -877,37 +1026,45 @@ export class ColorPickerChannelInput {
 
 const FORMATS: ColorFormat[] = ['oklch', 'hex', 'rgb', 'hsl'];
 
+let formatSelectId = 0;
+
+/** The format of the value and of the channel fields, on the DS Select. */
 @Component({
   selector: 'gr-color-picker-format-select',
   standalone: true,
+  imports: [Select, SelectTrigger, SelectValue, SelectContent, SelectItem],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <select
-      data-slot="color-picker-format-select"
-      [attr.aria-label]="ariaLabel()"
-      [disabled]="root.isDisabled()"
+    <label class="sr-only" [attr.for]="id">{{ ariaLabel() }}</label>
+    <gr-select
       [value]="root.format()"
-      (change)="root.format.set($any($event.target).value)"
-      [class]="selectClass()"
+      (valueChange)="root.format.set($any($event))"
+      [disabled]="root.isDisabled()"
     >
-      @for (f of formats; track f) {
-        <option [value]="f" [selected]="f === root.format()">{{ f }}</option>
-      }
-    </select>
+      <gr-select-trigger [id]="id" [class]="triggerClass()">
+        <gr-select-value />
+      </gr-select-trigger>
+      <gr-select-content>
+        @for (f of formats; track f) {
+          <gr-select-item [value]="f" class="uppercase">{{ f }}</gr-select-item>
+        }
+      </gr-select-content>
+    </gr-select>
   `,
-  host: { class: 'contents' },
+  host: {
+    'data-slot': 'color-picker-format-select',
+    class: 'inline-flex shrink-0',
+  },
 })
 export class ColorPickerFormatSelect {
   protected readonly root = inject(ColorPicker);
   protected readonly formats = FORMATS;
+  protected readonly id = `gr-color-picker-format-${formatSelectId++}`;
   readonly ariaLabel = input<string>('Color format', { alias: 'aria-label' });
   readonly class = input<string>('');
-  protected readonly selectClass = computed(() =>
-    cn(
-      'h-8 shrink-0 rounded-sm border border-transparent bg-field px-2 text-sm uppercase outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50',
-      this.class(),
-    ),
+  protected readonly triggerClass = computed(() =>
+    cn('w-26 font-medium uppercase', this.class()),
   );
 }
 
@@ -1041,6 +1198,7 @@ export class ColorPickerSavedColors {
   host: {
     type: 'button',
     'data-slot': 'color-picker-save-trigger',
+    '[attr.data-variant]': 'variant()',
     '[attr.aria-label]': 'ariaLabel()',
     '[attr.title]': 'ariaLabel()',
     '[disabled]': 'root.isDisabled() || root.readOnly()',
@@ -1050,11 +1208,15 @@ export class ColorPickerSavedColors {
 })
 export class ColorPickerSaveTrigger {
   protected readonly root = inject(ColorPicker);
+  /** `swatch`: a dashed circle among the swatches. `icon`: a plain plus button. */
+  readonly variant = input<'swatch' | 'icon'>('swatch');
   readonly ariaLabel = input<string>('Save color', { alias: 'aria-label' });
   readonly class = input<string>('');
   protected readonly hostClass = computed(() =>
     cn(
-      'inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-dashed border-border text-muted-foreground transition-colors outline-offset-2 hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-3.5',
+      this.variant() === 'icon'
+        ? buttonVariants({ variant: 'ghost', size: 'icon' })
+        : 'inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-dashed border-border text-muted-foreground transition-colors outline-offset-2 hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-3.5',
       this.class(),
     ),
   );
@@ -1104,6 +1266,8 @@ interface EyeDropperResult {
 })
 export class ColorPickerEyeDropperTrigger {
   protected readonly root = inject(ColorPicker);
+  /** Button look: bordered (default) or plain. */
+  readonly variant = input<'outline' | 'ghost'>('outline');
   readonly ariaLabel = input<string>('Pick a color from the screen', {
     alias: 'aria-label',
   });
@@ -1111,7 +1275,7 @@ export class ColorPickerEyeDropperTrigger {
   // Known only in the browser; checking after render keeps hydration stable.
   protected readonly supported = signal(false);
   protected readonly hostClass = computed(() =>
-    cn(buttonVariants({ variant: 'outline', size: 'icon' }), this.class()),
+    cn(buttonVariants({ variant: this.variant(), size: 'icon' }), this.class()),
   );
 
   constructor() {
@@ -1162,6 +1326,449 @@ export class ColorPickerValueText {
   );
 }
 
+/** Hue wheel: angle is hue, 0 at the top, clockwise. Always HSV. */
+@Component({
+  selector: 'gr-color-picker-wheel',
+  standalone: true,
+  imports: [ColorPickerArea],
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div
+      aria-hidden="true"
+      data-slot="color-picker-wheel-background"
+      class="absolute inset-0 rounded-full"
+      [style.background]="background()"
+      [style.mask]="disc() ? null : ringMask"
+    ></div>
+    @if (disc()) {
+      <!-- Brightness darkens the whole disc, as the area does. -->
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 rounded-full bg-black"
+        [style.opacity]="1 - root.hsv().v"
+      ></div>
+    } @else {
+      <div class="absolute inset-1/4">
+        <ng-content
+          ><gr-color-picker-area class="size-full rounded-md"
+        /></ng-content>
+      </div>
+    }
+    <div
+      role="slider"
+      data-slot="color-picker-wheel-thumb"
+      [attr.tabindex]="root.isDisabled() ? -1 : 0"
+      [attr.aria-label]="hueName()"
+      [attr.aria-roledescription]="disc() ? '2D slider' : null"
+      aria-valuemin="0"
+      aria-valuemax="360"
+      [attr.aria-valuenow]="hueNow()"
+      [attr.aria-valuetext]="valueText()"
+      [attr.aria-disabled]="root.isDisabled() || null"
+      [class]="thumbClass"
+      [style.left.%]="position().x * 100"
+      [style.top.%]="position().y * 100"
+      [style.background]="thumbCss()"
+      (keydown)="onKeydown($event)"
+    ></div>
+  `,
+  host: {
+    'data-slot': 'color-picker-wheel',
+    'data-vaul-no-drag': '',
+    '[attr.data-variant]': 'variant()',
+    '[attr.data-disabled]': 'root.isDisabled() ? "" : null',
+    '[class]': 'hostClass()',
+    '(pointerdown)': 'onPointerDown($event)',
+  },
+})
+export class ColorPickerWheel {
+  protected readonly root = inject(ColorPicker);
+  /**
+   * `ring`: a hue ring around a saturation and brightness square (the
+   * projected content; an area by default). `disc`: hue by angle and
+   * saturation by distance from the centre, at the current brightness.
+   */
+  readonly variant = input<'ring' | 'disc'>('ring');
+  readonly class = input<string>('');
+  protected readonly thumbClass = THUMB_CLASS;
+  protected readonly ringMask =
+    'radial-gradient(farthest-side, transparent calc(80% - 1px), black 80%)';
+  protected readonly disc = computed(() => this.variant() === 'disc');
+  protected readonly background = computed(() =>
+    this.disc()
+      ? `radial-gradient(closest-side, white, transparent), conic-gradient(${HUE_GRADIENT})`
+      : `conic-gradient(${HUE_GRADIENT})`,
+  );
+  protected readonly position = computed(() =>
+    this.disc()
+      ? discPosition(this.root.hsv())
+      : ringThumbPosition(this.root.hsv().h, 0.45),
+  );
+  protected readonly hueName = computed(
+    () => this.root.channelLabels().hue ?? 'Hue',
+  );
+  protected readonly hueNow = computed(() => Math.round(this.root.hsv().h));
+  protected readonly valueText = computed(() => {
+    const labels = this.root.channelLabels();
+    const hsv = this.root.hsv();
+    const hue = `${this.hueName()} ${Math.round(hsv.h)} ${labels.degrees ?? 'degrees'}`;
+    return this.disc()
+      ? `${hue}, ${labels.saturation ?? 'Saturation'} ${pct(hsv.s)}`
+      : hue;
+  });
+  protected readonly thumbCss = computed(() =>
+    this.disc()
+      ? toCss({ ...this.root.color(), alpha: 1 })
+      : hueCss(this.root.hsv().h),
+  );
+  protected readonly hostClass = computed(() =>
+    cn(
+      'relative block aspect-square w-full touch-none rounded-full select-none data-disabled:opacity-50',
+      this.class(),
+    ),
+  );
+
+  protected onPointerDown(event: PointerEvent): void {
+    // A press on the square inside the ring belongs to the square.
+    if (
+      !this.disc() &&
+      (event.target as HTMLElement).closest('[data-slot="color-picker-area"]')
+    )
+      return;
+    startDrag(this.root, event, (e, el) => {
+      const point = { x: e.clientX, y: e.clientY };
+      const rect = el.getBoundingClientRect();
+      const hsv = this.root.hsv();
+      if (this.disc()) this.root.setHsv(hsvFromDiscPoint(hsv, point, rect));
+      else this.root.setHsv({ ...hsv, h: hueFromRingPoint(point, rect) });
+    });
+  }
+
+  protected onKeydown(event: KeyboardEvent): void {
+    if (!this.root.interactive()) return;
+    const hsv = this.root.hsv();
+    const disc = this.disc();
+    const one = event.shiftKey ? 10 : 1;
+    const spin = (by: number) => (((hsv.h + by) % 360) + 360) % 360;
+    const clampS = (v: number) =>
+      Math.min(1, Math.max(0, Math.round(v * 100) / 100));
+    let next: Hsv | null = null;
+    if (event.key === 'ArrowRight') next = { ...hsv, h: spin(one) };
+    else if (event.key === 'ArrowLeft') next = { ...hsv, h: spin(-one) };
+    else if (disc && event.key === 'ArrowUp')
+      next = { ...hsv, s: clampS(hsv.s + one / 100) };
+    else if (disc && event.key === 'ArrowDown')
+      next = { ...hsv, s: clampS(hsv.s - one / 100) };
+    else if (!disc && event.key === 'ArrowUp') next = { ...hsv, h: spin(one) };
+    else if (!disc && event.key === 'ArrowDown')
+      next = { ...hsv, h: spin(-one) };
+    else if (event.key === 'Home') next = { ...hsv, h: 0 };
+    else if (event.key === 'End') next = { ...hsv, h: 359 };
+    if (!next) return;
+    event.preventDefault();
+    this.root.setHsv(next, true);
+  }
+}
+
+const DEFAULT_GRID = paletteGrid();
+
+/** A palette grid: pick a cell with a click, or move with the arrow keys. */
+@Component({
+  selector: 'gr-color-picker-grid',
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    @for (row of colors(); track $index; let r = $index) {
+      <div role="row" class="contents">
+        @for (value of row; track $index; let c = $index) {
+          <div role="gridcell" class="relative aspect-square">
+            <button
+              type="button"
+              data-slot="color-picker-grid-cell"
+              [attr.data-state]="isSelected(r, c) ? 'checked' : 'unchecked'"
+              [attr.aria-label]="value"
+              [attr.aria-pressed]="isSelected(r, c)"
+              [tabIndex]="stop()[0] === r && stop()[1] === c ? 0 : -1"
+              [disabled]="!root.interactive()"
+              (click)="pick(r, c, value)"
+              (keydown)="onKeydown($event, r, c)"
+              class="absolute inset-0 outline-hidden focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring data-[state=checked]:z-10 data-[state=checked]:-m-0.5 data-[state=checked]:rounded-sm data-[state=checked]:border-3 data-[state=checked]:border-white data-[state=checked]:shadow-md"
+              [style.background]="value"
+            ></button>
+          </div>
+        }
+      </div>
+    }
+  `,
+  host: {
+    role: 'grid',
+    'data-slot': 'color-picker-grid',
+    '[attr.aria-label]': 'ariaLabel()',
+    '[attr.aria-disabled]': 'root.isDisabled() || null',
+    '[attr.data-disabled]': 'root.isDisabled() ? "" : null',
+    '[class]': 'hostClass()',
+    '[style.grid-template-columns]': 'templateColumns()',
+  },
+})
+export class ColorPickerGrid {
+  protected readonly root = inject(ColorPicker);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  /** Rows of colours. Defaults to a grey row and twelve hues, dark to light. */
+  readonly colors = input<string[][]>(DEFAULT_GRID);
+  readonly ariaLabel = input<string>('Palette', { alias: 'aria-label' });
+  readonly class = input<string>('');
+  private readonly selected = computed<[number, number] | null>(() => {
+    const colors = this.colors();
+    const color = { ...this.root.color(), alpha: 1 };
+    for (let r = 0; r < colors.length; r++)
+      for (let c = 0; c < colors[r].length; c++) {
+        const parsed = parseColor(colors[r][c]);
+        if (parsed && sameColor(parsed, color)) return [r, c];
+      }
+    return null;
+  });
+  private readonly focus = signal<[number, number]>([0, 0]);
+  /** The roving tab stop: the selected cell, or the last one focused. */
+  protected readonly stop = computed(() => this.selected() ?? this.focus());
+  protected readonly templateColumns = computed(
+    () =>
+      `repeat(${Math.max(...this.colors().map((row) => row.length))}, minmax(0, 1fr))`,
+  );
+  protected readonly hostClass = computed(() =>
+    cn(
+      // The hairline sits on top, so a white or black cell keeps its edge.
+      'relative grid w-full overflow-hidden rounded-lg after:pointer-events-none after:absolute after:inset-0 after:z-20 after:rounded-[inherit] after:ring-1 after:ring-border after:ring-inset data-disabled:opacity-50',
+      this.class(),
+    ),
+  );
+
+  protected isSelected(r: number, c: number): boolean {
+    const s = this.selected();
+    return !!s && s[0] === r && s[1] === c;
+  }
+
+  protected pick(r: number, c: number, value: string): void {
+    this.focus.set([r, c]);
+    this.root.select(value);
+  }
+
+  private move(r: number, c: number): void {
+    const colors = this.colors();
+    const row = Math.min(colors.length - 1, Math.max(0, r));
+    const col = Math.min(colors[row].length - 1, Math.max(0, c));
+    this.focus.set([row, col]);
+    this.host.nativeElement
+      .querySelectorAll('[role="row"]')
+      [row]?.querySelectorAll<HTMLElement>('button')
+      [col]?.focus();
+  }
+
+  protected onKeydown(event: KeyboardEvent, r: number, c: number): void {
+    const dir =
+      getComputedStyle(event.currentTarget as Element).direction === 'rtl'
+        ? -1
+        : 1;
+    const to: Record<string, [number, number]> = {
+      ArrowRight: [r, c + dir],
+      ArrowLeft: [r, c - dir],
+      ArrowDown: [r + 1, c],
+      ArrowUp: [r - 1, c],
+      Home: [r, 0],
+      End: [r, this.colors()[r].length - 1],
+    };
+    const target = to[event.key];
+    if (!target) return;
+    event.preventDefault();
+    this.move(...target);
+  }
+}
+
+/**
+ * One field per channel of the current format (R, G, B; H, S, L; L, C, H; or
+ * the hex text), plus alpha in percent. Arrow keys step a number, ten with
+ * Shift; Enter or leaving the field applies it.
+ */
+@Component({
+  selector: 'gr-color-picker-channel-fields',
+  standalone: true,
+  imports: [BrnTooltip],
+  providers: [
+    // Arrowless, like the DS tooltip.
+    provideBrnTooltipDefaultOptions({
+      arrowClasses: () => 'hidden',
+      svgClasses: 'hidden',
+    }),
+  ],
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    @for (field of fields(); track field.key) {
+      <ng-template #tip>
+        <div
+          data-slot="color-picker-channel-field-tooltip"
+          [class]="tooltipClass"
+          style="translate: 0 4px"
+        >
+          {{ field.label }}
+        </div>
+      </ng-template>
+      <label
+        data-slot="color-picker-channel-field"
+        [attr.data-channel]="field.key"
+        [class]="fieldClass(field.key)"
+        [brnTooltip]="tip"
+        position="top"
+        [showDelay]="300"
+        [hideDelay]="0"
+      >
+        <input
+          type="text"
+          spellcheck="false"
+          autocomplete="off"
+          [attr.inputmode]="field.key !== 'hex' ? 'decimal' : null"
+          [attr.aria-label]="field.label"
+          [disabled]="root.isDisabled()"
+          [readOnly]="root.readOnly()"
+          [value]="drafts()[field.key] ?? field.value"
+          (input)="setDraft(field.key, $any($event.target).value)"
+          (focus)="$any($event.target).select()"
+          (blur)="apply(field.key, $any($event.target).value)"
+          (keydown)="onKeydown($event, field.key)"
+          [class]="
+            field.key === 'hex'
+              ? 'w-full min-w-0 bg-transparent text-center text-sm tabular-nums outline-none font-mono'
+              : 'w-full min-w-0 bg-transparent text-center text-sm tabular-nums outline-none'
+          "
+        />
+        @if (field.suffix) {
+          <span aria-hidden="true" class="text-muted-foreground text-xs">{{
+            field.suffix
+          }}</span>
+        }
+      </label>
+    }
+  `,
+  host: {
+    'data-slot': 'color-picker-channel-fields',
+    '[attr.data-format]': 'root.format()',
+    '[attr.aria-invalid]': 'root.invalid() || null',
+    '[class]': 'hostClass()',
+  },
+})
+export class ColorPickerChannelFields {
+  protected readonly root = inject(ColorPicker);
+  /** The DS tooltip surface, naming each field on hover and focus. */
+  protected readonly tooltipClass =
+    'z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-sm border bg-popover-surface px-3 py-1.5 text-xs text-balance text-popover-foreground shadow-md fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95';
+  /** Show the alpha field (percent). */
+  readonly alpha = input(true, { transform: booleanAttribute });
+  readonly class = input<string>('');
+  protected readonly drafts = signal<Record<string, string>>({});
+  protected readonly fields = computed(() => {
+    const color = this.root.color();
+    const fields = channelFields(color, this.root.format());
+    if (this.alpha()) fields.push(alphaField(color));
+    return fields;
+  });
+  protected readonly hostClass = computed(() =>
+    cn(
+      'flex h-8 min-w-0 flex-1 divide-x divide-border overflow-hidden rounded-sm border border-border bg-field transition-[color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20',
+      this.root.isDisabled() && 'pointer-events-none opacity-50',
+      this.class(),
+    ),
+  );
+
+  protected fieldClass(key: string): string {
+    // Weights: hex 15, alpha 7, a channel 5.
+    return cn(
+      'flex min-w-0 items-center justify-center px-1',
+      key === 'hex' ? 'flex-15' : key === 'alpha' ? 'flex-7' : 'flex-5',
+    );
+  }
+
+  protected setDraft(key: string, text: string): void {
+    this.drafts.update((d) => ({ ...d, [key]: text }));
+  }
+
+  private dropDraft(key: string): void {
+    this.drafts.update((d) => {
+      const rest = { ...d };
+      delete rest[key];
+      return rest;
+    });
+  }
+
+  protected apply(key: string, text: string): void {
+    this.dropDraft(key);
+    const color = this.root.color();
+    const next = colorFromFields(color, this.root.format(), key, text);
+    if (next && formatColor(next, 'oklch') !== formatColor(color, 'oklch'))
+      this.root.setColor(next, true);
+  }
+
+  protected onKeydown(event: KeyboardEvent, key: string): void {
+    const input = event.currentTarget as HTMLInputElement;
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      this.apply(key, input.value);
+    } else if (event.key === 'Escape') {
+      event.stopPropagation();
+      this.dropDraft(key);
+    } else if (
+      key !== 'hex' &&
+      (event.key === 'ArrowUp' || event.key === 'ArrowDown')
+    ) {
+      event.preventDefault();
+      const step = this.root.format() === 'oklch' && key === 'c' ? 0.01 : 1;
+      const by =
+        (event.key === 'ArrowUp' ? 1 : -1) * step * (event.shiftKey ? 10 : 1);
+      const n = Number(input.value) + by;
+      this.apply(key, String(Math.round(n * 1000) / 1000));
+    }
+  }
+}
+
+@Component({
+  selector: 'button[gr-color-picker-close-trigger]',
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <ng-content>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+    </ng-content>
+  `,
+  host: {
+    type: 'button',
+    'data-slot': 'color-picker-close-trigger',
+    '[attr.aria-label]': 'ariaLabel()',
+    '[class]': 'hostClass()',
+    '(click)': 'root.close()',
+  },
+})
+export class ColorPickerCloseTrigger {
+  protected readonly root = inject(ColorPicker);
+  readonly ariaLabel = input<string>('Close', { alias: 'aria-label' });
+  readonly class = input<string>('');
+  protected readonly hostClass = computed(() =>
+    cn(buttonVariants({ variant: 'ghost', size: 'icon' }), this.class()),
+  );
+}
+
 /** Every ColorPicker part, for one import. */
 export const ColorPickerImports = [
   ColorPicker,
@@ -1182,4 +1789,8 @@ export const ColorPickerImports = [
   ColorPickerSaveTrigger,
   ColorPickerEyeDropperTrigger,
   ColorPickerValueText,
+  ColorPickerWheel,
+  ColorPickerGrid,
+  ColorPickerChannelFields,
+  ColorPickerCloseTrigger,
 ] as const;

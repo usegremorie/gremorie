@@ -153,6 +153,21 @@ export function formatColor(color: Color, format: ColorFormat): string {
   return `hsl(${h} ${s}% ${l}%${alphaSuffix(color.alpha)})`;
 }
 
+/** The colour as shown on an sRGB screen: channels 0..1, gamut-mapped. */
+export function toSrgb(color: Color): {
+  r: number;
+  g: number;
+  b: number;
+  alpha: number;
+} {
+  const mapped = isInGamut(color)
+    ? asCulori(color)
+    : { ...mapToSrgb(asCulori(color)), alpha: color.alpha };
+  const { r, g, b } = toRgb(mapped);
+  const clamp = (v: number) => Math.min(1, Math.max(0, v));
+  return { r: clamp(r), g: clamp(g), b: clamp(b), alpha: color.alpha };
+}
+
 /** WCAG 2 contrast ratio between two colours, as shown on an sRGB screen. */
 export function contrastRatio(a: Color, b: Color): number {
   const srgb = (c: Color) => ({ ...mapToSrgb(asCulori(c)), alpha: 1 });

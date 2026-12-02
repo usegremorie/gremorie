@@ -1,8 +1,9 @@
 import { defineContract } from '../../types';
 
 /**
- * ColorPicker - pick a colour on an OKLCH area and channel sliders, type it in
- * any CSS format, choose from swatches and keep saved colours. Both editions
+ * ColorPicker - pick a colour on an area, a palette grid, a hue ring or a hue
+ * disc, with channel sliders; type it per channel in any format, choose from
+ * swatches and keep saved colours. Both editions
  * share the logic in `@gremorie/headless/color-picker`.
  * React: `@gremorie/rx-forms`. Angular: `@gremorie/ng-forms`.
  */
@@ -18,10 +19,14 @@ export const colorPicker = defineContract({
        │  ├─ trigger (opens the popover)
        │  └─ channel-input (css, hex or one channel)
        └─ content (popover, or in place with inline)
-          ├─ area (2D: chroma x lightness by default)
+          ├─ close-trigger
+          ├─ area (2D: saturation x brightness in hsv, chroma x lightness in oklch)
           │  └─ area-thumb
+          ├─ grid (palette grid)
+          ├─ wheel (hue ring around an area, or hue disc)
           ├─ channel-slider (hue, alpha, lightness or chroma)
           ├─ format-select
+          ├─ channel-fields (one field per channel, plus alpha)
           ├─ eye-dropper-trigger (only where the browser supports it)
           ├─ swatch-group
           │  └─ swatch-trigger
@@ -67,6 +72,8 @@ export const colorPicker = defineContract({
       name: 'defaultFormat',
       type: "'oklch' | 'hex' | 'rgb' | 'hsl'",
       default: 'oklch',
+      options: ['oklch', 'hex', 'rgb', 'hsl'],
+      control: 'select',
       adapts: { ng: 'model: format' },
       desc: 'Initial format (uncontrolled).',
     },
@@ -166,6 +173,13 @@ export const colorPicker = defineContract({
       desc: 'Words for channel names in assistive text, to translate them.',
     },
     {
+      name: 'space',
+      type: "'hsv' | 'oklch'",
+      default: 'hsv',
+      options: ['hsv', 'oklch'],
+      desc: 'Coordinates of the area, hue slider, ring and disc: saturation and brightness, or chroma and lightness. The value stays OKLCH.',
+    },
+    {
       name: 'className',
       type: 'string',
       adapts: { rx: 'inherited: div props', ng: 'input: class' },
@@ -174,7 +188,7 @@ export const colorPicker = defineContract({
   ],
   guidance: {
     summary:
-      'Pick a colour on an OKLCH area and sliders, type it, or choose from swatches and saved colours.',
+      'Pick a colour on an area, grid, ring or disc with sliders, type it per channel, or choose from swatches and saved colours.',
     whenToUse: [
       'Let people choose any colour: a brand colour, a theme accent, a label colour.',
       'Offer presets with swatches and keep the colours someone reuses as saved colours.',
@@ -185,6 +199,7 @@ export const colorPicker = defineContract({
     ],
     rules: [
       'Values stay OKLCH while editing; format only changes how the value is printed.',
+      'space="hsv" (default) gives the classic saturation and brightness square; space="oklch" gives even steps for the eye.',
       'Hex, rgb and hsl print the closest sRGB colour; oklch keeps the chosen one.',
       'Keep the alpha slider off when the value cannot be translucent.',
       'Saved colours are controlled: store them where the app keeps preferences.',
@@ -198,9 +213,50 @@ export const colorPicker = defineContract({
   },
   tag: { rx: 'ColorPicker', ng: 'gr-color-picker' },
   example: {
-    defaultValue: 'oklch(0.55 0.2 260)',
+    defaultValue: '#5b5bd6',
+    defaultFormat: 'rgb',
     inline: true,
+    space: 'hsv',
     disabled: false,
   },
+  demo: [
+    {
+      name: 'picker',
+      type: 'string',
+      default: 'area',
+      options: ['area', 'grid', 'ring', 'disc'],
+      desc: 'Composition demo: which picker sits on top (area, grid, wheel ring or wheel disc).',
+    },
+    {
+      name: 'showHeader',
+      type: 'boolean',
+      default: true,
+      desc: 'Composition demo toggle: title and close button.',
+    },
+    {
+      name: 'showEyeDropper',
+      type: 'boolean',
+      default: true,
+      desc: 'Composition demo toggle: eye dropper beside the sliders (shown only where the browser supports it).',
+    },
+    {
+      name: 'showAlpha',
+      type: 'boolean',
+      default: true,
+      desc: 'Composition demo toggle: alpha slider and alpha field.',
+    },
+    {
+      name: 'showFields',
+      type: 'boolean',
+      default: true,
+      desc: 'Composition demo toggle: format select and channel fields.',
+    },
+    {
+      name: 'showSavedColors',
+      type: 'boolean',
+      default: true,
+      desc: 'Composition demo toggle: saved colours with the save button.',
+    },
+  ],
   figma: { nodeId: null },
 });
