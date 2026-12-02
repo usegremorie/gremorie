@@ -87,6 +87,23 @@ describe('AppearanceControls', () => {
     }
   });
 
+  it('lists the DS colours in one row with the saved colours, under the sliders', () => {
+    render();
+    act(() => button('Accent color')!.click());
+    const presets = document.querySelector('[role="radiogroup"]')!;
+    const saved = document.querySelector(
+      '[data-slot="color-picker-saved-colors"]',
+    )!;
+    const hex = document.querySelector('input[aria-label="Hex color"]')!;
+    expect(presets.parentElement).toBe(saved.parentElement);
+    expect(
+      hex.compareDocumentPosition(presets) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      presets.compareDocumentPosition(saved) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
   it('picks an accent from a radio group and saves it', () => {
     render();
     act(() => button('Accent color')!.click());
