@@ -153,64 +153,52 @@ export function AppearanceControls({ lang }: { lang: string }) {
           />
         }
         label={t.accent}
+        popoverClassName="w-88"
         title={t.accent}
       >
-        <div
-          aria-label={t.accent}
-          className="flex flex-wrap gap-2.5 p-1"
-          role="radiogroup"
+        <ColorPicker
+          inline
+          value={pickerValue}
+          defaultFormat="hex"
+          onValueChange={(d) => pick(d, false)}
+          onValueChangeEnd={(d) => pick(d, true)}
+          savedColors={state.saved}
+          onSavedColorsChange={(saved) => update({ saved })}
+          channelLabels={{ hue: t.hue, chroma: t.chroma, degrees: t.degrees }}
         >
-          {ACCENTS.map((a) => (
-            <button
-              aria-checked={state.accent === a}
-              aria-label={t.colors[a]}
-              className="size-7 rounded-full ring-1 ring-border ring-inset outline-offset-2 transition-[outline-color] focus-visible:outline-2 focus-visible:outline-ring aria-checked:outline-2 aria-checked:outline-foreground"
-              key={a}
-              onClick={() => update({ accent: a, seed: '' })}
-              role="radio"
-              style={{ background: swatch(a) }}
-              title={t.colors[a]}
-              type="button"
-            />
-          ))}
-        </div>
-        <div
-          className="mt-3 grid gap-2.5 border-t pt-3"
-          data-slot="appearance-custom-color"
-        >
-          <div>
-            <p className="font-medium text-sm">{t.custom}</p>
-            <p className="text-muted-foreground text-xs">{t.customHint}</p>
-          </div>
-          <ColorPicker
-            inline
-            value={pickerValue}
-            defaultFormat="hex"
-            onValueChange={(d) => pick(d, false)}
-            onValueChangeEnd={(d) => pick(d, true)}
-            savedColors={state.saved}
-            onSavedColorsChange={(saved) => update({ saved })}
-            channelLabels={{ hue: t.hue, chroma: t.chroma, degrees: t.degrees }}
-          >
-            <ColorPickerContent className="w-full">
-              <ColorPickerChannelSlider aria-label={t.hue} channel="hue" />
-              <ColorPickerChannelSlider
-                aria-label={t.chroma}
-                channel="chroma"
-              />
-              <div className="flex items-center gap-2">
-                <ColorPickerChannelInput
-                  aria-label={t.hex}
-                  channel="hex"
-                  className="flex-1"
-                />
+          <ColorPickerContent className="w-full">
+            <ColorPickerChannelSlider aria-label={t.hue} channel="hue" />
+            <ColorPickerChannelSlider aria-label={t.chroma} channel="chroma" />
+            <ColorPickerChannelInput aria-label={t.hex} channel="hex" />
+            {/* DS colours, saved colours and the save button flow as one row. */}
+            <div
+              className="flex flex-wrap gap-2"
+              data-slot="appearance-swatches"
+            >
+              <div aria-label={t.accent} className="contents" role="radiogroup">
+                {ACCENTS.map((a) => (
+                  <button
+                    aria-checked={state.accent === a}
+                    aria-label={t.colors[a]}
+                    className="size-7 rounded-full ring-1 ring-border ring-inset outline-offset-2 transition-[outline-color] focus-visible:outline-2 focus-visible:outline-ring aria-checked:outline-2 aria-checked:outline-foreground"
+                    key={a}
+                    onClick={() => update({ accent: a, seed: '' })}
+                    role="radio"
+                    style={{ background: swatch(a) }}
+                    title={t.colors[a]}
+                    type="button"
+                  />
+                ))}
               </div>
-              <ColorPickerSavedColors aria-label={t.savedColors}>
+              <ColorPickerSavedColors
+                aria-label={t.savedColors}
+                className="contents"
+              >
                 <ColorPickerSaveTrigger aria-label={t.saveColor} />
               </ColorPickerSavedColors>
-            </ColorPickerContent>
-          </ColorPicker>
-        </div>
+            </div>
+          </ColorPickerContent>
+        </ColorPicker>
       </ResponsiveMenu>
 
       <ResponsiveMenu
