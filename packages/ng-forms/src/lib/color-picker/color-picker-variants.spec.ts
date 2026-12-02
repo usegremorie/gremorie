@@ -15,6 +15,7 @@ import {
   ColorPickerTrigger,
   ColorPickerValueText,
   ColorPickerWheel,
+  type ChannelLabels,
   type ColorFormat,
   type ColorPickerSpace,
   type ColorPickerValueChangeDetails,
@@ -43,6 +44,7 @@ const PARTS = [
       [defaultValue]="defaultValue()"
       [format]="format()"
       [space]="space()"
+      [channelLabels]="channelLabels()"
       (valueChangeEnd)="ends.push($event)"
     >
       <gr-color-picker-content>
@@ -80,7 +82,11 @@ const PARTS = [
             <gr-color-picker-channel-fields [alpha]="false" />
           }
           @case ('save-icon') {
-            <button gr-color-picker-save-trigger variant="icon"></button>
+            <button
+              gr-color-picker-save-trigger
+              variant="icon"
+              aria-label="Save color"
+            ></button>
           }
         }
         <gr-color-picker-value-text />
@@ -93,6 +99,7 @@ class Inline {
   defaultValue = signal('#3366cc');
   format = signal<ColorFormat>('hex');
   space = signal<ColorPickerSpace>('hsv');
+  channelLabels = signal<ChannelLabels>({});
   colors = signal<string[][]>([]);
   ends: ColorPickerValueChangeDetails[] = [];
 }
@@ -344,6 +351,22 @@ describe('ColorPickerChannelFields', () => {
     expect(valueText()).toBe('rgb(51 0 214)');
     type(field('Alpha'), '50');
     expect(valueText()).toBe('rgb(51 0 214 / 0.5)');
+  });
+
+  it('names the fields with channelLabels', () => {
+    show('fields', (h) => {
+      rgb(h);
+      h.channelLabels.set({
+        red: 'Vermelho',
+        green: 'Verde',
+        blue: 'Azul',
+        alpha: 'Opacidade',
+      });
+    });
+    expect(
+      ['Vermelho', 'Verde', 'Azul', 'Opacidade'].map((l) => field(l).value),
+    ).toEqual(['51', '102', '204', '100']);
+    expect(field('Red')).toBeNull();
   });
 
   it('drops a field that is not a number', () => {

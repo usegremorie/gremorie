@@ -1429,10 +1429,10 @@ function ColorPickerChannelFields({
   className,
   ...props
 }: ColorPickerChannelFieldsProps) {
-  const { color, format, setColor, disabled, readOnly, invalid } =
+  const { color, format, setColor, disabled, readOnly, invalid, labels } =
     useColorPicker();
-  const fields = channelFields(color, format);
-  if (alpha) fields.push(alphaField(color));
+  const fields = channelFields(color, format, labels);
+  if (alpha) fields.push(alphaField(color, labels));
   const [drafts, setDrafts] = React.useState<Record<string, string>>({});
 
   const apply = (key: string, text: string) => {
