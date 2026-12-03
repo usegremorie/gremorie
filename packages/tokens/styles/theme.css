@@ -74,6 +74,9 @@
   --color-black-a30: oklch(0 0 0 / 0.3); /* #0000004d */
   --color-black-a40: oklch(0 0 0 / 0.4); /* #00000066 */
   --color-black-a60: oklch(0 0 0 / 0.6); /* #00000099 */
+  --color-black-a70: oklch(0 0 0 / 0.7); /* #000000b3 */
+  --color-black-a80: oklch(0 0 0 / 0.8); /* #000000cc */
+  --color-black-a90: oklch(0 0 0 / 0.9); /* #000000e6 */
 
   /*
    * White alpha scale: translucent white that reads on any surface.
@@ -90,6 +93,9 @@
   --color-white-a30: oklch(1 0 0 / 0.3); /* #ffffff4d */
   --color-white-a40: oklch(1 0 0 / 0.4); /* #ffffff66 */
   --color-white-a60: oklch(1 0 0 / 0.6); /* #ffffff99 */
+  --color-white-a70: oklch(1 0 0 / 0.7); /* #ffffffb3 */
+  --color-white-a80: oklch(1 0 0 / 0.8); /* #ffffffcc */
+  --color-white-a90: oklch(1 0 0 / 0.9); /* #ffffffe6 */
 
   /*
    * Full canonical red scale (Tailwind v4). NOTE: --destructive binds to
@@ -1220,6 +1226,10 @@ html {
   --border: var(--color-black-a10);
   --input: var(--color-black-a10);
   --selected: var(--color-gray-0);
+  /* Text is black with alpha, so it takes the page colour like the surfaces. */
+  --foreground: var(--color-black-a90);
+  --secondary-foreground: var(--color-black-a80);
+  --muted-foreground: var(--color-black-a60);
 }
 
 .dark[data-translucency='immersive'] {
@@ -1233,6 +1243,9 @@ html {
   --border: var(--color-white-a10);
   --input: var(--color-white-a15);
   --selected: var(--color-white-a15);
+  --foreground: var(--color-white-a90);
+  --secondary-foreground: var(--color-white-a80);
+  --muted-foreground: var(--color-white-a70);
 }
 
 :root[data-translucency='immersive'] body {

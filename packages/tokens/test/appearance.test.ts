@@ -161,6 +161,52 @@ describe('appearance: translucency', () => {
     expect(light.filter((p) => !dark.includes(p))).toEqual([]);
   });
 
+  it('immersive text is white or black with alpha, never an opaque grey', () => {
+    const expected = {
+      [IMMERSIVE]: ['black-a90', 'black-a80', 'black-a60'],
+      [IMMERSIVE_DARK]: ['white-a90', 'white-a80', 'white-a70'],
+    };
+    for (const [selector, [fg, secondary, muted]] of Object.entries(expected)) {
+      const body = block(selector);
+      expect(decl(body, '--foreground'), selector).toBe(`var(--color-${fg})`);
+      expect(decl(body, '--secondary-foreground'), selector).toBe(
+        `var(--color-${secondary})`,
+      );
+      expect(decl(body, '--muted-foreground'), selector).toBe(
+        `var(--color-${muted})`,
+      );
+    }
+  });
+
+  it('immersive muted text meets AA on the page and the card, every accent', () => {
+    const alpha = (name: string) => {
+      const [hue, step] = name.split('-') as [string, string];
+      return palette[hue]![step]!.$value;
+    };
+    const ref = (body: string, prop: string) =>
+      /var\(--color-([\w-]+)\)/.exec(decl(body, prop) ?? '')?.[1] ?? '';
+    const modes = [
+      { selector: IMMERSIVE, pages: ['100'] },
+      { selector: IMMERSIVE_DARK, pages: ['900'] },
+    ];
+    for (const { selector, pages } of modes) {
+      const body = block(selector);
+      const muted = alpha(ref(body, '--muted-foreground'));
+      const card = alpha(ref(body, '--card'));
+      for (const a of ACCENTS) {
+        for (const step of pages) {
+          const page = palette[a]![step]!.$value;
+          const where = `${selector} ${a}-${step}`;
+          expect(contrastRatio(muted, page), where).toBeGreaterThanOrEqual(4.5);
+          expect(
+            contrastRatio(muted, card, page),
+            `${where} card`,
+          ).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+    }
+  });
+
   it('reduced transparency wins over immersive', () => {
     const at = css.indexOf(
       '@media (prefers-reduced-transparency: reduce)',
@@ -201,6 +247,19 @@ describe('appearance: tonal', () => {
 });
 
 describe('appearance: primitives', () => {
+  it('keeps the black and white alpha scales symmetric, a3 to a90', () => {
+    const steps = (c: string) => Object.keys(palette[c]!).sort();
+    expect(steps('black')).toEqual(steps('white'));
+    for (const a of [3, 5, 8, 10, 12, 15, 20, 30, 40, 60, 70, 80, 90]) {
+      expect(palette.black![`a${a}`]?.$value.alpha, `black-a${a}`).toBe(
+        a / 100,
+      );
+      expect(palette.white![`a${a}`]?.$value.alpha, `white-a${a}`).toBe(
+        a / 100,
+      );
+    }
+  });
+
   it('never redeclares a primitive inside an appearance rule', () => {
     const rules = [
       ...css.matchAll(
