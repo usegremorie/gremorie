@@ -2,7 +2,7 @@ import { Directive } from '@angular/core';
 import { BrnPopoverTrigger } from '@spartan-ng/brain/popover';
 
 /**
- * PopoverTriggerDirective — makes the consumer's own `<button>` the popover
+ * PopoverTriggerDirective - makes the consumer's own `<button>` the popover
  * trigger, without `gr-popover-trigger` (which renders a button of its own, so
  * nesting a button there would put a button inside a button). Mirrors React
  * `<PopoverTrigger asChild>`.
@@ -24,6 +24,6 @@ import { BrnPopoverTrigger } from '@spartan-ng/brain/popover';
   selector: 'button[grPopoverTrigger]',
   standalone: true,
   hostDirectives: [BrnPopoverTrigger],
-  host: { 'data-slot': 'popover-trigger' },
+  // No `data-slot` here: the host keeps its own (e.g. `avatar-group-action`).
 })
 export class PopoverTriggerDirective {}
