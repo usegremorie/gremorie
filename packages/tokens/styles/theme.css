@@ -1220,7 +1220,7 @@ html {
   --secondary: var(--color-black-a5);
   --muted: var(--color-black-a5);
   --accent: var(--color-black-a8);
-  --border: var(--color-black-a10);
+  --border: var(--color-black-a5);
   --input: var(--color-black-a10);
   --selected: var(--color-gray-0);
   /* Text is black with alpha, so it takes the page colour like the surfaces. */
