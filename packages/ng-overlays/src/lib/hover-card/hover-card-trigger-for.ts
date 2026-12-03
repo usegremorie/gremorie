@@ -1,8 +1,11 @@
-import { Directive } from '@angular/core';
-import { BrnHoverCardTrigger } from '@spartan-ng/brain/hover-card';
+import { Directive, inject } from '@angular/core';
+import {
+  BrnHoverCardContentService,
+  BrnHoverCardTrigger,
+} from '@spartan-ng/brain/hover-card';
 
 /**
- * HoverCardTriggerFor — makes any element the hover card trigger, without the
+ * HoverCardTriggerFor - makes any element the hover card trigger, without the
  * `gr-hover-card-trigger` wrapper. Mirrors React `<HoverCardTrigger asChild>`:
  * the consumer's own element (an avatar group item, a link, a button) opens
  * the card on hover and on keyboard focus.
@@ -36,6 +39,11 @@ import { BrnHoverCardTrigger } from '@spartan-ng/brain/hover-card';
       ],
     },
   ],
-  host: { 'data-slot': 'hover-card-trigger' },
+  // `data-state` mirrors Radix, so styles keyed on `data-[state=open]` (e.g.
+  // the avatar group lift) hold while the pointer is inside the card. No
+  // `data-slot` here: the host keeps its own (e.g. `avatar-group-item`).
+  host: { '[attr.data-state]': 'state()' },
 })
-export class HoverCardTriggerFor {}
+export class HoverCardTriggerFor {
+  protected readonly state = inject(BrnHoverCardContentService).state;
+}
