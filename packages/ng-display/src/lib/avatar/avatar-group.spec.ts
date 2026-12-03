@@ -89,6 +89,12 @@ class ActionHost {
       [count]="5"
       aria-label="+5 pessoas"
     ></button>
+    <button
+      gr-avatar-group-action
+      data-testid="attr-bound"
+      [count]="5"
+      [attr.aria-label]="'+5 pessoas'"
+    ></button>
   `,
 })
 class CustomActionHost {}
@@ -233,6 +239,17 @@ describe('gr-avatar-group-action', () => {
     ).toBe('+5 pessoas');
   });
 
+  // Documented limitation: the host binding wins over a template
+  // [attr.aria-label]; translations go through the aria-label input.
+  it('an [attr.aria-label] binding is replaced by the default (use the input)', () => {
+    const el = mount(CustomActionHost).nativeElement as HTMLElement;
+    expect(
+      el
+        .querySelector('[data-testid="attr-bound"]')!
+        .getAttribute('aria-label'),
+    ).toBe('+5 more people');
+  });
+
   it('is a real button: keyboard activation comes from the platform', () => {
     const fixture = mount(ActionHost);
     action(fixture).click();
@@ -247,6 +264,23 @@ describe('gr-avatar-group-action', () => {
     );
     expect(lifts.length).toBeGreaterThan(0);
     expect(lifts.every((c) => c.includes(':*:'))).toBe(true);
+  });
+});
+
+describe('composition and focus (review fixes)', () => {
+  it('overlaps any direct child, not only bare avatars', () => {
+    const el = mount(GroupHost).nativeElement as HTMLElement;
+    expect(classes(el.querySelector('[data-slot="avatar-group"]')!)).toContain(
+      '*:-me-2',
+    );
+  });
+
+  it('draws the focus ring on the lifted child and raises on focus even without animation', () => {
+    const el = mount(GroupHost).nativeElement as HTMLElement;
+    const cls = classes(el.querySelector('button[gr-avatar-group-item]')!);
+    expect(cls).toContain('focus-visible:*:ring-ring');
+    expect(cls).toContain('focus-visible:*:ring-3');
+    expect(cls).toContain('focus-visible:z-10');
   });
 });
 

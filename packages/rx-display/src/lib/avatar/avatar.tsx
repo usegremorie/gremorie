@@ -40,13 +40,15 @@ function Avatar({
 }) {
   return (
     <AvatarPrimitive.Root
-      data-slot="avatar"
       data-size={size}
       className={cn(
         'group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6',
         className,
       )}
       {...props}
+      // After the spread: an asChild trigger (Tooltip, HoverCard) must not
+      // rename the avatar, or the group loses its ring and lift on it.
+      data-slot="avatar"
     />
   );
 }
@@ -108,8 +110,11 @@ function AvatarBadge({ className, ...props }: React.ComponentProps<'span'>) {
  */
 const groupClass = cn(
   'group/avatar-group flex items-center pe-2',
-  // Bare avatars: overlap, ring, and lift themselves (they open nothing).
-  '*:data-[slot=avatar]:-me-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background',
+  // Every direct child overlaps (wrapped avatars, links and triggers too);
+  // members inside `display: contents` roots carry their own `-me-2`.
+  '*:-me-2',
+  // Bare avatars: ring and lift themselves (they open nothing).
+  '*:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background',
   '*:data-[slot=avatar]:transition-transform *:data-[slot=avatar]:duration-(--duration-normal) *:data-[slot=avatar]:ease-(--ease-standard)',
   'data-[animated=true]:*:data-[slot=avatar]:hover:z-10',
   'motion-safe:data-[animated=true]:*:data-[slot=avatar]:hover:-translate-y-0.5 motion-safe:data-[animated=true]:*:data-[slot=avatar]:hover:scale-110',
@@ -118,9 +123,12 @@ const groupClass = cn(
 /** Item and action: a static, focusable box whose inner element lifts. */
 const memberClass = cn(
   'relative -me-2 flex shrink-0 rounded-full outline-none',
-  'focus-visible:ring-3 focus-visible:ring-ring/50',
+  // Focus: the ring is drawn on the lifted child, so the background ring and
+  // the neighbours can never cover it; raising on focus is stacking, not
+  // motion, so it does not depend on `animated`.
+  'focus-visible:z-10 focus-visible:*:ring-3 focus-visible:*:ring-ring',
   '*:ring-2 *:ring-background *:transition-transform *:duration-(--duration-normal) *:ease-(--ease-standard)',
-  'group-data-[animated=true]/avatar-group:hover:z-10 group-data-[animated=true]/avatar-group:focus-visible:z-10 group-data-[animated=true]/avatar-group:data-[state=open]:z-10',
+  'group-data-[animated=true]/avatar-group:hover:z-10 group-data-[animated=true]/avatar-group:data-[state=open]:z-10',
   'motion-safe:group-data-[animated=true]/avatar-group:hover:*:-translate-y-0.5 motion-safe:group-data-[animated=true]/avatar-group:hover:*:scale-110',
   'motion-safe:group-data-[animated=true]/avatar-group:focus-visible:*:-translate-y-0.5 motion-safe:group-data-[animated=true]/avatar-group:focus-visible:*:scale-110',
   'motion-safe:group-data-[animated=true]/avatar-group:data-[state=open]:*:-translate-y-0.5 motion-safe:group-data-[animated=true]/avatar-group:data-[state=open]:*:scale-110',
@@ -184,17 +192,17 @@ function AvatarGroupItem({
   href,
   ...props
 }: React.ComponentProps<'button'> & { asChild?: boolean; href?: string }) {
-  const shared = {
-    'data-slot': 'avatar-group-item',
+  // `data-slot` goes after the spread: an asChild trigger around the item
+  // must not rename it.
+  const own = {
     className: cn(memberClass, className),
+    'data-slot': 'avatar-group-item',
   };
-  if (asChild) return <Slot.Root {...shared} {...props} />;
+  if (asChild) return <Slot.Root {...props} {...own} />;
   if (href) {
-    return (
-      <a {...shared} href={href} {...(props as React.ComponentProps<'a'>)} />
-    );
+    return <a href={href} {...(props as React.ComponentProps<'a'>)} {...own} />;
   }
-  return <button type="button" {...shared} {...props} />;
+  return <button type="button" {...props} {...own} />;
 }
 
 /**
@@ -215,18 +223,21 @@ function AvatarGroupAction({
   ...props
 }: React.ComponentProps<'button'> & AvatarGroupOverflowProps) {
   const view = resolveOverflow(count, overflow, { cap, locale });
-  const shape = children ? 'circle' : view.shape;
+  // `{show && <Icon />}` passes `false`: only real content replaces the default.
+  const custom = React.Children.toArray(children).some((c) => c !== '');
+  const shape = custom ? 'circle' : view.shape;
   return (
     <button
       type="button"
-      data-slot="avatar-group-action"
       data-shape={shape}
       aria-label={ariaLabel ?? overflowAriaLabel(count, view)}
       className={cn(memberClass, className)}
       {...props}
+      // After the spread: an asChild trigger must not rename the action.
+      data-slot="avatar-group-action"
     >
       <span data-shape={shape} className={chipClass}>
-        {children ?? <OverflowContent view={view} />}
+        {custom ? children : <OverflowContent view={view} />}
       </span>
     </button>
   );

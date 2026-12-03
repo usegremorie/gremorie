@@ -174,6 +174,8 @@ O botão do fim. Mostra quem ficou de fora e abre o que você compuser em volta 
 | `locale`     | `string`                    | -                  | Locale do número compacto (`+12K`, `+12 mil`).                                                                                |
 | `aria-label` | `string`                    | `"+N more people"` | Nome acessível. O padrão é em inglês e contém o texto visível: passe um traduzido.                                            |
 
+Com renderização no servidor, passe `locale` para o número compacto (a partir de 1000) sair igual no servidor e no navegador.
+
 ### `<AvatarGroupCount>`
 
 Um chip estático, não um botão. Use quando o grupo inteiro é um único gatilho (o padrão mobile abaixo), onde nada dentro pode receber foco. Aceita os mesmos `count`, `overflow`, `cap` e `locale` do `AvatarGroupAction`; sem `count`, renderiza os filhos.
@@ -242,6 +244,18 @@ O botão do fim sempre diz quantas pessoas ficaram de fora. Até 99 o número ca
 
 **Requer:** `Avatar`, `AvatarGroup`, `AvatarGroupAction` (`@gremorie/rx-display`).
 
+### Sem animação
+
+```tsx
+<AvatarGroup aria-label="Equipe" animated={false}>
+  {/* membros */}
+</AvatarGroup>
+```
+
+`animated={false}` deixa o grupo parado: nada sobe no hover nem com um overlay aberto. O membro em foco continua vindo para a frente, para o anel de foco nunca ficar coberto.
+
+O grupo adiciona `pe-2` para compensar a sobreposição do último membro: um `className` que zera o padding do fim (`p-0`, `px-*`) deixa o último membro sobrando 8px.
+
 ### Mobile
 
 <ComponentPreview name="display/avatar-group-mobile">
@@ -287,6 +301,11 @@ A edição Angular tem as mesmas peças em elementos nativos, e as diretivas de 
 ```
 
 Imports: `AvatarGroup`, `AvatarGroupItem`, `AvatarGroupAction`, `Avatar`, `AvatarFallback` de `@gremorie/ng-display`; `HoverCard`, `HoverCardContent`, `HoverCardTriggerFor`, `BrnHoverCardContent`, `Popover`, `PopoverContent`, `PopoverTriggerDirective`, `BrnPopoverContent` de `@gremorie/ng-overlays`.
+
+Dois detalhes do Angular:
+
+- **Nome:** passe o nome como `aria-label="..."` ou `[aria-label]="..."` (o input). Um binding em `[attr.aria-label]` é substituído pelo nome padrão em inglês.
+- **Conteúdo próprio:** projete sem condição. Um bloco de controle dentro do botão (`@if`) conta como conteúdo e esconde o `+N` padrão; coloque a condição em volta de dois botões.
 
 ### Com badge de presença
 

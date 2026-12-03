@@ -45,7 +45,7 @@ export function AvatarGroupMobilePreview() {
         <button
           type="button"
           aria-label={`See all ${people.length} people`}
-          className="rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           <AvatarGroup aria-hidden="true" animated={false}>
             {shown.map((person) => (
