@@ -1,6 +1,13 @@
 'use client';
 
-import { Avatar as AvatarPrimitive } from 'radix-ui';
+import {
+  type AvatarGroupOverflow,
+  type AvatarGroupOverflowView,
+  overflowAriaLabel,
+  resolveOverflow,
+} from '@gremorie/headless/avatar-group';
+import { EllipsisIcon } from 'lucide-react';
+import { Avatar as AvatarPrimitive, Slot } from 'radix-ui';
 import * as React from 'react';
 
 import { cn } from '@gremorie/rx-core';
@@ -33,13 +40,15 @@ function Avatar({
 }) {
   return (
     <AvatarPrimitive.Root
-      data-slot="avatar"
       data-size={size}
       className={cn(
         'group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6',
         className,
       )}
       {...props}
+      // After the spread: an asChild trigger (Tooltip, HoverCard) must not
+      // rename the avatar, or the group loses its ring and lift on it.
+      data-slot="avatar"
     />
   );
 }
@@ -89,32 +98,187 @@ function AvatarBadge({ className, ...props }: React.ComponentProps<'span'>) {
   );
 }
 
-function AvatarGroup({ className, ...props }: React.ComponentProps<'div'>) {
+/*
+ * Group layout. Every member carries its own `-me-2` and the group pays it
+ * back with `pe-2`: the overlap survives overlay roots that render as
+ * `display: contents` (no `:first-child`, no `space-x` on direct children),
+ * flips with `dir="rtl"`, and adds no offset to the leading edge.
+ *
+ * The lift (scale + raise) only runs while the group is `data-animated` and
+ * the user allows motion. On interactive members it moves the inner element,
+ * so the box under the pointer stays put and a hover card cannot flicker.
+ */
+const groupClass = cn(
+  'group/avatar-group flex items-center pe-2',
+  // Every direct child overlaps (wrapped avatars, links and triggers too);
+  // members inside `display: contents` roots carry their own `-me-2`.
+  '*:-me-2',
+  // Bare avatars: ring and lift themselves (they open nothing).
+  '*:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background',
+  '*:data-[slot=avatar]:transition-transform *:data-[slot=avatar]:duration-(--duration-normal) *:data-[slot=avatar]:ease-(--ease-standard)',
+  'data-[animated=true]:*:data-[slot=avatar]:hover:z-10',
+  'motion-safe:data-[animated=true]:*:data-[slot=avatar]:hover:-translate-y-0.5 motion-safe:data-[animated=true]:*:data-[slot=avatar]:hover:scale-110',
+);
+
+/** Item and action: a static, focusable box whose inner element lifts. */
+const memberClass = cn(
+  'relative -me-2 flex shrink-0 rounded-full outline-none',
+  // Focus: the ring is drawn on the lifted child, so the background ring and
+  // the neighbours can never cover it; raising on focus is stacking, not
+  // motion, so it does not depend on `animated`.
+  'focus-visible:z-10 focus-visible:*:ring-3 focus-visible:*:ring-ring',
+  // Selected (aria-pressed, e.g. a filter): stays in front with the primary
+  // ring, and keeps the lift while motion is allowed.
+  'aria-pressed:z-10 aria-pressed:*:ring-primary',
+  'motion-safe:group-data-[animated=true]/avatar-group:aria-pressed:*:-translate-y-0.5 motion-safe:group-data-[animated=true]/avatar-group:aria-pressed:*:scale-110',
+  '*:ring-2 *:ring-background *:transition-transform *:duration-(--duration-normal) *:ease-(--ease-standard)',
+  'group-data-[animated=true]/avatar-group:hover:z-10 group-data-[animated=true]/avatar-group:data-[state=open]:z-10',
+  'motion-safe:group-data-[animated=true]/avatar-group:hover:*:-translate-y-0.5 motion-safe:group-data-[animated=true]/avatar-group:hover:*:scale-110',
+  'motion-safe:group-data-[animated=true]/avatar-group:focus-visible:*:-translate-y-0.5 motion-safe:group-data-[animated=true]/avatar-group:focus-visible:*:scale-110',
+  'motion-safe:group-data-[animated=true]/avatar-group:data-[state=open]:*:-translate-y-0.5 motion-safe:group-data-[animated=true]/avatar-group:data-[state=open]:*:scale-110',
+);
+
+/** The visible chip of the action and the count: a circle that grows into a pill. */
+const chipClass = cn(
+  'flex h-8 min-w-8 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground',
+  'data-[shape=pill]:max-w-20 data-[shape=pill]:px-2',
+  'group-has-data-[size=lg]/avatar-group:h-10 group-has-data-[size=lg]/avatar-group:min-w-10',
+  'group-has-data-[size=sm]/avatar-group:h-6 group-has-data-[size=sm]/avatar-group:min-w-6 group-has-data-[size=sm]/avatar-group:text-xs',
+  '[&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3',
+);
+
+type AvatarGroupOverflowProps = {
+  /** How many people are not shown. 0 or missing shows the icon. */
+  count?: number;
+  /** `auto` (number, pill past 99), `cap` (`99+`) or `icon`. */
+  overflow?: AvatarGroupOverflow;
+  /** Highest number before `overflow="cap"` switches to `${cap}+`. */
+  cap?: number;
+  /** BCP 47 locale for the compact number (+12K, +12 mil). */
+  locale?: string;
+};
+
+function OverflowContent({ view }: { view: AvatarGroupOverflowView }) {
+  if (view.kind === 'icon') return <EllipsisIcon aria-hidden="true" />;
+  return <span className="truncate">{view.label}</span>;
+}
+
+/**
+ * AvatarGroup - an overlapping row of people. Renders `role="group"`; give it
+ * an `aria-label` (e.g. "Speakers"). `animated` (default `true`) lifts the
+ * hovered, focused or open member in front of the others.
+ */
+function AvatarGroup({
+  className,
+  animated = true,
+  ...props
+}: React.ComponentProps<'div'> & { animated?: boolean }) {
   return (
     <div
       data-slot="avatar-group"
-      className={cn(
-        'group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background',
-        className,
-      )}
+      role="group"
+      data-animated={animated ? 'true' : 'false'}
+      className={cn(groupClass, className)}
       {...props}
     />
   );
 }
 
+/**
+ * AvatarGroupItem - a member people can reach: a button (hover card trigger),
+ * a link with `href`, or your own element with `asChild` (router links). It is
+ * the only focusable member, so it needs a name: `aria-label` or the person's
+ * name. Wrap one `Avatar`.
+ */
+function AvatarGroupItem({
+  className,
+  asChild = false,
+  href,
+  ...props
+}: React.ComponentProps<'button'> & { asChild?: boolean; href?: string }) {
+  // `data-slot` goes after the spread: an asChild trigger around the item
+  // must not rename it.
+  const own = {
+    className: cn(memberClass, className),
+    'data-slot': 'avatar-group-item',
+  };
+  if (asChild) return <Slot.Root {...props} {...own} />;
+  if (href) {
+    return <a href={href} {...(props as React.ComponentProps<'a'>)} {...own} />;
+  }
+  return <button type="button" {...props} {...own} />;
+}
+
+/**
+ * AvatarGroupAction - the trailing button. Shows the people left out (`+8`,
+ * `+328` in a pill, `99+`, or the ellipsis) and opens whatever you compose
+ * around it: `HoverCardTrigger`, `PopoverTrigger`, `DropdownMenuTrigger` or
+ * `DrawerTrigger` with `asChild`. Children replace the content (e.g. an arrow
+ * icon). The default name is English ("+5 more people"): pass `aria-label`.
+ */
+function AvatarGroupAction({
+  className,
+  count,
+  overflow = 'auto',
+  cap,
+  locale,
+  children,
+  'aria-label': ariaLabel,
+  ...props
+}: React.ComponentProps<'button'> & AvatarGroupOverflowProps) {
+  const view = resolveOverflow(count, overflow, { cap, locale });
+  // `{show && <Icon />}` passes `false`: only real content replaces the default.
+  const custom = React.Children.toArray(children).some((c) => c !== '');
+  const shape = custom ? 'circle' : view.shape;
+  return (
+    <button
+      type="button"
+      data-shape={shape}
+      aria-label={ariaLabel ?? overflowAriaLabel(count, view)}
+      className={cn(memberClass, className)}
+      {...props}
+      // After the spread: an asChild trigger must not rename the action.
+      data-slot="avatar-group-action"
+    >
+      <span data-shape={shape} className={chipClass}>
+        {custom ? children : <OverflowContent view={view} />}
+      </span>
+    </button>
+  );
+}
+
+/**
+ * AvatarGroupCount - a static chip, not a button. Use it when the whole group
+ * is one trigger (e.g. a mobile button that opens a Drawer), where nothing
+ * inside may be focusable. With `count` it follows the same rule as
+ * `AvatarGroupAction`; without it, it renders its children.
+ */
 function AvatarGroupCount({
   className,
+  count,
+  overflow = 'auto',
+  cap,
+  locale,
+  children,
   ...props
-}: React.ComponentProps<'div'>) {
+}: React.ComponentProps<'div'> & AvatarGroupOverflowProps) {
+  const view =
+    count === undefined
+      ? null
+      : resolveOverflow(count, overflow, { cap, locale });
   return (
     <div
       data-slot="avatar-group-count"
+      data-shape={view?.shape}
       className={cn(
-        'relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground ring-2 ring-background group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3',
+        'relative -me-2 shrink-0 ring-2 ring-background',
+        chipClass,
         className,
       )}
       {...props}
-    />
+    >
+      {view ? <OverflowContent view={view} /> : children}
+    </div>
   );
 }
 
@@ -124,5 +288,8 @@ export {
   AvatarFallback,
   AvatarBadge,
   AvatarGroup,
+  AvatarGroupItem,
+  AvatarGroupAction,
   AvatarGroupCount,
 };
+export type { AvatarGroupOverflow };
