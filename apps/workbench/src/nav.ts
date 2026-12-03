@@ -116,7 +116,14 @@ export const NAV: NavSection[] = [
         key: 'text',
         label: 'Text',
         icon: Type,
-        items: ['input', 'input-group', 'input-otp', 'textarea', 'label'],
+        items: [
+          'input',
+          'input-group',
+          'input-otp',
+          'number-field',
+          'textarea',
+          'label',
+        ],
       },
       {
         key: 'selection',

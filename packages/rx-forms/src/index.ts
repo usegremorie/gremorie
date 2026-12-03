@@ -9,6 +9,7 @@ export * from './lib/calendar';
 export * from './lib/checkbox';
 export * from './lib/color-picker';
 export * from './lib/dropzone';
+export * from './lib/number-field';
 export * from './lib/field';
 export * from './lib/form';
 export * from './lib/input-otp';
