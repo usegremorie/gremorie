@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { ArrowUpRightIcon, SparklesIcon } from 'lucide-react';
+import * as React from 'react';
 
 import {
   Command,
@@ -236,6 +237,8 @@ interface WorkbenchArgs {
   opens?: 'command' | 'hover-card' | 'none';
   hoverCards?: boolean;
   media?: Media;
+  size?: 'sm' | 'default' | 'lg';
+  filter?: boolean;
 }
 
 function Trailing(args: WorkbenchArgs) {
@@ -282,25 +285,47 @@ function Trailing(args: WorkbenchArgs) {
 }
 
 function DesktopGroup(args: WorkbenchArgs) {
-  const { hoverCards = true, media = 'image' } = args;
+  const { hoverCards = true, media = 'image', size, filter = false } = args;
+  // Filter demo: each member toggles; a selected one stays in front.
+  const [selected, setSelected] = React.useState<string[]>([]);
+  const toggle = (name: string) =>
+    setSelected((s) =>
+      s.includes(name) ? s.filter((n) => n !== name) : [...s, name],
+    );
+  const item = (person: Person) => (
+    <AvatarGroupItem
+      aria-label={person.name}
+      aria-pressed={filter ? selected.includes(person.name) : undefined}
+      onClick={filter ? () => toggle(person.name) : undefined}
+    >
+      <PersonAvatar person={person} size={size} />
+    </AvatarGroupItem>
+  );
   return (
-    <AvatarGroup aria-label="Speakers" animated={args.animated}>
-      {SHOWN.map((person) =>
-        hoverCards ? (
-          <HoverCard key={person.name} openDelay={100} closeDelay={100}>
-            <HoverCardTrigger asChild>
-              <AvatarGroupItem aria-label={person.name}>
-                <PersonAvatar person={person} />
-              </AvatarGroupItem>
-            </HoverCardTrigger>
-            <PersonCard person={person} media={media} />
-          </HoverCard>
-        ) : (
-          <PersonAvatar key={person.name} person={person} />
-        ),
-      )}
-      <Trailing {...args} />
-    </AvatarGroup>
+    <div className="flex flex-col items-center gap-4">
+      <AvatarGroup aria-label="Speakers" animated={args.animated}>
+        {SHOWN.map((person) =>
+          hoverCards ? (
+            <HoverCard key={person.name} openDelay={100} closeDelay={100}>
+              <HoverCardTrigger asChild>{item(person)}</HoverCardTrigger>
+              <PersonCard person={person} media={media} />
+            </HoverCard>
+          ) : filter ? (
+            <React.Fragment key={person.name}>{item(person)}</React.Fragment>
+          ) : (
+            <PersonAvatar key={person.name} person={person} size={size} />
+          ),
+        )}
+        <Trailing {...args} />
+      </AvatarGroup>
+      {filter ? (
+        <p className="text-sm text-muted-foreground" aria-live="polite">
+          {selected.length
+            ? `Showing tasks of ${selected.join(', ')}`
+            : 'Showing everyone'}
+        </p>
+      ) : null}
+    </div>
   );
 }
 
@@ -317,7 +342,11 @@ function MobileGroup(args: WorkbenchArgs) {
         >
           <AvatarGroup aria-hidden="true" animated={false}>
             {SHOWN.map((person) => (
-              <PersonAvatar key={person.name} person={person} />
+              <PersonAvatar
+                key={person.name}
+                person={person}
+                size={args.size}
+              />
             ))}
             <AvatarGroupCount
               count={count}
@@ -340,8 +369,9 @@ function MobileGroup(args: WorkbenchArgs) {
 }
 
 /**
- * Workbench: every option of the group. `layout`, `trailing`, `opens`,
- * `hoverCards` and `media` are composition demos, not component props.
+ * Workbench: every option of the group. `size`, `filter`, `layout`,
+ * `trailing`, `opens`, `hoverCards` and `media` are composition demos, not
+ * component props.
  */
 export const Workbench: StoryObj<WorkbenchArgs> = {
   args: {
@@ -354,8 +384,11 @@ export const Workbench: StoryObj<WorkbenchArgs> = {
     opens: 'command',
     hoverCards: true,
     media: 'image',
+    size: 'default',
+    filter: false,
   },
   argTypes: {
+    size: { control: 'inline-radio', options: ['sm', 'default', 'lg'] },
     overflow: { control: 'inline-radio', options: ['auto', 'cap', 'icon'] },
     layout: { control: 'inline-radio', options: ['desktop', 'mobile'] },
     trailing: {
