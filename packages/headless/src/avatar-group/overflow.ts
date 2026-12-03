@@ -43,7 +43,14 @@ function toCount(count: number | undefined): number {
 function formatNumber(n: number, locale?: string): string {
   if (n < COMPACT_FROM) return String(n);
   // Compact notation keeps two significant digits by default: 1.2K, 12K, 120K.
-  return new Intl.NumberFormat(locale, { notation: 'compact' }).format(n);
+  // Backend-style locales (`pt_BR`) are accepted; an invalid one falls back to
+  // the runtime default instead of breaking the render.
+  const tag = locale?.replace(/_/g, '-');
+  try {
+    return new Intl.NumberFormat(tag, { notation: 'compact' }).format(n);
+  } catch {
+    return new Intl.NumberFormat(undefined, { notation: 'compact' }).format(n);
+  }
 }
 
 /** Resolve what the trailing element shows for `count` hidden people. */
