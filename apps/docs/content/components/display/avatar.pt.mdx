@@ -244,6 +244,30 @@ O botão do fim sempre diz quantas pessoas ficaram de fora. Até 99 o número ca
 
 **Requer:** `Avatar`, `AvatarGroup`, `AvatarGroupAction` (`@gremorie/rx-display`).
 
+### Como filtro
+
+Faça de cada membro um botão de alternância: `aria-pressed` no `AvatarGroupItem`, e o seu clique filtra a lista. O membro selecionado fica à frente com o anel `primary`, como na subida do hover.
+
+```tsx
+<AvatarGroup aria-label="Filtrar por responsável">
+  {people.map((person) => (
+    <AvatarGroupItem
+      key={person.id}
+      aria-label={person.name}
+      aria-pressed={selected.includes(person.id)}
+      onClick={() => toggle(person.id)}
+    >
+      <Avatar>
+        <AvatarImage src={person.avatar} alt="" />
+        <AvatarFallback>{person.initials}</AvatarFallback>
+      </Avatar>
+    </AvatarGroupItem>
+  ))}
+</AvatarGroup>
+```
+
+O tamanho vem dos avatares: `size="sm" | "default" | "lg"` em cada `Avatar`, e itens, botão do fim e contador acompanham.
+
 ### Sem animação
 
 ```tsx
