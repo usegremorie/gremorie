@@ -313,7 +313,7 @@ function MobileGroup(args: WorkbenchArgs) {
         <button
           type="button"
           aria-label={`See all ${EVERYONE.length} speakers`}
-          className="rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           <AvatarGroup aria-hidden="true" animated={false}>
             {SHOWN.map((person) => (

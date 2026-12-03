@@ -210,8 +210,11 @@ export class AvatarBadge {
  */
 const groupClass = cn(
   'group/avatar-group flex items-center pe-2',
-  // Bare avatars: overlap, ring, and lift themselves (they open nothing).
-  '*:data-[slot=avatar]:-me-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background',
+  // Every direct child overlaps (wrapped avatars, links and triggers too);
+  // members inside `display: contents` roots carry their own `-me-2`.
+  '*:-me-2',
+  // Bare avatars: ring and lift themselves (they open nothing).
+  '*:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background',
   '*:data-[slot=avatar]:transition-transform *:data-[slot=avatar]:duration-(--duration-normal) *:data-[slot=avatar]:ease-(--ease-standard)',
   'data-[animated=true]:*:data-[slot=avatar]:hover:z-10',
   'motion-safe:data-[animated=true]:*:data-[slot=avatar]:hover:-translate-y-0.5 motion-safe:data-[animated=true]:*:data-[slot=avatar]:hover:scale-110',
@@ -220,9 +223,12 @@ const groupClass = cn(
 /** Item and action: a static, focusable box whose inner element lifts. */
 const memberClass = cn(
   'relative -me-2 flex shrink-0 rounded-full outline-none',
-  'focus-visible:ring-3 focus-visible:ring-ring/50',
+  // Focus: the ring is drawn on the lifted child, so the background ring and
+  // the neighbours can never cover it; raising on focus is stacking, not
+  // motion, so it does not depend on `animated`.
+  'focus-visible:z-10 focus-visible:*:ring-3 focus-visible:*:ring-ring',
   '*:ring-2 *:ring-background *:transition-transform *:duration-(--duration-normal) *:ease-(--ease-standard)',
-  'group-data-[animated=true]/avatar-group:hover:z-10 group-data-[animated=true]/avatar-group:focus-visible:z-10 group-data-[animated=true]/avatar-group:data-[state=open]:z-10',
+  'group-data-[animated=true]/avatar-group:hover:z-10 group-data-[animated=true]/avatar-group:data-[state=open]:z-10',
   'motion-safe:group-data-[animated=true]/avatar-group:hover:*:-translate-y-0.5 motion-safe:group-data-[animated=true]/avatar-group:hover:*:scale-110',
   'motion-safe:group-data-[animated=true]/avatar-group:focus-visible:*:-translate-y-0.5 motion-safe:group-data-[animated=true]/avatar-group:focus-visible:*:scale-110',
   'motion-safe:group-data-[animated=true]/avatar-group:data-[state=open]:*:-translate-y-0.5 motion-safe:group-data-[animated=true]/avatar-group:data-[state=open]:*:scale-110',
@@ -238,7 +244,7 @@ const chipClass = cn(
 );
 
 /**
- * AvatarGroup — an overlapping row of people. Mirrors React `AvatarGroup`.
+ * AvatarGroup - an overlapping row of people. Mirrors React `AvatarGroup`.
  * Renders `role="group"`; give it an `aria-label` (e.g. "Speakers").
  * `animated` (default `true`) lifts the hovered, focused or open member.
  */
@@ -264,7 +270,7 @@ export class AvatarGroup {
 }
 
 /**
- * AvatarGroupItem — a member people can reach. Mirrors React
+ * AvatarGroupItem - a member people can reach. Mirrors React
  * `AvatarGroupItem`. Applied to a native element: `<button gr-avatar-group-item>`
  * (hover card trigger, with `grHoverCardTriggerFor` from ng-overlays) or
  * `<a gr-avatar-group-item href>` (link; the React `href` prop). It is the only
@@ -313,7 +319,7 @@ abstract class AvatarGroupOverflowBase {
 }
 
 /**
- * AvatarGroupAction — the trailing button. Mirrors React `AvatarGroupAction`.
+ * AvatarGroupAction - the trailing button. Mirrors React `AvatarGroupAction`.
  * Applied to a native `<button gr-avatar-group-action>`: shows the people left
  * out (`+8`, `+328` in a pill, `99+`, or the ellipsis) and opens what you
  * compose around it (`grPopoverTrigger`, `grHoverCardTriggerFor`). Projected
@@ -381,7 +387,7 @@ export class AvatarGroupAction extends AvatarGroupOverflowBase {
 }
 
 /**
- * AvatarGroupCount — a static chip, not a button. Mirrors React
+ * AvatarGroupCount - a static chip, not a button. Mirrors React
  * `AvatarGroupCount`. Use it when the whole group is one trigger (e.g. a
  * mobile button that opens a drawer), where nothing inside may be focusable.
  * With `count` it follows the same rule as `gr-avatar-group-action`; without
