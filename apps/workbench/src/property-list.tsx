@@ -16,6 +16,7 @@ import {
 } from '@gremorie/rx-display';
 import {
   Input,
+  NumberField,
   Select,
   SelectContent,
   SelectItem,
@@ -159,12 +160,21 @@ export function PropertyText({
               {ariaLabel}
             </label>
             {/* The popover focuses its first field when it opens. */}
-            <Input
-              id={id}
-              onChange={(e) => onValueChange(e.target.value)}
-              type={type}
-              value={value}
-            />
+            {type === 'number' ? (
+              <NumberField
+                id={id}
+                onValueChange={(v) =>
+                  onValueChange(v === null ? '' : String(v))
+                }
+                value={value === '' ? null : Number(value)}
+              />
+            ) : (
+              <Input
+                id={id}
+                onChange={(e) => onValueChange(e.target.value)}
+                value={value}
+              />
+            )}
           </PopoverContent>
         </Popover>
       </ItemActions>

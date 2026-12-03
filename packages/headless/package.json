@@ -1,7 +1,7 @@
 {
   "name": "@gremorie/headless",
   "version": "0.12.0",
-  "description": "Framework-agnostic component logic for Gremorie, shared by the React and Angular editions. Each component has its own entry point: @gremorie/headless/color-picker holds the OKLCH colour model, parsing and formatting, channels, keyboard steps, area geometry and saved colours.",
+  "description": "Framework-agnostic component logic for Gremorie, shared by the React and Angular editions. Each component has its own entry point: @gremorie/headless/color-picker holds the OKLCH colour model, parsing and formatting, channels, keyboard steps, area geometry and saved colours; @gremorie/headless/number-field holds the number field parsing, clamping, stepping and spinbutton keys.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -11,13 +11,18 @@
   "keywords": [
     "headless",
     "oklch",
-    "color-picker"
+    "color-picker",
+    "number-field"
   ],
   "type": "module",
   "exports": {
     "./color-picker": {
       "types": "./dist/color-picker/index.d.ts",
       "import": "./dist/color-picker/index.js"
+    },
+    "./number-field": {
+      "types": "./dist/number-field/index.d.ts",
+      "import": "./dist/number-field/index.js"
     }
   },
   "files": [
