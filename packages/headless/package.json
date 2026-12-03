@@ -1,7 +1,7 @@
 {
   "name": "@gremorie/headless",
   "version": "0.12.0",
-  "description": "Framework-agnostic component logic for Gremorie, shared by the React and Angular editions. Each component has its own entry point: @gremorie/headless/color-picker holds the OKLCH colour model, parsing and formatting, channels, keyboard steps, area geometry and saved colours.",
+  "description": "Framework-agnostic component logic for Gremorie, shared by the React and Angular editions. Each component has its own entry point: @gremorie/headless/color-picker holds the OKLCH colour model, parsing and formatting, channels, keyboard steps, area geometry and saved colours; @gremorie/headless/avatar-group holds the avatar group overflow rule (number, pill, cap, compact format and accessible name).",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -11,13 +11,18 @@
   "keywords": [
     "headless",
     "oklch",
-    "color-picker"
+    "color-picker",
+    "avatar-group"
   ],
   "type": "module",
   "exports": {
     "./color-picker": {
       "types": "./dist/color-picker/index.d.ts",
       "import": "./dist/color-picker/index.js"
+    },
+    "./avatar-group": {
+      "types": "./dist/avatar-group/index.d.ts",
+      "import": "./dist/avatar-group/index.js"
     }
   },
   "files": [
