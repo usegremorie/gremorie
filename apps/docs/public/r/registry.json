@@ -621,6 +621,20 @@
       ]
     },
     {
+      "name": "ng-number-field",
+      "type": "registry:block",
+      "framework": "ng",
+      "title": "Number Field (Angular)",
+      "description": "Number input with step buttons (WAI-ARIA spinbutton): no browser spinner, typed text committed on Enter or blur, rounded to step and kept inside min/max, arrow / page / Home / End keys, hold-to-repeat buttons. Works with [(value)], formControl and ngModel. Logic shared with React through @gremorie/headless/number-field. Mirrors React NumberField from @gremorie/rx-forms.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "ng-utils",
+        "ng-input-group"
+      ]
+    },
+    {
       "name": "ng-input-otp",
       "type": "registry:block",
       "framework": "ng",
@@ -1377,6 +1391,20 @@
         "rx-button",
         "rx-input",
         "rx-textarea"
+      ]
+    },
+    {
+      "name": "rx-number-field",
+      "type": "registry:block",
+      "framework": "rx",
+      "title": "Number Field (React)",
+      "description": "Number input with step buttons (WAI-ARIA spinbutton): no browser spinner, typed text committed on Enter or blur, rounded to step and kept inside min/max, arrow / page / Home / End keys, hold-to-repeat buttons. Logic shared with Angular through @gremorie/headless/number-field.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "rx-utils",
+        "rx-input-group"
       ]
     },
     {

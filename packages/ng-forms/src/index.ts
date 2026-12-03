@@ -107,6 +107,8 @@ export {
   ColorPickerValueText,
   type ColorPickerValueChangeDetails,
 } from './lib/color-picker';
+// NumberField
+export { NumberField } from './lib/number-field';
 // Field
 export {
   Field,
