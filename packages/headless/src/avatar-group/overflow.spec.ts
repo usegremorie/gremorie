@@ -49,6 +49,15 @@ describe('resolveOverflow', () => {
     );
   });
 
+  it('does not throw on a malformed locale and keeps a compact label', () => {
+    expect(() =>
+      resolveOverflow(12345, 'auto', { locale: 'pt_BR' }),
+    ).not.toThrow();
+    expect(resolveOverflow(12345, 'auto', { locale: 'pt_BR' }).label).toMatch(
+      /^\+12/,
+    );
+  });
+
   it('compacts a large cap too', () => {
     expect(
       resolveOverflow(5000, 'cap', { cap: 1000, locale: 'en' }).label,
