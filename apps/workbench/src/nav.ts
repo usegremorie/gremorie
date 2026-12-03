@@ -142,6 +142,7 @@ export const NAV: NavSection[] = [
         items: [
           'accordion',
           'avatar',
+          'avatar-group',
           'badge',
           'card',
           'carousel',
