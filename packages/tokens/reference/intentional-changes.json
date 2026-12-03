@@ -296,6 +296,27 @@
   {
     "file": "theme.css",
     "selector": "@theme",
+    "prop": "--color-black-a70",
+    "to": "oklch(0 0 0 / 0.7)",
+    "reason": "Alpha scale: translucent black and white primitives for contours and translucent presets."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme",
+    "prop": "--color-black-a80",
+    "to": "oklch(0 0 0 / 0.8)",
+    "reason": "Alpha scale: translucent black and white primitives for contours and translucent presets."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme",
+    "prop": "--color-black-a90",
+    "to": "oklch(0 0 0 / 0.9)",
+    "reason": "Alpha scale: translucent black and white primitives for contours and translucent presets."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme",
     "prop": "--color-white-a3",
     "to": "oklch(1 0 0 / 0.03)",
     "reason": "Alpha scale: translucent black and white primitives for contours and translucent presets."
@@ -361,6 +382,27 @@
     "selector": "@theme",
     "prop": "--color-white-a60",
     "to": "oklch(1 0 0 / 0.6)",
+    "reason": "Alpha scale: translucent black and white primitives for contours and translucent presets."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme",
+    "prop": "--color-white-a70",
+    "to": "oklch(1 0 0 / 0.7)",
+    "reason": "Alpha scale: translucent black and white primitives for contours and translucent presets."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme",
+    "prop": "--color-white-a80",
+    "to": "oklch(1 0 0 / 0.8)",
+    "reason": "Alpha scale: translucent black and white primitives for contours and translucent presets."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme",
+    "prop": "--color-white-a90",
+    "to": "oklch(1 0 0 / 0.9)",
     "reason": "Alpha scale: translucent black and white primitives for contours and translucent presets."
   },
   {
