@@ -231,9 +231,12 @@ The chosen colour becomes `--seed` and its scale `--seed-50` to `--seed-950`
 | Immersive | `--popover`                  | unchanged, at 80%        | `seed-950` at 70%        |
 | Immersive | `--secondary`, `--muted`     | `black-a5`               | `white-a8`               |
 | Immersive | `--accent`, `--border`       | `black-a8`, `black-a10`  | `white-a10`              |
+| Immersive | `--foreground`               | `black-a90`              | `white-a90`              |
+| Immersive | `--secondary-foreground`     | `black-a80`              | `white-a80`              |
+| Immersive | `--muted-foreground`         | `black-a60`              | `white-a70`              |
 | Tonal     | neutral semantics            | seed hue, same lightness | seed hue, same lightness |
 
-Text on the accent is black or white, whichever reads at 4.5:1 or more.
+In immersive, text is black or white with alpha, like the surfaces, so it takes the page colour instead of a neutral grey. Text on the accent is black or white, whichever reads at 4.5:1 or more.
 Tonal has no effect with `neutral`. `prefers-reduced-transparency` still turns
 every surface solid. `data-menu="solid"` keeps working as an alias of
 `data-translucency="solid"`.
