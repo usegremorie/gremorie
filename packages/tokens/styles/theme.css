@@ -1187,7 +1187,7 @@ html {
  *   data-tonal="on"    neutrals take the accent hue at low chroma
  *
  * --seed-50…950 is the scale of the chosen colour. The accent moves primary
- * (600 light, 500 dark) and what follows it: ring, the checked switch and the
+ * (600 in both modes) and what follows it: ring, the checked switch and the
  * sidebar primary. Its text is black or white, whichever contrasts more.
  */
 :root[data-accent]:not([data-accent='neutral']) {
@@ -1206,10 +1206,6 @@ html {
   --sidebar-ring: var(--primary);
 }
 
-.dark[data-accent]:not([data-accent='neutral']) {
-  --primary: var(--seed-500);
-}
-
 :root[data-translucency='solid'] {
   --surface-opacity: 100%;
   --surface-backdrop: none;
@@ -1218,7 +1214,7 @@ html {
 /* Immersive: the page takes the scale, everything on it turns translucent. */
 :root[data-translucency='immersive'] {
   --background: var(--seed-100);
-  --card: var(--color-white-a60);
+  --card: var(--color-white-a40);
   --surface-opacity: 80%;
   --secondary: var(--color-black-a5);
   --muted: var(--color-black-a5);
@@ -1233,7 +1229,7 @@ html {
 }
 
 .dark[data-translucency='immersive'] {
-  --background: var(--seed-900);
+  --background: var(--seed-950);
   --card: var(--color-white-a5);
   --popover: var(--seed-950);
   --surface-opacity: 70%;
@@ -1245,7 +1241,7 @@ html {
   --selected: var(--color-white-a15);
   --foreground: var(--color-white-a90);
   --secondary-foreground: var(--color-white-a80);
-  --muted-foreground: var(--color-white-a70);
+  --muted-foreground: var(--color-white-a60);
 }
 
 :root[data-translucency='immersive'] body {
@@ -1261,10 +1257,10 @@ html {
 
 .dark[data-translucency='immersive'] body {
   background-image:
-    radial-gradient(60% 50% at 15% 10%, var(--seed-800), transparent 70%),
+    radial-gradient(60% 50% at 15% 10%, var(--seed-900), transparent 70%),
     radial-gradient(
       50% 60% at 90% 80%,
-      oklch(from var(--seed-800) l c calc(h + 60)),
+      oklch(from var(--seed-900) l c calc(h + 60)),
       transparent 70%
     );
 }
