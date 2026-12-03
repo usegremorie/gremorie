@@ -40,7 +40,9 @@ export default [
       '@angular-eslint/component-selector': [
         'error',
         {
-          type: 'element',
+          // Attribute components (`button[gr-avatar-group-action]`) keep the
+          // native element, as the parts that are buttons or links need.
+          type: ['element', 'attribute'],
           prefix: [
             'gr-card',
             'gr-badge',

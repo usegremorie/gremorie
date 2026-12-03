@@ -41,6 +41,7 @@
     "react": "^18 || ^19"
   },
   "dependencies": {
+    "@gremorie/headless": "^0.11.0",
     "class-variance-authority": "^0.7.1",
     "embla-carousel-react": "^8.6.0",
     "lucide-react": "^0.547.0",
