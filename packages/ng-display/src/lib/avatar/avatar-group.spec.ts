@@ -284,6 +284,23 @@ describe('composition and focus (review fixes)', () => {
   });
 });
 
+describe('selection (filter use)', () => {
+  it('marks a pressed item with the primary ring on its avatar', () => {
+    const el = mount(GroupHost).nativeElement as HTMLElement;
+    expect(
+      classes(el.querySelector('button[gr-avatar-group-item]')!),
+    ).toContain('aria-pressed:*:ring-primary');
+    const cls = classes(
+      document.querySelector('[data-slot="avatar-group-item"]')!,
+    );
+    // Selected stays in front like the lift: raised always, scaled with motion.
+    expect(cls).toContain('aria-pressed:z-10');
+    expect(cls).toContain(
+      'motion-safe:group-data-[animated=true]/avatar-group:aria-pressed:*:scale-110',
+    );
+  });
+});
+
 describe('gr-avatar-group-count', () => {
   it('renders the overflow rule without being a button', () => {
     const el = mount(CountHost).nativeElement as HTMLElement;

@@ -256,6 +256,35 @@ describe('composition and focus (review fixes)', () => {
   });
 });
 
+describe('selection (filter use)', () => {
+  it('an item can be a toggle: aria-pressed reaches the button', () => {
+    render(
+      <AvatarGroupItem aria-label="Evan You" aria-pressed>
+        <Avatar>
+          <AvatarFallback>EY</AvatarFallback>
+        </Avatar>
+      </AvatarGroupItem>,
+    );
+    const item = q('[data-slot="avatar-group-item"]');
+    expect(item.getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('marks a pressed item with the primary ring on its avatar', () => {
+    render(<AvatarGroupItem aria-label="Evan You" />);
+    expect(classes(q('[data-slot="avatar-group-item"]'))).toContain(
+      'aria-pressed:*:ring-primary',
+    );
+    const cls = classes(
+      document.querySelector('[data-slot="avatar-group-item"]')!,
+    );
+    // Selected stays in front like the lift: raised always, scaled with motion.
+    expect(cls).toContain('aria-pressed:z-10');
+    expect(cls).toContain(
+      'motion-safe:group-data-[animated=true]/avatar-group:aria-pressed:*:scale-110',
+    );
+  });
+});
+
 describe('AvatarGroupCount', () => {
   it('renders the overflow rule without being a button', () => {
     render(<AvatarGroupCount count={328} />);
