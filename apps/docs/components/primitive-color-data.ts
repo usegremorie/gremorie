@@ -92,6 +92,27 @@ export const PRIMITIVE_COLOR_RAMPS: Record<string, PrimitiveColorStop[]> = {
       oklch: 'oklch(0 0 0 / 0.6)',
       hex: '#00000099',
     },
+    {
+      step: 'a70',
+      token: '--color-black-a70',
+      utility: 'bg-black-a70',
+      oklch: 'oklch(0 0 0 / 0.7)',
+      hex: '#000000B3',
+    },
+    {
+      step: 'a80',
+      token: '--color-black-a80',
+      utility: 'bg-black-a80',
+      oklch: 'oklch(0 0 0 / 0.8)',
+      hex: '#000000CC',
+    },
+    {
+      step: 'a90',
+      token: '--color-black-a90',
+      utility: 'bg-black-a90',
+      oklch: 'oklch(0 0 0 / 0.9)',
+      hex: '#000000E6',
+    },
   ],
   white: [
     {
@@ -163,6 +184,27 @@ export const PRIMITIVE_COLOR_RAMPS: Record<string, PrimitiveColorStop[]> = {
       utility: 'bg-white-a60',
       oklch: 'oklch(1 0 0 / 0.6)',
       hex: '#FFFFFF99',
+    },
+    {
+      step: 'a70',
+      token: '--color-white-a70',
+      utility: 'bg-white-a70',
+      oklch: 'oklch(1 0 0 / 0.7)',
+      hex: '#FFFFFFB3',
+    },
+    {
+      step: 'a80',
+      token: '--color-white-a80',
+      utility: 'bg-white-a80',
+      oklch: 'oklch(1 0 0 / 0.8)',
+      hex: '#FFFFFFCC',
+    },
+    {
+      step: 'a90',
+      token: '--color-white-a90',
+      utility: 'bg-white-a90',
+      oklch: 'oklch(1 0 0 / 0.9)',
+      hex: '#FFFFFFE6',
     },
   ],
   gray: [
