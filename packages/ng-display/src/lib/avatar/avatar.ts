@@ -1,16 +1,27 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
+  Directive,
   effect,
+  ElementRef,
   inject,
   Injectable,
   input,
   signal,
   untracked,
+  viewChild,
   ViewEncapsulation,
 } from '@angular/core';
+import {
+  type AvatarGroupOverflow,
+  overflowAriaLabel,
+  resolveOverflow,
+} from '@gremorie/headless/avatar-group';
 import { cn } from '@gremorie/ng-core';
+
+export type { AvatarGroupOverflow };
 
 export type AvatarSize = 'default' | 'sm' | 'lg';
 
@@ -187,9 +198,49 @@ export class AvatarBadge {
   );
 }
 
+/*
+ * Group layout, identical to React `AvatarGroup`. Every member carries its own
+ * `-me-2` and the group pays it back with `pe-2`: the overlap survives overlay
+ * roots that render as `display: contents` (gr-hover-card, gr-popover), flips
+ * with `dir="rtl"`, and adds no offset to the leading edge.
+ *
+ * The lift (scale + raise) only runs while the group is `data-animated` and
+ * the user allows motion. On interactive members it moves the inner element,
+ * so the box under the pointer stays put and a hover card cannot flicker.
+ */
+const groupClass = cn(
+  'group/avatar-group flex items-center pe-2',
+  // Bare avatars: overlap, ring, and lift themselves (they open nothing).
+  '*:data-[slot=avatar]:-me-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background',
+  '*:data-[slot=avatar]:transition-transform *:data-[slot=avatar]:duration-(--duration-normal) *:data-[slot=avatar]:ease-(--ease-standard)',
+  'data-[animated=true]:*:data-[slot=avatar]:hover:z-10',
+  'motion-safe:data-[animated=true]:*:data-[slot=avatar]:hover:-translate-y-0.5 motion-safe:data-[animated=true]:*:data-[slot=avatar]:hover:scale-110',
+);
+
+/** Item and action: a static, focusable box whose inner element lifts. */
+const memberClass = cn(
+  'relative -me-2 flex shrink-0 rounded-full outline-none',
+  'focus-visible:ring-3 focus-visible:ring-ring/50',
+  '*:ring-2 *:ring-background *:transition-transform *:duration-(--duration-normal) *:ease-(--ease-standard)',
+  'group-data-[animated=true]/avatar-group:hover:z-10 group-data-[animated=true]/avatar-group:focus-visible:z-10 group-data-[animated=true]/avatar-group:data-[state=open]:z-10',
+  'motion-safe:group-data-[animated=true]/avatar-group:hover:*:-translate-y-0.5 motion-safe:group-data-[animated=true]/avatar-group:hover:*:scale-110',
+  'motion-safe:group-data-[animated=true]/avatar-group:focus-visible:*:-translate-y-0.5 motion-safe:group-data-[animated=true]/avatar-group:focus-visible:*:scale-110',
+  'motion-safe:group-data-[animated=true]/avatar-group:data-[state=open]:*:-translate-y-0.5 motion-safe:group-data-[animated=true]/avatar-group:data-[state=open]:*:scale-110',
+);
+
+/** The visible chip of the action and the count: a circle that grows into a pill. */
+const chipClass = cn(
+  'flex h-8 min-w-8 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground',
+  'data-[shape=pill]:max-w-20 data-[shape=pill]:px-2',
+  'group-has-data-[size=lg]/avatar-group:h-10 group-has-data-[size=lg]/avatar-group:min-w-10',
+  'group-has-data-[size=sm]/avatar-group:h-6 group-has-data-[size=sm]/avatar-group:min-w-6 group-has-data-[size=sm]/avatar-group:text-xs',
+  '[&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3',
+);
+
 /**
- * AvatarGroup — overlapping `-space-x-2` stack of avatars. Mirrors React
- * `AvatarGroup`.
+ * AvatarGroup — an overlapping row of people. Mirrors React `AvatarGroup`.
+ * Renders `role="group"`; give it an `aria-label` (e.g. "Speakers").
+ * `animated` (default `true`) lifts the hovered, focused or open member.
  */
 @Component({
   selector: 'gr-avatar-group',
@@ -199,47 +250,184 @@ export class AvatarBadge {
   template: `<ng-content />`,
   host: {
     'data-slot': 'avatar-group',
+    role: 'group',
+    '[attr.data-animated]': "animated() ? 'true' : 'false'",
     '[class]': 'mergedClass()',
   },
 })
 export class AvatarGroup {
   /** Extra classes merged over the defaults via `cn`. Mirrors React `className`. */
   readonly class = input<string>();
-  protected readonly mergedClass = computed(() =>
-    cn(this.computedClass(), this.class()),
-  );
+  /** Lifts the hovered, focused or open member. Mirrors React `animated`. */
+  readonly animated = input(true, { transform: booleanAttribute });
+  protected readonly mergedClass = computed(() => cn(groupClass, this.class()));
+}
 
-  protected readonly computedClass = computed(() =>
-    cn(
-      'group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background',
-    ),
+/**
+ * AvatarGroupItem — a member people can reach. Mirrors React
+ * `AvatarGroupItem`. Applied to a native element: `<button gr-avatar-group-item>`
+ * (hover card trigger, with `grHoverCardTriggerFor` from ng-overlays) or
+ * `<a gr-avatar-group-item href>` (link; the React `href` prop). It is the only
+ * focusable member, so it needs a name (`aria-label`). Wrap one `gr-avatar`.
+ */
+@Component({
+  selector: 'button[gr-avatar-group-item], a[gr-avatar-group-item]',
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<ng-content />`,
+  host: {
+    'data-slot': 'avatar-group-item',
+    '[attr.type]': "isButton ? 'button' : null",
+    '[class]': 'mergedClass()',
+  },
+})
+export class AvatarGroupItem {
+  /** Extra classes merged over the defaults via `cn`. Mirrors React `className`. */
+  readonly class = input<string>();
+  protected readonly isButton =
+    inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.tagName ===
+    'BUTTON';
+  protected readonly mergedClass = computed(() =>
+    cn(memberClass, this.class()),
+  );
+}
+
+/** Inputs shared by the action and the count (the overflow rule). */
+@Directive()
+abstract class AvatarGroupOverflowBase {
+  /** How many people are not shown. 0 or missing shows the icon. */
+  readonly count = input<number>();
+  /** `auto` (number, pill past 99), `cap` (`99+`) or `icon`. */
+  readonly overflow = input<AvatarGroupOverflow>('auto');
+  /** Highest number before `overflow="cap"` switches to `${cap}+`. */
+  readonly cap = input<number>();
+  /** BCP 47 locale for the compact number (+12K, +12 mil). */
+  readonly locale = input<string>();
+  protected readonly view = computed(() =>
+    resolveOverflow(this.count(), this.overflow(), {
+      cap: this.cap(),
+      locale: this.locale(),
+    }),
   );
 }
 
 /**
- * AvatarGroupCount — the "+N" overflow chip. Mirrors React `AvatarGroupCount`.
+ * AvatarGroupAction — the trailing button. Mirrors React `AvatarGroupAction`.
+ * Applied to a native `<button gr-avatar-group-action>`: shows the people left
+ * out (`+8`, `+328` in a pill, `99+`, or the ellipsis) and opens what you
+ * compose around it (`grPopoverTrigger`, `grHoverCardTriggerFor`). Projected
+ * content replaces the default (e.g. an arrow icon). The default name is
+ * English ("+5 more people"): pass `aria-label` to translate it.
+ */
+@Component({
+  selector: 'button[gr-avatar-group-action]',
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <span [attr.data-shape]="shape()" [class]="chipClass">
+      <ng-content>
+        @if (view().kind === 'icon') {
+          <!-- lucide ellipsis, inline: the Angular edition ships no icon package -->
+          <svg
+            #fallback
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="1" />
+            <circle cx="19" cy="12" r="1" />
+            <circle cx="5" cy="12" r="1" />
+          </svg>
+        } @else {
+          <span #fallback class="truncate">{{ view().label }}</span>
+        }
+      </ng-content>
+    </span>
+  `,
+  host: {
+    'data-slot': 'avatar-group-action',
+    type: 'button',
+    '[attr.data-shape]': 'shape()',
+    '[attr.aria-label]': 'label()',
+    '[class]': 'mergedClass()',
+  },
+})
+export class AvatarGroupAction extends AvatarGroupOverflowBase {
+  /** Extra classes merged over the defaults via `cn`. Mirrors React `className`. */
+  readonly class = input<string>();
+  /** Accessible name. Defaults to "+N more people" (contains the visible text). */
+  readonly ariaLabel = input<string | undefined>(undefined, {
+    alias: 'aria-label',
+  });
+  /** Present only while the default content renders (nothing projected). */
+  private readonly fallback = viewChild<ElementRef>('fallback');
+  protected readonly chipClass = chipClass;
+  protected readonly shape = computed(() =>
+    this.fallback() ? this.view().shape : 'circle',
+  );
+  protected readonly label = computed(
+    () => this.ariaLabel() ?? overflowAriaLabel(this.count(), this.view()),
+  );
+  protected readonly mergedClass = computed(() =>
+    cn(memberClass, this.class()),
+  );
+}
+
+/**
+ * AvatarGroupCount — a static chip, not a button. Mirrors React
+ * `AvatarGroupCount`. Use it when the whole group is one trigger (e.g. a
+ * mobile button that opens a drawer), where nothing inside may be focusable.
+ * With `count` it follows the same rule as `gr-avatar-group-action`; without
+ * it, it renders its content.
  */
 @Component({
   selector: 'gr-avatar-group-count',
   standalone: true,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ng-content />`,
+  template: `
+    @if (count() === undefined) {
+      <ng-content />
+    } @else if (view().kind === 'icon') {
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="1" />
+        <circle cx="19" cy="12" r="1" />
+        <circle cx="5" cy="12" r="1" />
+      </svg>
+    } @else {
+      <span class="truncate">{{ view().label }}</span>
+    }
+  `,
   host: {
     'data-slot': 'avatar-group-count',
+    '[attr.data-shape]': 'count() === undefined ? null : view().shape',
     '[class]': 'mergedClass()',
   },
 })
-export class AvatarGroupCount {
+export class AvatarGroupCount extends AvatarGroupOverflowBase {
   /** Extra classes merged over the defaults via `cn`. Mirrors React `className`. */
   readonly class = input<string>();
   protected readonly mergedClass = computed(() =>
-    cn(this.computedClass(), this.class()),
-  );
-
-  protected readonly computedClass = computed(() =>
     cn(
-      'relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground ring-2 ring-background group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3',
+      'relative -me-2 shrink-0 ring-2 ring-background',
+      chipClass,
+      this.class(),
     ),
   );
 }
