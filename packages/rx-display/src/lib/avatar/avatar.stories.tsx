@@ -25,10 +25,10 @@ import {
  * ├─ AvatarImage          the portrait; hidden until loaded
  * ├─ AvatarFallback       initials/icon shown while loading or on error
  * └─ AvatarBadge          small status dot anchored bottom-right
- * AvatarGroup             overlapping -space-x-2 stack of Avatars
- * ├─ Avatar               each stacked portrait (see above)
- * └─ AvatarGroupCount     "+N" overflow chip
  * ```
+ *
+ * Grouping (AvatarGroup, AvatarGroupItem, AvatarGroupAction,
+ * AvatarGroupCount) has its own stories: Layout & display/Display/AvatarGroup.
  *
  * ## Props
  *
@@ -47,8 +47,7 @@ import {
  * | `AvatarImage` | The portrait image. |
  * | `AvatarFallback` | Initials/icon fallback. |
  * | `AvatarBadge` | Bottom-right status dot. |
- * | `AvatarGroup` | Overlapping `-space-x-2` row. |
- * | `AvatarGroupCount` | "+N" overflow chip. |
+ * | `AvatarGroup` | Overlapping row of people (see the AvatarGroup stories). |
  *
  * ## Variables (design tokens)
  *

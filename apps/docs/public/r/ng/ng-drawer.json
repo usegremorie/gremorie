@@ -26,7 +26,7 @@
     },
     {
       "path": "src/lib/drawer/index.ts",
-      "content": "export {\n  Drawer,\n  DrawerClose,\n  DrawerContent,\n  DrawerDescription,\n  DrawerFooter,\n  DrawerHeader,\n  DrawerTitle,\n  DrawerTrigger,\n  type DrawerDirection,\n} from './drawer';\n",
+      "content": "export {\n  Drawer,\n  DrawerClose,\n  DrawerContent,\n  DrawerDescription,\n  DrawerFooter,\n  DrawerHeader,\n  DrawerTitle,\n  DrawerTrigger,\n  type DrawerDirection,\n} from './drawer';\n// Re-exported so the content template needs no import from the engine.\nexport { BrnDrawerContent } from '@spartan-ng/brain/drawer';\n",
       "type": "registry:lib",
       "target": "src/app/gremorie/drawer/index.ts"
     }

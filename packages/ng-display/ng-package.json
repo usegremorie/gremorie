@@ -3,5 +3,6 @@
   "dest": "../../dist/packages/ng-display",
   "lib": {
     "entryFile": "src/index.ts"
-  }
+  },
+  "allowedNonPeerDependencies": ["@gremorie/headless", "uqr"]
 }
