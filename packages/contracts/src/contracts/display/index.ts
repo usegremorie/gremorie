@@ -1,5 +1,6 @@
 import { accordion } from './accordion.contract';
 import { avatar } from './avatar.contract';
+import { avatarGroup } from './avatar-group.contract';
 import { badge } from './badge.contract';
 import { card } from './card.contract';
 import { carousel } from './carousel.contract';
@@ -16,6 +17,7 @@ import { wordTimeline } from './word-timeline.contract';
 export const DISPLAY_CONTRACTS = [
   accordion,
   avatar,
+  avatarGroup,
   badge,
   card,
   carousel,

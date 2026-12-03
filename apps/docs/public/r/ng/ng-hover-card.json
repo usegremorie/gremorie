@@ -25,8 +25,14 @@
       "target": "src/app/gremorie/hover-card/hover-card.ts"
     },
     {
+      "path": "src/lib/hover-card/hover-card-trigger-for.ts",
+      "content": "import { Directive, inject } from '@angular/core';\nimport {\n  BrnHoverCardContentService,\n  BrnHoverCardTrigger,\n} from '@spartan-ng/brain/hover-card';\n\n/**\n * HoverCardTriggerFor - makes any element the hover card trigger, without the\n * `gr-hover-card-trigger` wrapper. Mirrors React `<HoverCardTrigger asChild>`:\n * the consumer's own element (an avatar group item, a link, a button) opens\n * the card on hover and on keyboard focus.\n *\n * Bind the `<ng-template brnHoverCardContent>` ref to `grHoverCardTriggerFor`;\n * `align`, `sideOffset`, `showDelay` and `hideDelay` pass straight through.\n * Place it inside `gr-hover-card`.\n *\n * @example\n * ```html\n * <gr-hover-card>\n *   <button gr-avatar-group-item aria-label=\"Evan You\" [grHoverCardTriggerFor]=\"card\">…</button>\n *   <ng-template #card brnHoverCardContent>\n *     <gr-hover-card-content>…</gr-hover-card-content>\n *   </ng-template>\n * </gr-hover-card>\n * ```\n */\n@Directive({\n  selector: '[grHoverCardTriggerFor]',\n  standalone: true,\n  hostDirectives: [\n    {\n      directive: BrnHoverCardTrigger,\n      inputs: [\n        'brnHoverCardTriggerFor: grHoverCardTriggerFor',\n        'align',\n        'sideOffset',\n        'showDelay',\n        'hideDelay',\n      ],\n    },\n  ],\n  // `data-state` mirrors Radix, so styles keyed on `data-[state=open]` (e.g.\n  // the avatar group lift) hold while the pointer is inside the card. No\n  // `data-slot` here: the host keeps its own (e.g. `avatar-group-item`).\n  host: { '[attr.data-state]': 'state()' },\n})\nexport class HoverCardTriggerFor {\n  protected readonly state = inject(BrnHoverCardContentService).state;\n}\n",
+      "type": "registry:component",
+      "target": "src/app/gremorie/hover-card/hover-card-trigger-for.ts"
+    },
+    {
       "path": "src/lib/hover-card/index.ts",
-      "content": "export { HoverCard, HoverCardTrigger, HoverCardContent } from './hover-card';\n",
+      "content": "export { HoverCard, HoverCardTrigger, HoverCardContent } from './hover-card';\nexport { HoverCardTriggerFor } from './hover-card-trigger-for';\n// Re-exported so the content template needs no import from the engine.\nexport { BrnHoverCardContent } from '@spartan-ng/brain/hover-card';\n",
       "type": "registry:lib",
       "target": "src/app/gremorie/hover-card/index.ts"
     }

@@ -494,6 +494,18 @@
   --tracking-normal: 0em;
 
   /*
+   * Transition durations for state changes (hover, focus, open). fast for small
+   * feedback, normal for elements that move or scale.
+   */
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+
+  /*
+   * Standard easing for transitions: quick start, gentle settle.
+   */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /*
    * Entrance animations over the gremorie-* keyframes (motion partial): menus
    * and dropdowns pop in, attachments fade in.
    */

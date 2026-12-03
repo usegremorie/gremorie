@@ -46,6 +46,7 @@ export {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
+  BrnDrawerContent,
 } from './lib/drawer';
 
 // Popover
@@ -57,6 +58,8 @@ export {
   PopoverHeader,
   PopoverTitle,
   PopoverDescription,
+  PopoverTriggerDirective,
+  BrnPopoverContent,
 } from './lib/popover';
 
 // HoverCard
@@ -64,6 +67,8 @@ export {
   HoverCard,
   HoverCardTrigger,
   HoverCardContent,
+  HoverCardTriggerFor,
+  BrnHoverCardContent,
 } from './lib/hover-card';
 
 // Tooltip

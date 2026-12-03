@@ -7,13 +7,17 @@ import { AvatarPreview } from '@/components/preview/display/avatar';
 import { AvatarFallbackPreview } from '@/components/preview/display/avatar-fallback';
 import { AvatarSizesPreview } from '@/components/preview/display/avatar-sizes';
 import { AvatarGroupPreview } from '@/components/preview/display/avatar-group';
+import { AvatarGroupHoverCardPreview } from '@/components/preview/display/avatar-group-hover-card';
+import { AvatarGroupCommandPreview } from '@/components/preview/display/avatar-group-command';
+import { AvatarGroupOverflowPreview } from '@/components/preview/display/avatar-group-overflow';
+import { AvatarGroupMobilePreview } from '@/components/preview/display/avatar-group-mobile';
 import { AvatarBadgePreview } from '@/components/preview/display/avatar-badge';
 
 ## Overview
 
 `Avatar` is the user or entity portrait primitive. It wraps Radix Avatar, which handles the image-load lifecycle for you: while the source loads, `AvatarFallback` renders; if the load errors or `src` is missing, the fallback stays. The Avatar never renders as a broken image or empty circle.
 
-Three sizes ship on the root (`sm`, `default`, `lg`) and propagate to subcomponents via `data-size`. For richer compositions, drop in `AvatarBadge` for a presence dot or status indicator, and use `AvatarGroup` plus `AvatarGroupCount` for overlapping stacks.
+Three sizes ship on the root (`sm`, `default`, `lg`) and propagate to subcomponents via `data-size`. For richer compositions, drop in `AvatarBadge` for a presence dot or status indicator, and use `AvatarGroup` for overlapping stacks of people: members lift in front on hover, open a hover card, and a trailing button shows everyone left out.
 
 ## Preview
 
@@ -28,9 +32,12 @@ Avatar                  root circle; sets size via data-size
 ├─ AvatarImage          the portrait; hidden until loaded
 ├─ AvatarFallback       initials/icon shown while loading or on error
 └─ AvatarBadge          small status dot anchored bottom-right
-AvatarGroup             overlapping -space-x-2 stack of Avatars
-├─ Avatar               each stacked portrait (see above)
-└─ AvatarGroupCount     "+N" overflow chip
+AvatarGroup             role=group, needs aria-label; data-animated
+├─ Avatar               a member that opens nothing (not focusable)
+├─ AvatarGroupItem      focusable button or link, needs a name; hover card trigger
+│  └─ Avatar
+├─ AvatarGroupAction    trailing button: +N, pill, 99+ or icon; opens any overlay
+└─ AvatarGroupCount     static chip, for a group that is one trigger (mobile)
 ```
 
 ## Installation
@@ -138,18 +145,48 @@ Sizes adapt automatically to the parent Avatar's `data-size` - the badge stays p
 
 ### `<AvatarGroup>`
 
-Container for overlapping Avatars. Applies `-space-x-2` and a 2px ring on each child Avatar so they read as a stack.
+Overlapping row of people. Renders `role="group"`: give it an `aria-label` (e.g. "Speakers"). Each member overlaps the next with a ring in the page background colour.
+
+| Prop       | Type      | Default | Description                                                                                                                 |
+| ---------- | --------- | ------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `animated` | `boolean` | `true`  | Lifts the hovered, focused or open member in front of the group. With reduced motion only the stacking changes, no scaling. |
+
+Accepted direct children: `Avatar`, `AvatarGroupItem`, `AvatarGroupAction`, `AvatarGroupCount`, or an overlay root and trigger composed onto them (`HoverCard`, `Popover`, `DropdownMenu`, `Drawer` with `asChild`). Any other wrapper breaks the overlap.
+
+### `<AvatarGroupItem>`
+
+A member people can reach: a `<button>` by default, a link with `href`, or your own element with `asChild` (router links). It is the only focusable member, so it needs a name: `aria-label` or the person's name. Wrap one `Avatar`.
+
+| Prop      | Type      | Default | Description                                     |
+| --------- | --------- | ------- | ----------------------------------------------- |
+| `href`    | `string`  | -       | Renders the member as a link.                   |
+| `asChild` | `boolean` | `false` | Merges onto your child element (e.g. a `Link`). |
+
+### `<AvatarGroupAction>`
+
+The trailing button. Shows the people left out and opens whatever you compose around it. Children replace the content (an arrow icon, for example).
+
+| Prop         | Type                        | Default            | Description                                                                                                             |
+| ------------ | --------------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| `count`      | `number`                    | -                  | How many people are not shown. `0` or missing shows the icon.                                                           |
+| `overflow`   | `"auto" \| "cap" \| "icon"` | `"auto"`           | `auto`: the number (circle up to 99, then a pill, compact from 1000). `cap`: `${cap}+` in a pill. `icon`: the ellipsis. |
+| `cap`        | `number`                    | `99`               | Highest number before `overflow="cap"` switches to `${cap}+`.                                                           |
+| `locale`     | `string`                    | -                  | Locale of the compact number (`+12K`, `+12 mil`).                                                                       |
+| `aria-label` | `string`                    | `"+N more people"` | Accessible name. The default is English and contains the visible text: pass a translated one.                           |
+
+With server rendering, pass `locale` so the compact number (from 1000) is the same on the server and in the browser.
 
 ### `<AvatarGroupCount>`
 
-Trailing "+N" indicator for hidden Avatars in a group. Inherits the group's size from `group-has-data-[size=*]/avatar-group` selectors.
+A static chip, not a button. Use it when the whole group is one trigger (the mobile pattern below), where nothing inside may be focusable. Takes the same `count`, `overflow`, `cap` and `locale` as `AvatarGroupAction`; without `count` it renders its children.
 
 ## Composition
 
 1. **`<Avatar>`** is the container - always renders a circle.
 2. **Inside Avatar**: place `<AvatarImage>` first, then `<AvatarFallback>` as a safety net. Both must be siblings; Radix coordinates the lifecycle.
 3. **`<AvatarBadge>`** is optional and absolute-positioned - drop it as the last child of `Avatar`.
-4. **Groups**: wrap multiple `Avatar`s in `<AvatarGroup>` and end with `<AvatarGroupCount>` if you have overflow.
+4. **Groups**: wrap the members in `<AvatarGroup>`. Use a bare `Avatar` for a member that opens nothing, `<AvatarGroupItem>` for one with a hover card or a link, and end with `<AvatarGroupAction>` when people are left out.
+5. **Overlays**: hover cards, lists and sheets come from `@gremorie/rx-overlays` and are composed around the members with `asChild`. The display package does not depend on them, so install the overlays you use.
 
 ## Variations
 
@@ -175,7 +212,100 @@ When the image source is missing or fails to load, `AvatarFallback` renders auto
   <AvatarGroupPreview />
 </ComponentPreview>
 
-`AvatarGroup` applies `-space-x-2` and a background ring so the avatars read as a stack. End with `AvatarGroupCount` to show overflow.
+Members overlap with a background ring so they read as a stack. `AvatarGroupAction` ends the row with everyone left out; hover a member to see it lift in front.
+
+### Group with hover cards
+
+<ComponentPreview name="display/avatar-group-hover-card">
+  <AvatarGroupHoverCardPreview />
+</ComponentPreview>
+
+Each member is an `AvatarGroupItem` used as the hover card trigger. The card shows a title and a description, with an optional media slot on the right: a photo, a featured icon, a chart, or nothing.
+
+**Requires:** `Avatar`, `AvatarGroup`, `AvatarGroupItem`, `AvatarGroupAction`, `Item` (`@gremorie/rx-display`) and `HoverCard` (`@gremorie/rx-overlays`).
+
+### Group with a searchable list
+
+<ComponentPreview name="display/avatar-group-command">
+  <AvatarGroupCommandPreview />
+</ComponentPreview>
+
+`AvatarGroupAction` is a real button, so it can be the trigger of any overlay. Here it opens a popover with a searchable list of everyone.
+
+**Requires:** `Avatar`, `AvatarGroup`, `AvatarGroupAction` (`@gremorie/rx-display`), `Popover` and `Command` (`@gremorie/rx-overlays`).
+
+### Overflow
+
+<ComponentPreview name="display/avatar-group-overflow">
+  <AvatarGroupOverflowPreview />
+</ComponentPreview>
+
+The trailing button always says how many people are left out. Up to 99 the number fits the circle; past that the button grows into a pill, and from 1000 it uses the compact format of `locale`. `overflow="cap"` stops at `99+` (or your `cap`), `overflow="icon"` shows an ellipsis, and children replace the content entirely.
+
+**Requires:** `Avatar`, `AvatarGroup`, `AvatarGroupAction` (`@gremorie/rx-display`).
+
+### Without animation
+
+```tsx
+<AvatarGroup aria-label="Team" animated={false}>
+  {/* members */}
+</AvatarGroup>
+```
+
+`animated={false}` keeps the group still: no lift on hover or while an overlay is open. A focused member still comes to the front so its focus ring is never covered.
+
+The group adds `pe-2` to pay back the last member's overlap: a `className` that resets the end padding (`p-0`, `px-*`) lets the last member stick out by 8px.
+
+### Mobile
+
+<ComponentPreview name="display/avatar-group-mobile">
+  <AvatarGroupMobilePreview />
+</ComponentPreview>
+
+Hover cards do not open on touch. On small screens, make the whole group one button that opens a bottom sheet with everyone in a list. Inside that button use only `Avatar` and `AvatarGroupCount`, never `AvatarGroupItem` or `AvatarGroupAction` (a button inside a button is invalid). Switching between this and the desktop group by breakpoint is up to your app.
+
+**Requires:** `Avatar`, `AvatarGroup`, `AvatarGroupCount`, `Item` (`@gremorie/rx-display`) and `Drawer` (`@gremorie/rx-overlays`).
+
+### Angular
+
+The Angular edition has the same parts on native elements, and the trigger directives come from `@gremorie/ng-overlays`, so nothing is imported from the engine:
+
+```html
+<gr-avatar-group aria-label="Speakers">
+  <gr-hover-card>
+    <button
+      gr-avatar-group-item
+      aria-label="Evan You"
+      [grHoverCardTriggerFor]="card"
+    >
+      <gr-avatar><gr-avatar-fallback>EY</gr-avatar-fallback></gr-avatar>
+    </button>
+    <ng-template #card brnHoverCardContent>
+      <gr-hover-card-content>Evan You</gr-hover-card-content>
+    </ng-template>
+  </gr-hover-card>
+  <gr-popover>
+    <button
+      gr-avatar-group-action
+      grPopoverTrigger
+      [count]="128"
+      aria-label="+128 more people"
+    ></button>
+    <ng-template brnPopoverContent>
+      <gr-popover-content class="p-0"
+        ><!-- gr-command with the people --></gr-popover-content
+      >
+    </ng-template>
+  </gr-popover>
+</gr-avatar-group>
+```
+
+Imports: `AvatarGroup`, `AvatarGroupItem`, `AvatarGroupAction`, `Avatar`, `AvatarFallback` from `@gremorie/ng-display`; `HoverCard`, `HoverCardContent`, `HoverCardTriggerFor`, `BrnHoverCardContent`, `Popover`, `PopoverContent`, `PopoverTriggerDirective`, `BrnPopoverContent` from `@gremorie/ng-overlays`.
+
+Two Angular details:
+
+- **Name:** pass the name as `aria-label="..."` or `[aria-label]="..."` (the input). A binding to `[attr.aria-label]` is replaced by the default English name.
+- **Custom content:** project it unconditionally. A control-flow block inside the button (`@if`) counts as content and hides the default `+N`; put the condition around two buttons instead.
 
 ### With presence badge
 
@@ -191,7 +321,11 @@ When the image source is missing or fails to load, `AvatarFallback` renders auto
 - **Fallback content**: when the image fails, the fallback text (typically initials) becomes the announced label. Keep it meaningful - "KA" announces as "K A"; use the full name in `aria-label` on the Avatar root if initials are too cryptic.
 - **Decorative use**: when an Avatar is purely decorative (e.g. in a marketing illustration), pass `alt=""` on `AvatarImage` and add `aria-hidden="true"` on the Avatar root so AT skips it.
 - **Presence badges**: `AvatarBadge` is a `<span>` with no semantics. Convey presence through context (e.g. a sibling tooltip or text), not color alone.
-- **Group counts**: `AvatarGroupCount` announces as "+3" or whatever you put inside - wrap with text like "and 3 more" for clearer screen-reader output.
+- **Group name**: `AvatarGroup` renders `role="group"`; give it an `aria-label` so screen readers announce what the people are ("Speakers", "Assignees").
+- **Focus only where something happens**: only `AvatarGroupItem` and `AvatarGroupAction` take focus. A bare `Avatar` in the group is skipped by Tab, so the group stays short to move through.
+- **Names**: every `AvatarGroupItem` needs a name (`aria-label` with the person's name). The hover card is a complement: it does not open on touch and screen readers do not read it.
+- **Trailing button**: its default name contains the visible text ("+5 more people"), so voice control finds it. Pass a translated `aria-label` in other languages.
+- **Motion**: the lift respects `prefers-reduced-motion` (no scaling, only the stacking changes), and `animated={false}` turns it off.
 
 ## Related
 
