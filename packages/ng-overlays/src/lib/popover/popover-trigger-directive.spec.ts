@@ -8,6 +8,16 @@ import {
   PopoverTriggerDirective,
 } from '../../index';
 
+/** A part that names itself through a host data-slot, like gr-avatar-group-action. */
+@Component({
+  // eslint-disable-next-line @angular-eslint/component-selector
+  selector: 'button[test-own-slot]',
+  standalone: true,
+  template: `<ng-content />`,
+  host: { 'data-slot': 'own' },
+})
+class OwnSlot {}
+
 @Component({
   standalone: true,
   imports: [
@@ -15,10 +25,13 @@ import {
     PopoverContent,
     PopoverTriggerDirective,
     BrnPopoverContent,
+    OwnSlot,
   ],
   template: `
     <gr-popover>
-      <button data-testid="own-trigger" grPopoverTrigger>+128</button>
+      <button data-testid="own-trigger" test-own-slot grPopoverTrigger>
+        +128
+      </button>
       <ng-template brnPopoverContent>
         <gr-popover-content>Everyone</gr-popover-content>
       </ng-template>
@@ -47,6 +60,14 @@ describe('PopoverTriggerDirective', () => {
     expect(trigger.getAttribute('aria-haspopup')).toBe('dialog');
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
     expect(trigger.getAttribute('type')).toBe('button');
+  });
+
+  it('keeps the data-slot of the element it is applied to', async () => {
+    const fixture = await render();
+    const trigger = (fixture.nativeElement as HTMLElement).querySelector(
+      '[data-testid="own-trigger"]',
+    ) as HTMLButtonElement;
+    expect(trigger.getAttribute('data-slot')).toBe('own');
   });
 
   it('opens on click and reports data-state="open"', async () => {
