@@ -79,7 +79,7 @@ describe('appearance: accent', () => {
     );
   });
 
-  it('moves only primary and what follows it: 600 light, 500 dark', () => {
+  it('moves only primary and what follows it: 600 in both modes', () => {
     const light = block(ACCENTED);
     expect(decl(light, '--primary')).toBe('var(--seed-600)');
     for (const p of [
@@ -90,10 +90,8 @@ describe('appearance: accent', () => {
     ]) {
       expect(decl(light, p)).toBe('var(--primary)');
     }
-    expect(decl(block(ACCENTED_DARK), '--primary')).toBe('var(--seed-500)');
-    expect(css.indexOf(`\n${ACCENTED_DARK} {`)).toBeGreaterThan(
-      css.indexOf(`\n${ACCENTED} {`),
-    );
+    // One step for both modes, so there is no dark override.
+    expect(css.includes(`\n${ACCENTED_DARK} {`)).toBe(false);
   });
 
   it('picks black or white primary text, whichever contrasts more, every accent and mode', () => {
@@ -146,12 +144,12 @@ describe('appearance: translucency', () => {
     );
   });
 
-  it('immersive dark: white 5% card, menu on the 950 step at 70%', () => {
+  it('immersive dark: page and menu on the 950 step, white 5% card at 70%', () => {
     const body = block(IMMERSIVE_DARK);
     expect(decl(body, '--card')).toBe('var(--color-white-a5)');
     expect(decl(body, '--popover')).toBe('var(--seed-950)');
     expect(decl(body, '--surface-opacity')).toBe('70%');
-    expect(decl(body, '--background')).toBe('var(--seed-900)');
+    expect(decl(body, '--background')).toBe('var(--seed-950)');
     expect(decl(block(IMMERSIVE), '--background')).toBe('var(--seed-100)');
   });
 
@@ -164,7 +162,7 @@ describe('appearance: translucency', () => {
   it('immersive text is white or black with alpha, never an opaque grey', () => {
     const expected = {
       [IMMERSIVE]: ['black-a90', 'black-a80', 'black-a60'],
-      [IMMERSIVE_DARK]: ['white-a90', 'white-a80', 'white-a70'],
+      [IMMERSIVE_DARK]: ['white-a90', 'white-a80', 'white-a60'],
     };
     for (const [selector, [fg, secondary, muted]] of Object.entries(expected)) {
       const body = block(selector);
@@ -185,12 +183,12 @@ describe('appearance: translucency', () => {
     };
     const ref = (body: string, prop: string) =>
       /var\(--color-([\w-]+)\)/.exec(decl(body, prop) ?? '')?.[1] ?? '';
-    const modes = [
-      { selector: IMMERSIVE, pages: ['100'] },
-      { selector: IMMERSIVE_DARK, pages: ['900'] },
-    ];
-    for (const { selector, pages } of modes) {
+    for (const selector of [IMMERSIVE, IMMERSIVE_DARK]) {
       const body = block(selector);
+      // The page step is read from the CSS, so the test follows the token.
+      const pages = [
+        /var\(--seed-(\d+)\)/.exec(decl(body, '--background') ?? '')![1]!,
+      ];
       const muted = alpha(ref(body, '--muted-foreground'));
       const card = alpha(ref(body, '--card'));
       for (const a of ACCENTS) {
