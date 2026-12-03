@@ -45,7 +45,7 @@ import {
 } from './avatar';
 
 /**
- * AvatarGroup — an overlapping row of people. Mirrors React `AvatarGroup`.
+ * AvatarGroup - an overlapping row of people. Mirrors React `AvatarGroup`.
  * Members lift in front of the group on hover, focus or while their overlay is
  * open. The trailing `button[gr-avatar-group-action]` shows the people left
  * out and opens what you compose around it with the `gr` trigger directives
@@ -299,7 +299,7 @@ const mobile = `
       gr-drawer-trigger
       type="button"
       [attr.aria-label]="'See all ' + everyone.length + ' speakers'"
-      class="rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+      class="rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
       <gr-avatar-group aria-hidden="true" [animated]="false">
         @for (person of shown; track person.name) {

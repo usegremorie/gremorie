@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import * as React from 'react';
 import { act } from 'react';
+import { Slot } from 'radix-ui';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
@@ -194,6 +195,64 @@ describe('AvatarGroupItem', () => {
     const lifts = cls.filter((c) => c.includes('scale-110'));
     expect(lifts.length).toBeGreaterThan(0);
     expect(lifts.every((c) => c.includes(':*:'))).toBe(true);
+  });
+});
+
+describe('composition and focus (review fixes)', () => {
+  it('a bare avatar wrapped by an asChild trigger keeps data-slot="avatar"', () => {
+    render(
+      <AvatarGroup>
+        <Slot.Root data-slot="tooltip-trigger">
+          <Avatar>
+            <AvatarFallback>KA</AvatarFallback>
+          </Avatar>
+        </Slot.Root>
+      </AvatarGroup>,
+    );
+    const group = q('[data-slot="avatar-group"]');
+    expect(group.firstElementChild?.getAttribute('data-slot')).toBe('avatar');
+  });
+
+  it('overlaps any direct child, not only bare avatars', () => {
+    render(<AvatarGroup />);
+    expect(classes(q('[data-slot="avatar-group"]'))).toContain('*:-me-2');
+  });
+
+  it('item and action keep their data-slot under an asChild trigger', () => {
+    render(
+      <>
+        <Slot.Root data-slot="hover-card-trigger">
+          <AvatarGroupItem aria-label="Evan You" />
+        </Slot.Root>
+        <Slot.Root data-slot="popover-trigger">
+          <AvatarGroupAction count={5} />
+        </Slot.Root>
+      </>,
+    );
+    expect(
+      host.querySelector('[data-slot="avatar-group-item"]'),
+    ).not.toBeNull();
+    expect(
+      host.querySelector('[data-slot="avatar-group-action"]'),
+    ).not.toBeNull();
+  });
+
+  it.each([false, null, ''])(
+    'treats a falsy child (%o) as no content and keeps the default',
+    (child) => {
+      render(<AvatarGroupAction count={328}>{child}</AvatarGroupAction>);
+      const action = q('[data-slot="avatar-group-action"]');
+      expect(action.textContent).toBe('+328');
+      expect(action.getAttribute('data-shape')).toBe('pill');
+    },
+  );
+
+  it('draws the focus ring on the lifted child and raises on focus even without animation', () => {
+    render(<AvatarGroupAction count={5} />);
+    const cls = classes(q('[data-slot="avatar-group-action"]'));
+    expect(cls).toContain('focus-visible:*:ring-ring');
+    expect(cls).toContain('focus-visible:*:ring-3');
+    expect(cls).toContain('focus-visible:z-10');
   });
 });
 

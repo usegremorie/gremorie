@@ -174,6 +174,8 @@ The trailing button. Shows the people left out and opens whatever you compose ar
 | `locale`     | `string`                    | -                  | Locale of the compact number (`+12K`, `+12 mil`).                                                                       |
 | `aria-label` | `string`                    | `"+N more people"` | Accessible name. The default is English and contains the visible text: pass a translated one.                           |
 
+With server rendering, pass `locale` so the compact number (from 1000) is the same on the server and in the browser.
+
 ### `<AvatarGroupCount>`
 
 A static chip, not a button. Use it when the whole group is one trigger (the mobile pattern below), where nothing inside may be focusable. Takes the same `count`, `overflow`, `cap` and `locale` as `AvatarGroupAction`; without `count` it renders its children.
@@ -242,6 +244,18 @@ The trailing button always says how many people are left out. Up to 99 the numbe
 
 **Requires:** `Avatar`, `AvatarGroup`, `AvatarGroupAction` (`@gremorie/rx-display`).
 
+### Without animation
+
+```tsx
+<AvatarGroup aria-label="Team" animated={false}>
+  {/* members */}
+</AvatarGroup>
+```
+
+`animated={false}` keeps the group still: no lift on hover or while an overlay is open. A focused member still comes to the front so its focus ring is never covered.
+
+The group adds `pe-2` to pay back the last member's overlap: a `className` that resets the end padding (`p-0`, `px-*`) lets the last member stick out by 8px.
+
 ### Mobile
 
 <ComponentPreview name="display/avatar-group-mobile">
@@ -287,6 +301,11 @@ The Angular edition has the same parts on native elements, and the trigger direc
 ```
 
 Imports: `AvatarGroup`, `AvatarGroupItem`, `AvatarGroupAction`, `Avatar`, `AvatarFallback` from `@gremorie/ng-display`; `HoverCard`, `HoverCardContent`, `HoverCardTriggerFor`, `BrnHoverCardContent`, `Popover`, `PopoverContent`, `PopoverTriggerDirective`, `BrnPopoverContent` from `@gremorie/ng-overlays`.
+
+Two Angular details:
+
+- **Name:** pass the name as `aria-label="..."` or `[aria-label]="..."` (the input). A binding to `[attr.aria-label]` is replaced by the default English name.
+- **Custom content:** project it unconditionally. A control-flow block inside the button (`@if`) counts as content and hides the default `+N`; put the condition around two buttons instead.
 
 ### With presence badge
 
