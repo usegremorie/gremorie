@@ -4,12 +4,12 @@ import {
   Avatar,
   AvatarFallback,
   AvatarGroup,
-  AvatarGroupCount,
+  AvatarGroupAction,
 } from '@gremorie/rx-display';
 
 export function AvatarGroupPreview() {
   return (
-    <AvatarGroup>
+    <AvatarGroup aria-label="Team">
       <Avatar>
         <AvatarFallback>KA</AvatarFallback>
       </Avatar>
@@ -19,7 +19,7 @@ export function AvatarGroupPreview() {
       <Avatar>
         <AvatarFallback>SP</AvatarFallback>
       </Avatar>
-      <AvatarGroupCount>+3</AvatarGroupCount>
+      <AvatarGroupAction count={3} />
     </AvatarGroup>
   );
 }
