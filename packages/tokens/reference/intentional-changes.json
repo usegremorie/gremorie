@@ -425,5 +425,26 @@
     "prop": "--color-field-hover",
     "to": "oklch(from color-mix(in oklab, var(--input) 30%, transparent) calc(l + var(--hover-shift)) c h / calc(alpha * var(--hover-opacity)))",
     "reason": "Derived hover colour: the fill moved by --hover-shift and --hover-opacity, no token per colour."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme",
+    "prop": "--duration-fast",
+    "to": "150ms",
+    "reason": "Motion duration token for small state feedback (hover, focus). Approved by Kal for the AvatarGroup lift (task wdp7exe32u)."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme",
+    "prop": "--duration-normal",
+    "to": "200ms",
+    "reason": "Motion duration token for elements that move or scale (AvatarGroup lift)."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme",
+    "prop": "--ease-standard",
+    "to": "cubic-bezier(0.2, 0, 0, 1)",
+    "reason": "Standard easing token for transitions, paired with the duration tokens."
   }
 ]
