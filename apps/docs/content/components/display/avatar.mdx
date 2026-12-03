@@ -244,6 +244,30 @@ The trailing button always says how many people are left out. Up to 99 the numbe
 
 **Requires:** `Avatar`, `AvatarGroup`, `AvatarGroupAction` (`@gremorie/rx-display`).
 
+### As a filter
+
+Make each member a toggle: `aria-pressed` on `AvatarGroupItem`, and your click handler filters the list. A selected member stays in front with the primary ring, like the hover lift.
+
+```tsx
+<AvatarGroup aria-label="Filter by assignee">
+  {people.map((person) => (
+    <AvatarGroupItem
+      key={person.id}
+      aria-label={person.name}
+      aria-pressed={selected.includes(person.id)}
+      onClick={() => toggle(person.id)}
+    >
+      <Avatar>
+        <AvatarImage src={person.avatar} alt="" />
+        <AvatarFallback>{person.initials}</AvatarFallback>
+      </Avatar>
+    </AvatarGroupItem>
+  ))}
+</AvatarGroup>
+```
+
+Size comes from the avatars: `size="sm" | "default" | "lg"` on each `Avatar`, and items, the trailing button and the count follow it.
+
 ### Without animation
 
 ```tsx

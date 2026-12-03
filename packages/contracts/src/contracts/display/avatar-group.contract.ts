@@ -76,6 +76,8 @@ export const avatarGroup = defineContract({
     ],
     rules: [
       'Give the group an aria-label (e.g. "Speakers"); it renders role="group".',
+      'As a filter, make each AvatarGroupItem a toggle with aria-pressed; a selected member stays in front with the primary ring.',
+      'Size comes from the Avatars (size="sm" | "default" | "lg"); items, the trailing button and the count follow it.',
       'Only AvatarGroupItem is focusable, and it needs a name (aria-label or the person name). A bare Avatar in the group never takes focus.',
       'The hover card is a complement: it does not open on touch and screen readers do not read it. Put the name in the label; on touch use a link, a popover or the mobile pattern.',
       'Direct children must be Avatar, AvatarGroupItem, AvatarGroupAction, AvatarGroupCount, or an overlay root/trigger composed onto them. Any other wrapper breaks the overlap.',
@@ -131,6 +133,19 @@ import { HoverCard, HoverCardContent, HoverCardTrigger, Popover, PopoverContent,
     cap: 99,
   },
   demo: [
+    {
+      name: 'size',
+      type: 'string',
+      default: 'default',
+      options: ['sm', 'default', 'lg'],
+      desc: 'Composition demo: the size set on each Avatar (24 / 32 / 40px); items, the trailing button and the count follow it.',
+    },
+    {
+      name: 'filter',
+      type: 'boolean',
+      default: false,
+      desc: 'Composition demo toggle: members are filter toggles (aria-pressed); a selected member stays in front with the primary ring.',
+    },
     {
       name: 'layout',
       type: 'string',
