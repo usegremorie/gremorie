@@ -1,3 +1,4 @@
+import { signal } from '@angular/core';
 import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
 
@@ -185,6 +186,18 @@ const personAvatar = (size: string) => `
     <gr-avatar-fallback>{{ person.initials }}</gr-avatar-fallback>
   </gr-avatar>`;
 
+/** A group member at the size chosen in the workbench. */
+const memberAvatar = `
+  <gr-avatar [size]="size ?? 'default'">
+    @if (person.src) { <gr-avatar-image [src]="person.src" alt="" /> }
+    <gr-avatar-fallback>{{ person.initials }}</gr-avatar-fallback>
+  </gr-avatar>`;
+
+/** Filter demo: a member toggles (aria-pressed); a selected one stays in front. */
+const filterAttrs = `
+    [attr.aria-pressed]="filter ? selected().includes(person.name) : null"
+    (click)="filter && toggle(person.name)"`;
+
 interface WorkbenchArgs {
   animated?: boolean;
   count?: number;
@@ -196,6 +209,8 @@ interface WorkbenchArgs {
   opens?: 'command' | 'hover-card' | 'none';
   hoverCards?: boolean;
   media?: 'image' | 'icon' | 'none';
+  size?: 'sm' | 'default' | 'lg';
+  filter?: boolean;
 }
 
 /*
@@ -216,6 +231,7 @@ const action = `
   }`;
 
 const desktop = `
+  <div class="flex flex-col items-center gap-4">
   <gr-avatar-group aria-label="Speakers" [animated]="animated !== false">
     @for (person of shown; track person.name) {
       @if (hoverCards !== false) {
@@ -226,8 +242,9 @@ const desktop = `
             [grHoverCardTriggerFor]="card"
             [showDelay]="100"
             [hideDelay]="100"
+            ${filterAttrs}
           >
-            ${personAvatar('default')}
+            ${memberAvatar}
           </button>
           <ng-template #card brnHoverCardContent>
             <gr-hover-card-content class="w-72">
@@ -246,8 +263,12 @@ const desktop = `
             </gr-hover-card-content>
           </ng-template>
         </gr-hover-card>
+      } @else if (filter) {
+        <button gr-avatar-group-item [attr.aria-label]="person.name" ${filterAttrs}>
+          ${memberAvatar}
+        </button>
       } @else {
-        ${personAvatar('default')}
+        ${memberAvatar}
       }
     }
     @if ((trailing ?? 'count') !== 'none') {
@@ -291,7 +312,13 @@ const desktop = `
         ${action.replaceAll('TRIGGER', '')}
       }
     }
-  </gr-avatar-group>`;
+  </gr-avatar-group>
+  @if (filter) {
+    <p class="text-sm text-muted-foreground" aria-live="polite">
+      {{ selected().length ? 'Showing tasks of ' + selected().join(', ') : 'Showing everyone' }}
+    </p>
+  }
+  </div>`;
 
 const mobile = `
   <gr-drawer direction="bottom">
@@ -303,7 +330,7 @@ const mobile = `
     >
       <gr-avatar-group aria-hidden="true" [animated]="false">
         @for (person of shown; track person.name) {
-          ${personAvatar('default')}
+          ${memberAvatar}
         }
         <gr-avatar-group-count
           [count]="count ?? hidden.length"
@@ -334,6 +361,18 @@ const mobile = `
     </ng-template>
   </gr-drawer>`;
 
+/** Fresh selection per render, for the filter demo. */
+const filterState = () => {
+  const selected = signal<string[]>([]);
+  return {
+    selected,
+    toggle: (name: string) =>
+      selected.update((s) =>
+        s.includes(name) ? s.filter((n) => n !== name) : [...s, name],
+      ),
+  };
+};
+
 const data = {
   shown: SHOWN,
   hidden: HIDDEN,
@@ -357,8 +396,11 @@ export const Workbench: StoryObj<WorkbenchArgs> = {
     opens: 'command',
     hoverCards: true,
     media: 'image',
+    size: 'default',
+    filter: false,
   },
   argTypes: {
+    size: { control: 'inline-radio', options: ['sm', 'default', 'lg'] },
     overflow: { control: 'inline-radio', options: ['auto', 'cap', 'icon'] },
     layout: { control: 'inline-radio', options: ['desktop', 'mobile'] },
     trailing: {
@@ -372,7 +414,7 @@ export const Workbench: StoryObj<WorkbenchArgs> = {
     media: { control: 'inline-radio', options: ['image', 'icon', 'none'] },
   },
   render: (args) => ({
-    props: { ...args, ...data },
+    props: { ...args, ...data, ...filterState() },
     template: `@if (layout === 'mobile') { ${mobile} } @else { ${desktop} }`,
   }),
 };
