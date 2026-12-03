@@ -46,6 +46,7 @@ export {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
+  BrnDrawerContent,
 } from './lib/drawer';
 
 // Popover
