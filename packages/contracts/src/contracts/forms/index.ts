@@ -9,6 +9,7 @@ import { form } from './form.contract';
 import { input } from './input.contract';
 import { inputGroup } from './input-group.contract';
 import { inputOtp } from './input-otp.contract';
+import { numberField } from './number-field.contract';
 import { label } from './label.contract';
 import { radioGroup } from './radio-group.contract';
 import { select } from './select.contract';
@@ -33,6 +34,7 @@ export const FORMS_CONTRACTS = [
   toggleGroup,
   buttonGroup,
   inputOtp,
+  numberField,
   inputGroup,
   calendar,
   datePicker,
