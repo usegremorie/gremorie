@@ -1083,6 +1083,7 @@ export const ITEMS: ItemConfig[] = [
     packageRoot: 'packages/ng-overlays',
     sourceFiles: [
       'src/lib/hover-card/hover-card.ts',
+      'src/lib/hover-card/hover-card-trigger-for.ts',
       'src/lib/hover-card/index.ts',
     ],
     targetPrefix: 'src/app/gremorie/hover-card',
@@ -1098,7 +1099,11 @@ export const ITEMS: ItemConfig[] = [
       'Anchored interactive content overlay built on Spartan-ng brain Popover. Triggers on click and hosts interactive content - date pickers, mini forms, share menus. Distinct from Tooltip (hover-only) and HoverCard (hover previews). Mirrors React Popover from @gremorie/rx-overlays.',
     categories: ['overlays'],
     packageRoot: 'packages/ng-overlays',
-    sourceFiles: ['src/lib/popover/popover.ts', 'src/lib/popover/index.ts'],
+    sourceFiles: [
+      'src/lib/popover/popover.ts',
+      'src/lib/popover/popover-trigger-directive.ts',
+      'src/lib/popover/index.ts',
+    ],
     targetPrefix: 'src/app/gremorie/popover',
     srcStrip: 'src/lib/popover/',
     dependencies: ['@angular/core', '@spartan-ng/brain'],
@@ -1297,7 +1302,7 @@ export const ITEMS: ItemConfig[] = [
     sourceFiles: ['src/lib/avatar/avatar.ts', 'src/lib/avatar/index.ts'],
     targetPrefix: 'src/app/gremorie/avatar',
     srcStrip: 'src/lib/avatar/',
-    dependencies: ['@angular/core'],
+    dependencies: ['@angular/core', '@gremorie/headless'],
     registryDependencies: ['ng-utils'],
   },
   {
@@ -1956,7 +1961,7 @@ export const ITEMS: ItemConfig[] = [
     sourceFiles: ['src/lib/avatar/avatar.tsx'],
     targetPrefix: 'src/components/gremorie/display/avatar',
     srcStrip: 'src/lib/avatar/',
-    dependencies: ['radix-ui'],
+    dependencies: ['@gremorie/headless', 'lucide-react', 'radix-ui'],
     registryDependencies: ['rx-utils'],
   },
   {
