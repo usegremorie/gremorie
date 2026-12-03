@@ -15,9 +15,8 @@ export const avatar = defineContract({
     ├─ avatar-fallback (initials/icon while loading or on error)
     └─ avatar-badge (small status dot, bottom-right)
 
-    <avatar-group> (overlapping -space-x-2 row)
-    ├─ avatar ...
-    └─ avatar-group-count ("+N" overflow chip)`,
+    Grouping (AvatarGroup, AvatarGroupItem, AvatarGroupAction,
+    AvatarGroupCount) has its own contract: avatar-group.`,
   props: [
     {
       name: 'size',
@@ -63,7 +62,7 @@ export const avatar = defineContract({
     rules: [
       'AvatarFallback renders while the image loads and stays if it errors or src is missing.',
       'size on the root propagates to AvatarBadge / AvatarGroupCount via data-size.',
-      'AvatarGroup wraps the avatars; AvatarGroupCount is the trailing "+N" chip.',
+      'To stack people, use AvatarGroup (see the avatar-group contract).',
     ],
     example:
       '<avatar size="lg"><avatar-image src="/me.png" alt="Me" /><avatar-fallback>CN</avatar-fallback></avatar>',
