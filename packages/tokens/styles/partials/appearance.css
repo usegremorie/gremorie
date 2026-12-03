@@ -48,6 +48,10 @@
   --border: var(--color-black-a10);
   --input: var(--color-black-a10);
   --selected: var(--color-gray-0);
+  /* Text is black with alpha, so it takes the page colour like the surfaces. */
+  --foreground: var(--color-black-a90);
+  --secondary-foreground: var(--color-black-a80);
+  --muted-foreground: var(--color-black-a60);
 }
 
 .dark[data-translucency='immersive'] {
@@ -61,6 +65,9 @@
   --border: var(--color-white-a10);
   --input: var(--color-white-a15);
   --selected: var(--color-white-a15);
+  --foreground: var(--color-white-a90);
+  --secondary-foreground: var(--color-white-a80);
+  --muted-foreground: var(--color-white-a70);
 }
 
 :root[data-translucency='immersive'] body {
