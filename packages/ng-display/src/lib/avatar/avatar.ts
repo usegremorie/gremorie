@@ -227,6 +227,10 @@ const memberClass = cn(
   // the neighbours can never cover it; raising on focus is stacking, not
   // motion, so it does not depend on `animated`.
   'focus-visible:z-10 focus-visible:*:ring-3 focus-visible:*:ring-ring',
+  // Selected (aria-pressed, e.g. a filter): stays in front with the primary
+  // ring, and keeps the lift while motion is allowed.
+  'aria-pressed:z-10 aria-pressed:*:ring-primary',
+  'motion-safe:group-data-[animated=true]/avatar-group:aria-pressed:*:-translate-y-0.5 motion-safe:group-data-[animated=true]/avatar-group:aria-pressed:*:scale-110',
   '*:ring-2 *:ring-background *:transition-transform *:duration-(--duration-normal) *:ease-(--ease-standard)',
   'group-data-[animated=true]/avatar-group:hover:z-10 group-data-[animated=true]/avatar-group:data-[state=open]:z-10',
   'motion-safe:group-data-[animated=true]/avatar-group:hover:*:-translate-y-0.5 motion-safe:group-data-[animated=true]/avatar-group:hover:*:scale-110',
