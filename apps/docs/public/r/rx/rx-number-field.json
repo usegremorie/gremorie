@@ -1,0 +1,36 @@
+{
+  "$schema": "https://gremorie.com/schema/registry-item.json",
+  "name": "rx-number-field",
+  "type": "registry:block",
+  "framework": "rx",
+  "title": "Number Field (React)",
+  "description": "Number input with step buttons (WAI-ARIA spinbutton): no browser spinner, typed text committed on Enter or blur, rounded to step and kept inside min/max, arrow / page / Home / End keys, hold-to-repeat buttons. Logic shared with Angular through @gremorie/headless/number-field.",
+  "categories": [
+    "forms"
+  ],
+  "dependencies": [
+    "@gremorie/headless",
+    "lucide-react",
+    "@gremorie/rx-core"
+  ],
+  "devDependencies": [],
+  "registryDependencies": [
+    "rx-utils",
+    "rx-input-group"
+  ],
+  "files": [
+    {
+      "path": "src/lib/number-field/number-field.tsx",
+      "content": "'use client';\n\nimport {\n  clampValue,\n  keyToAction,\n  parseNumber,\n  stepValue,\n} from '@gremorie/headless/number-field';\nimport { ChevronDownIcon, ChevronUpIcon } from 'lucide-react';\nimport * as React from 'react';\n\nimport { cn } from '@gremorie/rx-core';\nimport { InputGroup, InputGroupInput } from '../input-group';\n\n/** Delay before a held step button starts repeating, then the repeat rate. */\nconst HOLD_DELAY = 400;\nconst HOLD_RATE = 60;\n\nexport type NumberFieldProps = Omit<\n  React.ComponentProps<'input'>,\n  'value' | 'defaultValue' | 'onChange' | 'type' | 'min' | 'max' | 'step'\n> & {\n  /** Controlled value; `null` is an empty field. */\n  value?: number | null;\n  /** Initial value when uncontrolled. */\n  defaultValue?: number | null;\n  /** Called with the committed value (on step, Enter or blur). */\n  onValueChange?: (value: number | null) => void;\n  min?: number;\n  max?: number;\n  /** Step of the arrows and buttons; also the rounding precision. Default 1. */\n  step?: number;\n  /** Step of PageUp/PageDown and Shift+Arrow, in steps. Default 10. */\n  largeStep?: number;\n  /** Merged onto the frame (the input group), not the input. */\n  className?: string;\n};\n\nconst stepButtonClass = cn(\n  'flex h-1/2 w-6 items-center justify-center text-muted-foreground transition-colors outline-none',\n  'hover:bg-accent hover:text-accent-foreground',\n  'disabled:pointer-events-none disabled:opacity-50 [&>svg]:size-3',\n);\n\n/**\n * NumberField - a number input with step buttons, following the WAI-ARIA\n * spinbutton pattern. The field is a text input (`inputmode=\"decimal\"`), so\n * there is no native browser spinner; typed text (`,` or `.`) is committed on\n * Enter or blur, rounded to the step and kept inside `min`/`max`. Arrow keys\n * step, PageUp/PageDown and Shift+Arrow take the large step, Home/End go to\n * the limits. The buttons stay out of the tab order and repeat while held.\n */\nfunction NumberField({\n  value: valueProp,\n  defaultValue = null,\n  onValueChange,\n  min,\n  max,\n  step = 1,\n  largeStep = 10,\n  disabled,\n  className,\n  onKeyDown,\n  onBlur,\n  ...props\n}: NumberFieldProps) {\n  const controlled = valueProp !== undefined;\n  const [inner, setInner] = React.useState<number | null>(defaultValue);\n  const value = controlled ? valueProp : inner;\n  const [draft, setDraft] = React.useState<string | null>(null);\n  const bounds = { min, max, step };\n\n  const commit = (next: number | null) => {\n    setDraft(null);\n    if (!controlled) setInner(next);\n    if (next !== value) onValueChange?.(next);\n  };\n\n  // The value the field shows: typed text while editing, else the value.\n  const current = (): number | null => {\n    if (draft === null) return value;\n    const parsed = parseNumber(draft);\n    return parsed.ok ? parsed.value : value;\n  };\n\n  const commitDraft = () => {\n    if (draft === null) return;\n    const parsed = parseNumber(draft);\n    if (!parsed.ok) return setDraft(null);\n    commit(parsed.value === null ? null : clampValue(parsed.value, bounds));\n  };\n\n  const stepBy = (direction: 1 | -1, multiplier = 1) =>\n    commit(stepValue(current(), direction, { ...bounds, multiplier }));\n\n  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {\n    onKeyDown?.(e);\n    if (e.defaultPrevented) return;\n    const action = keyToAction(e.key, e.shiftKey);\n    if (!action) return;\n    if (action.type === 'commit') return commitDraft();\n    if (action.type === 'min' && min === undefined) return;\n    if (action.type === 'max' && max === undefined) return;\n    e.preventDefault();\n    if (action.type === 'min') return commit(min ?? null);\n    if (action.type === 'max') return commit(max ?? null);\n    stepBy(action.direction, action.large ? largeStep : 1);\n  };\n\n  // Hold to repeat.\n  const timer = React.useRef<ReturnType<typeof setTimeout> | null>(null);\n  const stopHold = () => {\n    if (timer.current !== null) clearTimeout(timer.current);\n    timer.current = null;\n  };\n  React.useEffect(() => stopHold, []);\n  const latest = React.useRef(stepBy);\n  latest.current = stepBy;\n  const startHold = (direction: 1 | -1) => {\n    latest.current(direction);\n    const repeat = () => {\n      latest.current(direction);\n      timer.current = setTimeout(repeat, HOLD_RATE);\n    };\n    timer.current = setTimeout(repeat, HOLD_DELAY);\n  };\n\n  const shown = current();\n  const atMin = min !== undefined && shown !== null && shown <= min;\n  const atMax = max !== undefined && shown !== null && shown >= max;\n\n  const stepButton = (direction: 1 | -1) => (\n    <button\n      type=\"button\"\n      tabIndex={-1}\n      aria-label={direction === 1 ? 'Increase' : 'Decrease'}\n      disabled={disabled || (direction === 1 ? atMax : atMin)}\n      className={stepButtonClass}\n      onPointerDown={(e) => {\n        e.preventDefault();\n        startHold(direction);\n      }}\n      onPointerUp={stopHold}\n      onPointerLeave={stopHold}\n      onPointerCancel={stopHold}\n    >\n      {direction === 1 ? <ChevronUpIcon /> : <ChevronDownIcon />}\n    </button>\n  );\n\n  return (\n    <InputGroup\n      data-slot=\"number-field\"\n      data-disabled={disabled ? 'true' : undefined}\n      className={cn('overflow-hidden', className)}\n    >\n      <InputGroupInput\n        type=\"text\"\n        inputMode=\"decimal\"\n        role=\"spinbutton\"\n        autoComplete=\"off\"\n        aria-valuenow={value ?? undefined}\n        aria-valuemin={min}\n        aria-valuemax={max}\n        disabled={disabled}\n        value={draft ?? (value === null ? '' : String(value))}\n        onChange={(e) => setDraft(e.target.value)}\n        onKeyDown={handleKeyDown}\n        onBlur={(e) => {\n          commitDraft();\n          onBlur?.(e);\n        }}\n        {...props}\n      />\n      <div\n        data-slot=\"number-field-steppers\"\n        className=\"flex h-full flex-col self-stretch border-l border-input\"\n      >\n        {stepButton(1)}\n        {stepButton(-1)}\n      </div>\n    </InputGroup>\n  );\n}\n\nexport { NumberField };\n",
+      "type": "registry:component",
+      "target": "src/components/gremorie/forms/number-field/number-field.tsx"
+    }
+  ],
+  "cssVars": {},
+  "usage": {
+    "whenToUse": "TBD - document when to use rx-number-field.",
+    "whenNotToUse": "TBD - document when to reach for something else.",
+    "bestPractices": [],
+    "antipatterns": []
+  }
+}
