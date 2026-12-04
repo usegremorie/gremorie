@@ -154,6 +154,7 @@ export const NAV: NavSection[] = [
           'card',
           'carousel',
           'collapsible',
+          'item',
           'separator',
           'table',
         ],
