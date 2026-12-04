@@ -47,7 +47,7 @@
   /* Text is black with alpha, so it takes the page colour like the surfaces. */
   --foreground: var(--color-black-a90);
   --secondary-foreground: var(--color-black-a80);
-  --muted-foreground: var(--color-black-a60);
+  --muted-foreground: var(--color-black-a50);
 }
 
 .dark[data-translucency='immersive'] {
@@ -63,7 +63,7 @@
   --selected: var(--color-white-a15);
   --foreground: var(--color-white-a90);
   --secondary-foreground: var(--color-white-a80);
-  --muted-foreground: var(--color-white-a60);
+  --muted-foreground: var(--color-white-a50);
 }
 
 :root[data-translucency='immersive'] body {
