@@ -86,6 +86,13 @@ export const PRIMITIVE_COLOR_RAMPS: Record<string, PrimitiveColorStop[]> = {
       hex: '#00000066',
     },
     {
+      step: 'a50',
+      token: '--color-black-a50',
+      utility: 'bg-black-a50',
+      oklch: 'oklch(0 0 0 / 0.5)',
+      hex: '#00000080',
+    },
+    {
       step: 'a60',
       token: '--color-black-a60',
       utility: 'bg-black-a60',
@@ -177,6 +184,13 @@ export const PRIMITIVE_COLOR_RAMPS: Record<string, PrimitiveColorStop[]> = {
       utility: 'bg-white-a40',
       oklch: 'oklch(1 0 0 / 0.4)',
       hex: '#FFFFFF66',
+    },
+    {
+      step: 'a50',
+      token: '--color-white-a50',
+      utility: 'bg-white-a50',
+      oklch: 'oklch(1 0 0 / 0.5)',
+      hex: '#FFFFFF80',
     },
     {
       step: 'a60',

@@ -161,8 +161,8 @@ describe('appearance: translucency', () => {
 
   it('immersive text is white or black with alpha, never an opaque grey', () => {
     const expected = {
-      [IMMERSIVE]: ['black-a90', 'black-a80', 'black-a60'],
-      [IMMERSIVE_DARK]: ['white-a90', 'white-a80', 'white-a60'],
+      [IMMERSIVE]: ['black-a90', 'black-a80', 'black-a50'],
+      [IMMERSIVE_DARK]: ['white-a90', 'white-a80', 'white-a50'],
     };
     for (const [selector, [fg, secondary, muted]] of Object.entries(expected)) {
       const body = block(selector);
@@ -176,7 +176,10 @@ describe('appearance: translucency', () => {
     }
   });
 
-  it('immersive muted text meets AA on the page and the card, every accent', () => {
+  // Immersive muted sits at a50 so icons read quieter than labels. That is
+  // below 4.5:1 for small text, a decision taken on purpose; the floor kept
+  // here is 3:1, the non-text contrast for icons (WCAG 1.4.11).
+  it('immersive muted keeps 3:1 on the page and the card, every accent', () => {
     const alpha = (name: string) => {
       const [hue, step] = name.split('-') as [string, string];
       return palette[hue]![step]!.$value;
@@ -195,11 +198,11 @@ describe('appearance: translucency', () => {
         for (const step of pages) {
           const page = palette[a]![step]!.$value;
           const where = `${selector} ${a}-${step}`;
-          expect(contrastRatio(muted, page), where).toBeGreaterThanOrEqual(4.5);
+          expect(contrastRatio(muted, page), where).toBeGreaterThanOrEqual(3);
           expect(
             contrastRatio(muted, card, page),
             `${where} card`,
-          ).toBeGreaterThanOrEqual(4.5);
+          ).toBeGreaterThanOrEqual(3);
         }
       }
     }
@@ -248,7 +251,7 @@ describe('appearance: primitives', () => {
   it('keeps the black and white alpha scales symmetric, a3 to a90', () => {
     const steps = (c: string) => Object.keys(palette[c]!).sort();
     expect(steps('black')).toEqual(steps('white'));
-    for (const a of [3, 5, 8, 10, 12, 15, 20, 30, 40, 60, 70, 80, 90]) {
+    for (const a of [3, 5, 8, 10, 12, 15, 20, 30, 40, 50, 60, 70, 80, 90]) {
       expect(palette.black![`a${a}`]?.$value.alpha, `black-a${a}`).toBe(
         a / 100,
       );
