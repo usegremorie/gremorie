@@ -73,6 +73,7 @@
   --color-black-a20: oklch(0 0 0 / 0.2); /* #00000033 */
   --color-black-a30: oklch(0 0 0 / 0.3); /* #0000004d */
   --color-black-a40: oklch(0 0 0 / 0.4); /* #00000066 */
+  --color-black-a50: oklch(0 0 0 / 0.5); /* #00000080 */
   --color-black-a60: oklch(0 0 0 / 0.6); /* #00000099 */
   --color-black-a70: oklch(0 0 0 / 0.7); /* #000000b3 */
   --color-black-a80: oklch(0 0 0 / 0.8); /* #000000cc */
@@ -92,6 +93,7 @@
   --color-white-a20: oklch(1 0 0 / 0.2); /* #ffffff33 */
   --color-white-a30: oklch(1 0 0 / 0.3); /* #ffffff4d */
   --color-white-a40: oklch(1 0 0 / 0.4); /* #ffffff66 */
+  --color-white-a50: oklch(1 0 0 / 0.5); /* #ffffff80 */
   --color-white-a60: oklch(1 0 0 / 0.6); /* #ffffff99 */
   --color-white-a70: oklch(1 0 0 / 0.7); /* #ffffffb3 */
   --color-white-a80: oklch(1 0 0 / 0.8); /* #ffffffcc */
@@ -1226,7 +1228,7 @@ html {
   /* Text is black with alpha, so it takes the page colour like the surfaces. */
   --foreground: var(--color-black-a90);
   --secondary-foreground: var(--color-black-a80);
-  --muted-foreground: var(--color-black-a60);
+  --muted-foreground: var(--color-black-a50);
 }
 
 .dark[data-translucency='immersive'] {
@@ -1242,7 +1244,7 @@ html {
   --selected: var(--color-white-a15);
   --foreground: var(--color-white-a90);
   --secondary-foreground: var(--color-white-a80);
-  --muted-foreground: var(--color-white-a60);
+  --muted-foreground: var(--color-white-a50);
 }
 
 :root[data-translucency='immersive'] body {
