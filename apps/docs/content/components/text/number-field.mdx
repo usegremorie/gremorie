@@ -1,0 +1,170 @@
+---
+title: Number Field
+description: A number input with step buttons and full keyboard support, following the WAI-ARIA spinbutton pattern. Replaces the native browser spinner.
+---
+
+import { NumberFieldPreview } from '@/components/preview/forms/number-field';
+import { NumberFieldDecimalPreview } from '@/components/preview/forms/number-field-decimal';
+import { NumberFieldControlledPreview } from '@/components/preview/forms/number-field-controlled';
+
+## Overview
+
+`NumberField` is a text input with two step buttons on the right. It does not use `type="number"`, so there is no native browser spinner and no surprise scroll-wheel changes. The field opens the numeric keyboard on mobile (`inputmode="decimal"`) and exposes `role="spinbutton"` with the current value and limits to assistive tech.
+
+Typed text is a draft: it commits on **Enter** or **blur**, accepts `,` or `.` as the decimal separator, is rounded to the precision of `step` and kept inside `min` and `max`. Text that is not a number reverts to the last value.
+
+## Preview
+
+<ComponentPreview name="forms/number-field">
+  <NumberFieldPreview />
+</ComponentPreview>
+
+## Anatomy
+
+```text
+NumberField                      the frame (an InputGroup), receives className
+├─ input                         role="spinbutton", inputmode="decimal"
+└─ steppers                      data-slot="number-field-steppers"
+   ├─ button "Increase"          out of the tab order, repeats while held
+   └─ button "Decrease"          out of the tab order, repeats while held
+```
+
+## Installation
+
+<Tabs items={['npm', 'pnpm', 'yarn', 'bun']}>
+  <Tab value="npm">
+
+```bash
+npx gremorie@latest add rx-number-field
+```
+
+</Tab>
+  <Tab value="pnpm">
+
+```bash
+pnpm dlx gremorie@latest add rx-number-field
+```
+
+  </Tab>
+  <Tab value="yarn">
+
+```bash
+yarn dlx gremorie@latest add rx-number-field
+```
+
+  </Tab>
+  <Tab value="bun">
+
+```bash
+bunx --bun gremorie@latest add rx-number-field
+```
+
+  </Tab>
+</Tabs>
+
+## Usage
+
+<Tabs items={['React', 'Angular']}>
+<Tab value="React">
+```tsx
+import { Label, NumberField } from "@gremorie/rx-forms";
+
+export function Example() {
+  return (
+    <div className="flex w-48 flex-col gap-2">
+      <Label htmlFor="quantity">Quantity</Label>
+      <NumberField id="quantity" defaultValue={1} min={0} max={99} />
+    </div>
+  );
+}
+```
+</Tab>
+<Tab value="Angular">
+```bash
+npx gremorie@latest add ng-number-field
+```
+
+<AngularSetup />
+
+```ts
+import { Component, signal } from '@angular/core';
+import { Label, NumberField } from '@gremorie/ng-forms';
+
+@Component({
+  selector: 'app-example',
+  imports: [Label, NumberField],
+  template: `
+    <gr-label for="quantity">Quantity</gr-label>
+    <gr-number-field id="quantity" [(value)]="quantity" [min]="0" [max]="99" />
+  `,
+})
+export class Example {
+  readonly quantity = signal<number | null>(1);
+}
+```
+
+`gr-number-field` also implements `ControlValueAccessor`, so `formControlName` and `[(ngModel)]` work as with any form control.
+
+</Tab>
+</Tabs>
+
+## API
+
+### `<NumberField>`
+
+| Prop            | Type                              | Default | Description                                                   |
+| --------------- | --------------------------------- | ------- | ------------------------------------------------------------- |
+| `value`         | `number \| null`                  | -       | Controlled value. `null` is an empty field.                   |
+| `defaultValue`  | `number \| null`                  | `null`  | Initial value when uncontrolled.                              |
+| `onValueChange` | `(value: number \| null) => void` | -       | Called with the committed value (on step, Enter or blur).     |
+| `min`           | `number`                          | -       | Lower limit. Disables the Decrease button and enables `Home`. |
+| `max`           | `number`                          | -       | Upper limit. Disables the Increase button and enables `End`.  |
+| `step`          | `number`                          | `1`     | Step of the arrows and buttons. Also the rounding precision.  |
+| `largeStep`     | `number`                          | `10`    | Multiplier of `step` for PageUp/PageDown and Shift+Arrow.     |
+| `disabled`      | `boolean`                         | `false` | Disables the input and both buttons.                          |
+| `className`     | `string`                          | -       | Merged onto the frame, not the input.                         |
+
+Every other prop (`id`, `name`, `placeholder`, `aria-*`, `onBlur`, `onKeyDown`...) goes to the inner input.
+
+In Angular, `value` is a two-way `model` (`[(value)]`), and `min`, `max`, `step`, `largeStep`, `disabled`, `placeholder`, `name`, `id`, `aria-label` and `class` are inputs with the same meaning.
+
+## Variations
+
+### Decimal step
+
+With `step={0.1}` every commit is rounded to one decimal place. Type `2,345` and press Enter: the field shows `2.3`.
+
+<ComponentPreview name="forms/number-field-decimal">
+  <NumberFieldDecimalPreview />
+</ComponentPreview>
+
+### Controlled
+
+Keep the value in state with `value` and `onValueChange`. The callback fires only for committed values, never for each keystroke.
+
+<ComponentPreview name="forms/number-field-controlled">
+  <NumberFieldControlledPreview />
+</ComponentPreview>
+
+## Accessibility
+
+- **Spinbutton pattern**: the input has `role="spinbutton"` with `aria-valuenow`, `aria-valuemin` and `aria-valuemax`.
+- **Keyboard**:
+
+| Key                               | Action                         |
+| --------------------------------- | ------------------------------ |
+| `ArrowUp` / `ArrowDown`           | One step up or down            |
+| `PageUp` / `PageDown`             | `largeStep` steps up or down   |
+| `Shift` + `ArrowUp` / `ArrowDown` | `largeStep` steps up or down   |
+| `Home` / `End`                    | Go to `min` / `max` (when set) |
+| `Enter`                           | Commit the typed text          |
+
+- **One tab stop**: the step buttons stay out of the tab order (`tabIndex=-1`), since the keyboard already covers them. They keep an `aria-label` for pointer and screen-reader users.
+- **Label it**: pair with `Label` and `htmlFor`/`id`, or pass `aria-label`.
+
+## Related
+
+- [Input](/components/text/input) - the plain text field
+- [Input Group](/components/text/input-group) - the frame NumberField is built on
+- [Slider](/components/selection/slider) - pick a number by dragging
+- [Form](/components/form) - wires the field to react-hook-form
