@@ -10,20 +10,22 @@ name: Chromatic
 #   CHROMATIC_RX_TOKEN  - project token for the React Storybook project
 #   CHROMATIC_NG_TOKEN  - project token for the Angular Storybook project
 
+# Manual only. Every snapshot counts against the Chromatic quota, so nothing
+# runs on its own: not on pull requests, not on merges to main. A run is
+# started by hand when enough has changed to be worth reviewing, usually on
+# main, where autoAcceptChanges makes it the new baseline and refreshes the
+# Storybooks the workbench embeds.
+#
+# `full` off (the default) snapshots only the stories changed since the last
+# Chromatic build (TurboSnap). Turn it on to snapshot every story and reset
+# the baseline in one go.
 on:
-  push:
-    branches: [main]
-  pull_request:
-  # TurboSnap skips the snapshot entirely when no story file changed, and a
-  # build that snapshots nothing cannot accept anything - it just inherits the
-  # ancestor's pending count. Run this by hand on main to take a full snapshot
-  # and reset the baseline in one go.
   workflow_dispatch:
     inputs:
       full:
         description: 'Snapshot every story, ignoring TurboSnap'
         type: boolean
-        default: true
+        default: false
 
 # Least privilege. This workflow only reads the repo and talks to Chromatic;
 # it never writes back. A compromised step therefore cannot push, comment, or
@@ -52,7 +54,7 @@ jobs:
         with:
           projectToken: ${{ secrets.CHROMATIC_RX_TOKEN }}
           storybookBuildDir: dist/storybook/rx-ai
-          onlyChanged: ${{ github.event_name != 'workflow_dispatch' || !inputs.full }} # TurboSnap: only snapshot changed stories (saves quota)
+          onlyChanged: ${{ !inputs.full }} # TurboSnap: only snapshot changed stories (saves quota)
           exitZeroOnChanges: true # report visual diffs, don't fail the build
           # Whatever lands on the trunk IS the reference. Without this, a diff
           # on a PR never becomes a baseline, so the next PR inherits it and the
@@ -77,6 +79,6 @@ jobs:
         with:
           projectToken: ${{ secrets.CHROMATIC_NG_TOKEN }}
           storybookBuildDir: dist/storybook/ng-ai
-          onlyChanged: ${{ github.event_name != 'workflow_dispatch' || !inputs.full }}
+          onlyChanged: ${{ !inputs.full }}
           exitZeroOnChanges: true
           autoAcceptChanges: main
