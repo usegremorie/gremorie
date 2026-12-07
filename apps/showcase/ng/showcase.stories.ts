@@ -7,6 +7,7 @@ import { ContributionHistory } from './cards/contribution-history';
 import { MonthlySpending } from './cards/monthly-spending';
 import { PayoutThreshold } from './cards/payout-threshold';
 import { ReceivingMethod } from './cards/receiving-method';
+import { TeamTasks } from './cards/team-tasks';
 
 /**
  * The Angular showcase: a set of product cards built with Gremorie
@@ -25,6 +26,7 @@ const meta: Meta = {
         Assistant,
         AccountAccess,
         ReceivingMethod,
+        TeamTasks,
       ],
     }),
   ],
@@ -42,6 +44,7 @@ export const All: StoryObj = {
         </div>
         <div class="flex w-[375px] shrink-0 flex-col gap-10">
           <showcase-payout-threshold />
+          <showcase-team-tasks />
         </div>
         <div class="flex w-[375px] shrink-0 flex-col gap-10">
           <ai-assistant initialView="empty" />
