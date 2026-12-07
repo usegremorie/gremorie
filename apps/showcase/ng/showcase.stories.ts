@@ -26,6 +26,7 @@ import { OverviewMenu } from './cards/overview-menu';
 import { PaymentDue } from './cards/payment-due';
 import { PaymentSettings } from './cards/payment-settings';
 import { PayoutThreshold } from './cards/payout-threshold';
+import { TeamTasks } from './cards/team-tasks';
 import { PowerUsage } from './cards/power-usage';
 import { Preferences } from './cards/preferences';
 import { ReceivingMethod } from './cards/receiving-method';
@@ -75,6 +76,7 @@ const meta: Meta = {
         PaymentDue,
         PaymentSettings,
         PayoutThreshold,
+        TeamTasks,
         PowerUsage,
         Preferences,
         ReceivingMethod,
@@ -116,6 +118,7 @@ export const All: StoryObj = {
           <div data-slot="showcase-item" [class]="ITEM"><showcase-dollar-cost-averaging /></div>
           <div data-slot="showcase-item" [class]="ITEM"><showcase-syncing-accounts /></div>
           <div data-slot="showcase-item" [class]="ITEM"><showcase-payout-threshold /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-team-tasks /></div>
           <div data-slot="showcase-item" [class]="ITEM"><showcase-claimable-balance /></div>
           <div data-slot="showcase-item" [class]="ITEM"><showcase-preferences /></div>
           <div data-slot="showcase-item" [class]="ITEM"><showcase-monthly-spending /></div>
