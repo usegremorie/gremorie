@@ -147,6 +147,12 @@ import { HoverCard, HoverCardContent, HoverCardTrigger, Popover, PopoverContent,
       desc: 'Composition demo toggle: members are filter toggles (aria-pressed); a selected member stays in front with the primary ring.',
     },
     {
+      name: 'photos',
+      type: 'boolean',
+      default: true,
+      desc: 'Composition demo toggle: off drops the photos so the members show their colored initials (AvatarFallback color="auto", seeded with the name).',
+    },
+    {
       name: 'layout',
       type: 'string',
       default: 'desktop',

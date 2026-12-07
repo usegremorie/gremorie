@@ -5,6 +5,7 @@ description: 'User or entity portrait with graceful image fallback. Sizes, prese
 
 import { AvatarPreview } from '@/components/preview/display/avatar';
 import { AvatarFallbackPreview } from '@/components/preview/display/avatar-fallback';
+import { AvatarColoredInitialsPreview } from '@/components/preview/display/avatar-colored-initials';
 import { AvatarSizesPreview } from '@/components/preview/display/avatar-sizes';
 import { AvatarGroupPreview } from '@/components/preview/display/avatar-group';
 import { AvatarGroupHoverCardPreview } from '@/components/preview/display/avatar-group-hover-card';
@@ -133,9 +134,11 @@ The image. Wraps Radix `Avatar.Image`. Forwards all `img` props including `src`,
 
 The fallback content (typically initials). Wraps Radix `Avatar.Fallback`.
 
-| Prop      | Type     | Default | Description                                                        |
-| --------- | -------- | ------- | ------------------------------------------------------------------ |
-| `delayMs` | `number` | -       | Delays the fallback render to avoid a flash while the image loads. |
+| Prop      | Type                           | Default  | Description                                                                                                                                                      |
+| --------- | ------------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `color`   | `"auto" \| "neutral" \| <hue>` | `"auto"` | `auto` picks a decorative hue from `seed`. A hue (`red`, `orange`, `amber`, `green`, `teal`, `blue`, `violet`, `pink`) fixes it. `neutral` is the gray fallback. |
+| `seed`    | `string`                       | -        | What identifies the person, usually the name. Defaults to the text shown.                                                                                        |
+| `delayMs` | `number`                       | -        | Delays the fallback render to avoid a flash while the image loads.                                                                                               |
 
 ### `<AvatarBadge>`
 
@@ -205,6 +208,21 @@ Three sizes ship on the root: `sm` (`size-6`), `default` (`size-8`), and `lg` (`
 </ComponentPreview>
 
 When the image source is missing or fails to load, `AvatarFallback` renders automatically - typically initials. The Avatar never shows a broken image.
+
+### Colored initials
+
+<ComponentPreview name="display/avatar-colored-initials">
+  <AvatarColoredInitialsPreview />
+</ComponentPreview>
+
+Initials are colored by default: a soft fill with solid initials, from the `decorative-*` token pairs. The hue comes from `seed`, so the same person keeps the same color alone, in a group and in a list. Pass the person's name as `seed` when the fallback shows initials, because initials collide ("Ana Lima" and "Andre Leal" are both "AL"). Set `color` to a hue to fix it, or to `neutral` for the gray fallback. A photo, when it loads, covers the color.
+
+```tsx
+<Avatar>
+  <AvatarImage src={person.photo} alt={person.name} />
+  <AvatarFallback seed={person.name}>{person.initials}</AvatarFallback>
+</Avatar>
+```
 
 ### Overlapping group
 
