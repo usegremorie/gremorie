@@ -9,18 +9,13 @@ import { Masonry } from '../../showcase/rx/masonry';
 import { Assistant } from '@/components/preview/blocks/assistant';
 
 /**
- * The showcase canvas: the workbench columns, one card wide (a phone screen)
- * or two. From md up the columns sit side by side and the canvas scrolls
- * sideways; on phones they collapse into one column.
+ * The showcase: the workbench cards in a masonry that fills the page width,
+ * as many columns as fit (one on phones), with no sideways scroll.
  */
 export function ShowcaseGrid() {
   return (
-    <div
-      className="relative -mx-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10"
-      data-slot="showcase-grid"
-    >
+    <div data-slot="showcase-grid">
       <Masonry
-        className="md:mx-auto"
         columns={showcaseColumns(
           <Assistant key="assistant" initialView="empty" />,
         )}

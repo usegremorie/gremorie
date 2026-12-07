@@ -96,76 +96,55 @@ const meta: Meta = {
 
 export default meta;
 
-// Same columns, rows and classes as the React Masonry
+// Same order and classes as the React Masonry
 // (apps/showcase/rx/masonry.tsx + columns.tsx); keep the two in sync.
-const COLUMN =
-  'flex w-full flex-col gap-6 md:w-(--showcase-column) md:shrink-0 md:gap-10';
-const DOUBLE = `${COLUMN} md:w-[calc(var(--showcase-column)*2+var(--spacing)*10)]`;
+const ITEM = 'mb-6 block break-inside-avoid md:mb-10';
 
 export const All: StoryObj = {
   render: () => ({
-    props: { COLUMN, DOUBLE },
+    props: { ITEM },
     template: `
       <div class="min-h-screen bg-background p-10">
         <div
           data-slot="showcase-masonry"
-          class="[--showcase-column:375px] flex flex-col gap-6 md:w-max md:flex-row md:items-start md:gap-10"
+          class="[--showcase-column:375px] [column-width:var(--showcase-column)] gap-6 md:gap-10"
         >
-          <div data-slot="showcase-column" data-span="1" [class]="COLUMN">
-            <showcase-contribution-history />
-            <showcase-distribute-track />
-            <showcase-scan-to-connect />
-            <showcase-dividend-income />
-            <showcase-dollar-cost-averaging />
-            <showcase-syncing-accounts />
-          </div>
-          <div data-slot="showcase-column" data-span="1" [class]="COLUMN">
-            <showcase-payout-threshold />
-            <showcase-claimable-balance />
-            <showcase-preferences />
-            <showcase-monthly-spending />
-            <showcase-kitchen-island />
-          </div>
-          <div data-slot="showcase-column" data-span="2" [class]="DOUBLE">
-            <div class="flex flex-col gap-6 md:grid md:grid-cols-2 md:items-start md:gap-10">
-              <div class="flex flex-col gap-6 md:gap-10"><showcase-savings-targets /></div>
-              <div class="flex flex-col gap-6 md:gap-10"><showcase-buy-investment /></div>
-            </div>
-            <showcase-recent-transactions />
-            <div class="flex flex-col gap-6 md:grid md:grid-cols-2 md:items-start md:gap-10">
-              <div class="flex flex-col gap-6 md:gap-10">
-                <div class="grid grid-cols-2 items-start gap-4"><showcase-overview-menu /><showcase-account-menu /></div>
-                <showcase-help-center />
-              </div>
-              <div class="flex flex-col gap-6 md:gap-10"><showcase-payment-settings /><showcase-front-door /></div>
-            </div>
-            <showcase-stock-holdings />
-          </div>
-          <div data-slot="showcase-column" data-span="1" [class]="COLUMN">
-            <showcase-account-access />
-            <div class="grid grid-cols-2 items-start gap-4"><showcase-card-balance /><showcase-payment-due /></div>
-            <showcase-yearly-activity />
-            <showcase-transfer-funds />
-            <showcase-cover-art />
-            <showcase-loading-card />
-          </div>
-          <div data-slot="showcase-column" data-span="1" [class]="COLUMN">
-            <showcase-receiving-method />
-            <showcase-power-usage />
-            <showcase-connect-bank />
-            <showcase-upcoming-payments />
-            <showcase-living-room />
-          </div>
-          <div data-slot="showcase-column" data-span="1" [class]="COLUMN">
-            <showcase-stock-performance />
-            <showcase-explore-catalog />
-            <showcase-new-milestone />
-            <showcase-social-links />
-            <showcase-notifications />
-          </div>
-          <div data-slot="showcase-column" data-span="1" [class]="COLUMN">
-            <ai-assistant initialView="empty" />
-          </div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-contribution-history /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-distribute-track /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-scan-to-connect /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-dividend-income /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-dollar-cost-averaging /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-syncing-accounts /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-payout-threshold /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-claimable-balance /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-preferences /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-monthly-spending /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-kitchen-island /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-savings-targets /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-buy-investment /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-recent-transactions /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><div class="grid grid-cols-2 items-start gap-4"><showcase-overview-menu /><showcase-account-menu /></div></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-help-center /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-payment-settings /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-front-door /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-stock-holdings /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-account-access /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><div class="grid grid-cols-2 items-start gap-4"><showcase-card-balance /><showcase-payment-due /></div></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-yearly-activity /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-transfer-funds /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-cover-art /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-loading-card /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-receiving-method /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-power-usage /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-connect-bank /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-upcoming-payments /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-living-room /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-stock-performance /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-explore-catalog /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-new-milestone /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-social-links /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><showcase-notifications /></div>
+          <div data-slot="showcase-item" [class]="ITEM"><ai-assistant initialView="empty" /></div>
         </div>
       </div>
     `,

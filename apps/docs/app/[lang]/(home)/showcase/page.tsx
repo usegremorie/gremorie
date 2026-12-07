@@ -19,7 +19,7 @@ export default function ShowcasePage() {
   return (
     <>
       <main
-        className="mx-auto w-full max-w-[1600px] px-4 pt-12 pb-16 sm:px-6 lg:px-10"
+        className="w-full px-4 pt-12 pb-16 sm:px-6 lg:px-10"
         id="main"
       >
         <header className="mb-10 max-w-2xl">
