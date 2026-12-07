@@ -183,14 +183,15 @@ const ARROW = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill=
 const personAvatar = (size: string) => `
   <gr-avatar size="${size}">
     @if (person.src) { <gr-avatar-image [src]="person.src" alt="" /> }
-    <gr-avatar-fallback>{{ person.initials }}</gr-avatar-fallback>
+    <gr-avatar-fallback [seed]="person.name">{{ person.initials }}</gr-avatar-fallback>
   </gr-avatar>`;
 
-/** A group member at the size chosen in the workbench. */
+/** A group member at the size chosen in the workbench; `photos` off shows
+ *  the colored initials. */
 const memberAvatar = `
   <gr-avatar [size]="size ?? 'default'">
-    @if (person.src) { <gr-avatar-image [src]="person.src" alt="" /> }
-    <gr-avatar-fallback>{{ person.initials }}</gr-avatar-fallback>
+    @if (photos !== false && person.src) { <gr-avatar-image [src]="person.src" alt="" /> }
+    <gr-avatar-fallback [seed]="person.name">{{ person.initials }}</gr-avatar-fallback>
   </gr-avatar>`;
 
 /** Filter demo: a member toggles (aria-pressed); a selected one stays in front. */
@@ -211,6 +212,7 @@ interface WorkbenchArgs {
   media?: 'image' | 'icon' | 'none';
   size?: 'sm' | 'default' | 'lg';
   filter?: boolean;
+  photos?: boolean;
 }
 
 /*
@@ -382,8 +384,9 @@ const data = {
 };
 
 /**
- * Workbench: every option of the group. `layout`, `trailing`, `opens`,
- * `hoverCards` and `media` are composition demos, not component inputs.
+ * Workbench: every option of the group. `size`, `filter`, `photos`,
+ * `layout`, `trailing`, `opens`, `hoverCards` and `media` are composition
+ * demos, not component inputs.
  */
 export const Workbench: StoryObj<WorkbenchArgs> = {
   args: {
@@ -398,6 +401,7 @@ export const Workbench: StoryObj<WorkbenchArgs> = {
     media: 'image',
     size: 'default',
     filter: false,
+    photos: true,
   },
   argTypes: {
     size: { control: 'inline-radio', options: ['sm', 'default', 'lg'] },

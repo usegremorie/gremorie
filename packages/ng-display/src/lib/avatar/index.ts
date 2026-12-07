@@ -1,6 +1,7 @@
 export {
   Avatar,
   AvatarBadge,
+  type AvatarColor,
   AvatarFallback,
   AvatarGroup,
   AvatarGroupAction,

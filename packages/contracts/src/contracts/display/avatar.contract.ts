@@ -39,6 +39,29 @@ export const avatar = defineContract({
       desc: 'AvatarImage: alt text.',
     },
     {
+      name: 'color',
+      type: "'auto' | 'neutral' | 'red' | 'orange' | 'amber' | 'green' | 'teal' | 'blue' | 'violet' | 'pink'",
+      default: 'auto',
+      options: [
+        'auto',
+        'neutral',
+        'red',
+        'orange',
+        'amber',
+        'green',
+        'teal',
+        'blue',
+        'violet',
+        'pink',
+      ],
+      desc: 'AvatarFallback: auto picks a decorative hue from seed (soft fill, solid initials), so a person keeps one color everywhere; a hue fixes it; neutral is the gray fallback.',
+    },
+    {
+      name: 'seed',
+      type: 'string',
+      desc: "AvatarFallback: what identifies the person (usually the name) for auto color. Defaults to the fallback's text; pass the name when it shows initials, since initials collide.",
+    },
+    {
       name: 'className',
       type: 'string',
       adapts: { ng: 'host class' },
@@ -61,6 +84,7 @@ export const avatar = defineContract({
     ],
     rules: [
       'AvatarFallback renders while the image loads and stays if it errors or src is missing.',
+      'Initials are colored by default: pass seed (the person name) so the same person gets the same hue in every group and list; use color="neutral" for the gray fallback.',
       'size on the root propagates to AvatarBadge / AvatarGroupCount via data-size.',
       'To stack people, use AvatarGroup (see the avatar-group contract).',
     ],
