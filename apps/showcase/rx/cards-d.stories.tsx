@@ -6,6 +6,7 @@ import { NewMilestone } from './cards/new-milestone';
 import { Notifications } from './cards/notifications';
 import { SocialLinks } from './cards/social-links';
 import { StockPerformance } from './cards/stock-performance';
+import { TeamTasks } from './cards/team-tasks';
 
 /** Showcase cards, group D: each card in a 375px frame. */
 const meta = {
@@ -42,4 +43,9 @@ export const SocialLinksCard: Story = {
 export const NotificationsCard: Story = {
   name: 'Notifications',
   render: () => frame(<Notifications />),
+};
+
+export const TeamTasksCard: Story = {
+  name: 'Team Tasks',
+  render: () => frame(<TeamTasks />),
 };

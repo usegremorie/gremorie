@@ -34,6 +34,7 @@ import { SocialLinks } from './cards/social-links';
 import { StockHoldings } from './cards/stock-holdings';
 import { StockPerformance } from './cards/stock-performance';
 import { SyncingAccounts } from './cards/syncing-accounts';
+import { TeamTasks } from './cards/team-tasks';
 import { TransferFunds } from './cards/transfer-funds';
 import { UpcomingPayments } from './cards/upcoming-payments';
 import { YearlyActivity } from './cards/yearly-activity';
@@ -64,6 +65,7 @@ export function showcaseColumns(assistant: ReactNode): ShowcaseColumn[] {
       key: 'payouts',
       rows: [
         <PayoutThreshold key="payout-threshold" />,
+        <TeamTasks key="team-tasks" />,
         <ClaimableBalance key="claimable-balance" />,
         <Preferences key="preferences" />,
         <MonthlySpending key="monthly-spending" />,
