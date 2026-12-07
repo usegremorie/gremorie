@@ -8,7 +8,7 @@ export interface Person {
   role: string;
   /** Icon of the role in the hover card. */
   kind: 'design' | 'code' | 'product' | 'backend' | 'content';
-  /** Seed of an illustrated portrait; no seed shows the initials. */
+  /** Unsplash photo id of the portrait; no photo shows the initials. */
   photo?: string;
 }
 
@@ -20,9 +20,9 @@ export interface Task {
   done?: boolean;
 }
 
-/** Illustrated portraits (no real people), drawn from a seed. */
-export const photo = (seed: string) =>
-  `https://api.dicebear.com/9.x/notionists/svg?seed=${encodeURIComponent(seed)}`;
+/** Portrait photos from Unsplash, cropped to the face. */
+export const photo = (id: string) =>
+  `https://images.unsplash.com/photo-${id}?w=96&h=96&fit=crop&crop=faces`;
 
 export const people: readonly Person[] = [
   {
@@ -31,7 +31,7 @@ export const people: readonly Person[] = [
     initials: 'MC',
     role: 'Product designer',
     kind: 'design',
-    photo: 'Maya',
+    photo: '1534528741775-53994a69daeb',
   },
   {
     id: 'rafael',
@@ -39,7 +39,7 @@ export const people: readonly Person[] = [
     initials: 'RO',
     role: 'Frontend engineer',
     kind: 'code',
-    photo: 'Rafael',
+    photo: '1507003211169-0a1dd7228f2d',
   },
   {
     id: 'priya',
@@ -54,7 +54,7 @@ export const people: readonly Person[] = [
     initials: 'TB',
     role: 'Backend engineer',
     kind: 'backend',
-    photo: 'Tom',
+    photo: '1500648767791-00dcc994a43e',
   },
   {
     id: 'lina',
@@ -76,6 +76,7 @@ export const people: readonly Person[] = [
     initials: 'NL',
     role: 'Researcher',
     kind: 'product',
+    photo: '1438761681033-6461ffad8d80',
   },
   {
     id: 'kenji',
@@ -90,6 +91,7 @@ export const people: readonly Person[] = [
     initials: 'ID',
     role: 'Brand designer',
     kind: 'design',
+    photo: '1494790108377-be9c29b29330',
   },
   {
     id: 'omar',
@@ -97,6 +99,7 @@ export const people: readonly Person[] = [
     initials: 'OS',
     role: 'Data analyst',
     kind: 'backend',
+    photo: '1527980965255-d3b416303d12',
   },
   {
     id: 'zoe',
@@ -104,6 +107,7 @@ export const people: readonly Person[] = [
     initials: 'ZP',
     role: 'Mobile engineer',
     kind: 'code',
+    photo: '1544005313-94ddf0286df2',
   },
   {
     id: 'leo',
@@ -111,6 +115,7 @@ export const people: readonly Person[] = [
     initials: 'LF',
     role: 'Platform engineer',
     kind: 'backend',
+    photo: '1506794778202-cad84cf45f1d',
   },
 ];
 
