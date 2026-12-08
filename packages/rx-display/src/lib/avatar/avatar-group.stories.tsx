@@ -150,17 +150,20 @@ const EVERYONE = [...SHOWN, ...HIDDEN];
 
 type Media = 'image' | 'icon' | 'none';
 
+/** A person's avatar; `photo={false}` shows the colored initials. */
 function PersonAvatar({
   person,
   size,
+  photo = true,
 }: {
   person: Person;
   size?: 'sm' | 'default' | 'lg';
+  photo?: boolean;
 }) {
   return (
     <Avatar size={size}>
-      {person.src ? <AvatarImage src={person.src} alt="" /> : null}
-      <AvatarFallback>{person.initials}</AvatarFallback>
+      {photo && person.src ? <AvatarImage src={person.src} alt="" /> : null}
+      <AvatarFallback seed={person.name}>{person.initials}</AvatarFallback>
     </Avatar>
   );
 }
@@ -239,6 +242,7 @@ interface WorkbenchArgs {
   media?: Media;
   size?: 'sm' | 'default' | 'lg';
   filter?: boolean;
+  photos?: boolean;
 }
 
 function Trailing(args: WorkbenchArgs) {
@@ -298,7 +302,7 @@ function DesktopGroup(args: WorkbenchArgs) {
       aria-pressed={filter ? selected.includes(person.name) : undefined}
       onClick={filter ? () => toggle(person.name) : undefined}
     >
-      <PersonAvatar person={person} size={size} />
+      <PersonAvatar person={person} size={size} photo={args.photos !== false} />
     </AvatarGroupItem>
   );
   return (
@@ -313,7 +317,12 @@ function DesktopGroup(args: WorkbenchArgs) {
           ) : filter ? (
             <React.Fragment key={person.name}>{item(person)}</React.Fragment>
           ) : (
-            <PersonAvatar key={person.name} person={person} size={size} />
+            <PersonAvatar
+              key={person.name}
+              person={person}
+              size={size}
+              photo={args.photos !== false}
+            />
           ),
         )}
         <Trailing {...args} />
@@ -346,6 +355,7 @@ function MobileGroup(args: WorkbenchArgs) {
                 key={person.name}
                 person={person}
                 size={args.size}
+                photo={args.photos !== false}
               />
             ))}
             <AvatarGroupCount
@@ -369,7 +379,7 @@ function MobileGroup(args: WorkbenchArgs) {
 }
 
 /**
- * Workbench: every option of the group. `size`, `filter`, `layout`,
+ * Workbench: every option of the group. `size`, `filter`, `photos`, `layout`,
  * `trailing`, `opens`, `hoverCards` and `media` are composition demos, not
  * component props.
  */
@@ -386,6 +396,7 @@ export const Workbench: StoryObj<WorkbenchArgs> = {
     media: 'image',
     size: 'default',
     filter: false,
+    photos: true,
   },
   argTypes: {
     size: { control: 'inline-radio', options: ['sm', 'default', 'lg'] },

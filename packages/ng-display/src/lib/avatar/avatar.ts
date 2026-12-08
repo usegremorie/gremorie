@@ -1,4 +1,5 @@
 import {
+  afterEveryRender,
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
@@ -19,9 +20,31 @@ import {
   overflowAriaLabel,
   resolveOverflow,
 } from '@gremorie/headless/avatar-group';
+import {
+  type AvatarColor,
+  type ResolvedAvatarColor,
+  resolveAvatarColor,
+} from '@gremorie/headless/avatar-color';
 import { cn } from '@gremorie/ng-core';
 
-export type { AvatarGroupOverflow };
+export type { AvatarColor, AvatarGroupOverflow };
+
+/*
+ * Fallback colors, same map as the React edition. Each hue is a decorative
+ * token pair (soft fill + solid text); the theme maps it in light and dark,
+ * so there is no `dark:` here. Written out in full so Tailwind sees them.
+ */
+const FALLBACK_COLOR_CLASS: Record<ResolvedAvatarColor, string> = {
+  neutral: 'bg-muted text-muted-foreground',
+  red: 'bg-decorative-red text-decorative-red-foreground',
+  orange: 'bg-decorative-orange text-decorative-orange-foreground',
+  amber: 'bg-decorative-amber text-decorative-amber-foreground',
+  green: 'bg-decorative-green text-decorative-green-foreground',
+  teal: 'bg-decorative-teal text-decorative-teal-foreground',
+  blue: 'bg-decorative-blue text-decorative-blue-foreground',
+  violet: 'bg-decorative-violet text-decorative-violet-foreground',
+  pink: 'bg-decorative-pink text-decorative-pink-foreground',
+};
 
 export type AvatarSize = 'default' | 'sm' | 'lg';
 
@@ -148,9 +171,16 @@ export class AvatarImage {
   standalone: true,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // `class` is an input merged onto the inner span; keep the host bare so a
+  // passed fill does not paint twice.
+  host: { '[attr.class]': 'null' },
   template: `
     @if (service.showFallback()) {
-      <span data-slot="avatar-fallback" [class]="computedClass()">
+      <span
+        data-slot="avatar-fallback"
+        [attr.data-color]="resolved()"
+        [class]="computedClass()"
+      >
         <ng-content />
       </span>
     }
@@ -158,12 +188,46 @@ export class AvatarImage {
 })
 export class AvatarFallback {
   protected readonly service = inject(AvatarService);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  /**
+   * `auto` (default) picks a decorative hue from `seed`, so a person keeps
+   * the same color everywhere. A hue fixes it; `neutral` is the gray
+   * fallback. Mirrors React `color`.
+   */
+  readonly color = input<AvatarColor>('auto');
+  /**
+   * What identifies the person, usually their name. Defaults to the text
+   * shown; pass the name when the fallback shows initials, since initials
+   * collide. Mirrors React `seed`.
+   */
+  readonly seed = input<string>();
+  /** Extra classes merged over the defaults via `cn`. Mirrors React `className`. */
+  readonly class = input<string>();
+
+  /** The projected text, read after render (the content is not an input). */
+  private readonly text = signal('');
+
+  protected readonly resolved = computed(() =>
+    resolveAvatarColor(this.color(), this.seed() ?? this.text()),
+  );
 
   protected readonly computedClass = computed(() =>
     cn(
-      'flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground group-data-[size=sm]/avatar:text-xs',
+      'flex size-full items-center justify-center rounded-full text-sm group-data-[size=sm]/avatar:text-xs',
+      FALLBACK_COLOR_CLASS[this.resolved()],
+      this.class(),
     ),
   );
+
+  constructor() {
+    afterEveryRender({
+      read: () => {
+        const text = this.host.nativeElement.textContent?.trim() ?? '';
+        if (text !== untracked(this.text)) this.text.set(text);
+      },
+    });
+  }
 }
 
 /**
