@@ -270,5 +270,70 @@
   "chart-5": {
     "$type": "color",
     "$value": "{chart-cat-5}"
+  },
+  "decorative-red": {
+    "$type": "color",
+    "$value": "{color.red.100}",
+    "$description": "Decorative\n\nSoft background + solid text pairs for content that needs identity, not status: avatar initials, tags, category icons. Eight hues, one primitive family per pair, the same family in both modes so an item keeps its colour when the mode flips; only the steps change (100 / 700 light, 900 / 300 dark). Every pair clears 4.5:1 text contrast in both modes. Not a status scale: success, warning and destructive keep their own tokens."
+  },
+  "decorative-red-foreground": {
+    "$type": "color",
+    "$value": "{color.red.700}"
+  },
+  "decorative-orange": {
+    "$type": "color",
+    "$value": "{color.orange.100}"
+  },
+  "decorative-orange-foreground": {
+    "$type": "color",
+    "$value": "{color.orange.700}"
+  },
+  "decorative-amber": {
+    "$type": "color",
+    "$value": "{color.amber.100}"
+  },
+  "decorative-amber-foreground": {
+    "$type": "color",
+    "$value": "{color.amber.700}"
+  },
+  "decorative-green": {
+    "$type": "color",
+    "$value": "{color.green.100}"
+  },
+  "decorative-green-foreground": {
+    "$type": "color",
+    "$value": "{color.green.700}"
+  },
+  "decorative-teal": {
+    "$type": "color",
+    "$value": "{color.teal.100}"
+  },
+  "decorative-teal-foreground": {
+    "$type": "color",
+    "$value": "{color.teal.700}"
+  },
+  "decorative-blue": {
+    "$type": "color",
+    "$value": "{color.blue.100}"
+  },
+  "decorative-blue-foreground": {
+    "$type": "color",
+    "$value": "{color.blue.700}"
+  },
+  "decorative-violet": {
+    "$type": "color",
+    "$value": "{color.violet.100}"
+  },
+  "decorative-violet-foreground": {
+    "$type": "color",
+    "$value": "{color.violet.700}"
+  },
+  "decorative-pink": {
+    "$type": "color",
+    "$value": "{color.pink.100}"
+  },
+  "decorative-pink-foreground": {
+    "$type": "color",
+    "$value": "{color.pink.700}"
   }
 }

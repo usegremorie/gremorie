@@ -85,3 +85,35 @@ describe('AvatarGroup parity (rx-display vs ng-display)', () => {
     expect([...slots(ng)].sort()).toEqual(expected);
   });
 });
+
+/** `key: 'classes'` pairs of the fallback color map, in source order. */
+function colorMap(source: string, name: string): string[] {
+  const start = source.search(new RegExp(`const\\s+${name}\\b`));
+  if (start < 0) throw new Error(`const ${name} not found`);
+  const body = source.slice(
+    source.indexOf('{', source.indexOf('=', start)),
+    source.indexOf('};', start),
+  );
+  return [...body.matchAll(/([a-z]+):\s*['"]([^'"]+)['"]/g)].map(
+    (m) => `${m[1]}: ${m[2]}`,
+  );
+}
+
+describe('Avatar fallback colors (rx-display vs ng-display)', () => {
+  it('both editions map the same hues to the same token classes', () => {
+    const react = colorMap(rx, 'fallbackColorClass');
+    expect(react).toHaveLength(9);
+    expect(react).toContain('neutral: bg-muted text-muted-foreground');
+    expect(colorMap(ng, 'FALLBACK_COLOR_CLASS')).toEqual(react);
+  });
+
+  it('every hue uses its decorative token pair, no literal colors', () => {
+    for (const entry of colorMap(rx, 'fallbackColorClass')) {
+      const [hue, classes] = entry.split(': ');
+      if (hue === 'neutral') continue;
+      expect(classes).toBe(
+        `bg-decorative-${hue} text-decorative-${hue}-foreground`,
+      );
+    }
+  });
+});
