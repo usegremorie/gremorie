@@ -129,16 +129,83 @@ export const WithBadge: Story = {
   ),
 };
 
+const PEOPLE = [
+  'Ana Souza',
+  'Bruno Lima',
+  'Carla Dias',
+  'Diego Rocha',
+  'Elisa Prado',
+  'Felipe Moura',
+];
+const initialsOf = (name: string) =>
+  name
+    .split(' ')
+    .map((part) => part[0])
+    .join('');
+
 /** A stacked group with an overflow count. */
 export const Group: Story = {
   render: () => (
     <AvatarGroup>
-      {['AB', 'CD', 'EF'].map((initials) => (
-        <Avatar key={initials}>
-          <AvatarFallback>{initials}</AvatarFallback>
+      {PEOPLE.slice(0, 3).map((name) => (
+        <Avatar key={name}>
+          <AvatarFallback seed={name}>{initialsOf(name)}</AvatarFallback>
         </Avatar>
       ))}
       <AvatarGroupCount>+5</AvatarGroupCount>
     </AvatarGroup>
+  ),
+};
+
+/**
+ * Colored initials (default): the hue comes from `seed`, the person's name,
+ * so the same person has the same color alone and in a group.
+ */
+export const ColoredInitials: Story = {
+  render: () => (
+    <div className="flex flex-col gap-4">
+      <div className="flex gap-2">
+        {PEOPLE.map((name) => (
+          <Avatar key={name}>
+            <AvatarFallback seed={name}>{initialsOf(name)}</AvatarFallback>
+          </Avatar>
+        ))}
+      </div>
+      <AvatarGroup>
+        {PEOPLE.slice(0, 4).map((name) => (
+          <Avatar key={name}>
+            <AvatarFallback seed={name}>{initialsOf(name)}</AvatarFallback>
+          </Avatar>
+        ))}
+        <AvatarGroupCount>+2</AvatarGroupCount>
+      </AvatarGroup>
+    </div>
+  ),
+};
+
+/** Every `color`: the eight decorative hues, then `neutral`. */
+export const Palette: Story = {
+  render: () => (
+    <div className="flex flex-wrap gap-2">
+      {(
+        [
+          'red',
+          'orange',
+          'amber',
+          'green',
+          'teal',
+          'blue',
+          'violet',
+          'pink',
+          'neutral',
+        ] as const
+      ).map((color) => (
+        <Avatar key={color} size="lg">
+          <AvatarFallback color={color} title={color}>
+            {color.slice(0, 2).toUpperCase()}
+          </AvatarFallback>
+        </Avatar>
+      ))}
+    </div>
   ),
 };

@@ -6,6 +6,11 @@ import {
   overflowAriaLabel,
   resolveOverflow,
 } from '@gremorie/headless/avatar-group';
+import {
+  type AvatarColor,
+  type ResolvedAvatarColor,
+  resolveAvatarColor,
+} from '@gremorie/headless/avatar-color';
 import { EllipsisIcon } from 'lucide-react';
 import { Avatar as AvatarPrimitive, Slot } from 'radix-ui';
 import * as React from 'react';
@@ -66,19 +71,62 @@ function AvatarImage({
   );
 }
 
+/*
+ * Fallback colors. Each hue is a decorative token pair (soft fill + solid
+ * text); the theme maps it to primitives in light and dark, so there is no
+ * `dark:` here. Written out in full so Tailwind sees every class.
+ */
+const fallbackColorClass: Record<ResolvedAvatarColor, string> = {
+  neutral: 'bg-muted text-muted-foreground',
+  red: 'bg-decorative-red text-decorative-red-foreground',
+  orange: 'bg-decorative-orange text-decorative-orange-foreground',
+  amber: 'bg-decorative-amber text-decorative-amber-foreground',
+  green: 'bg-decorative-green text-decorative-green-foreground',
+  teal: 'bg-decorative-teal text-decorative-teal-foreground',
+  blue: 'bg-decorative-blue text-decorative-blue-foreground',
+  violet: 'bg-decorative-violet text-decorative-violet-foreground',
+  pink: 'bg-decorative-pink text-decorative-pink-foreground',
+};
+
+/** Text children as a seed: the shown name or initials. */
+const textOf = (children: React.ReactNode): string | undefined =>
+  typeof children === 'string' || typeof children === 'number'
+    ? String(children)
+    : undefined;
+
 function AvatarFallback({
   className,
+  color = 'auto',
+  seed,
+  children,
   ...props
-}: React.ComponentProps<typeof AvatarPrimitive.Fallback>) {
+}: React.ComponentProps<typeof AvatarPrimitive.Fallback> & {
+  /**
+   * `auto` (default) picks a decorative hue from `seed`, so a person keeps
+   * the same color everywhere. A hue fixes it; `neutral` is the gray fallback.
+   */
+  color?: AvatarColor;
+  /**
+   * What identifies the person, usually their name. Defaults to the text
+   * shown; pass the name when the fallback shows initials, since initials
+   * collide ("Ana Lima" and "Andre Leal" are both "AL").
+   */
+  seed?: string;
+}) {
+  const resolved = resolveAvatarColor(color, seed ?? textOf(children));
   return (
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
+      data-color={resolved}
       className={cn(
-        'flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground group-data-[size=sm]/avatar:text-xs',
+        'flex size-full items-center justify-center rounded-full text-sm group-data-[size=sm]/avatar:text-xs',
+        fallbackColorClass[resolved],
         className,
       )}
       {...props}
-    />
+    >
+      {children}
+    </AvatarPrimitive.Fallback>
   );
 }
 
@@ -292,4 +340,4 @@ export {
   AvatarGroupAction,
   AvatarGroupCount,
 };
-export type { AvatarGroupOverflow };
+export type { AvatarColor, AvatarGroupOverflow };

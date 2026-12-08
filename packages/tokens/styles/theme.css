@@ -700,6 +700,33 @@
   --chart-3: var(--chart-cat-3);
   --chart-4: var(--chart-cat-4);
   --chart-5: var(--chart-cat-5);
+
+  /*
+   * Decorative
+   *
+   * Soft background + solid text pairs for content that needs identity, not
+   * status: avatar initials, tags, category icons. Eight hues, one primitive
+   * family per pair, the same family in both modes so an item keeps its colour
+   * when the mode flips; only the steps change (100 / 700 light, 900 / 300
+   * dark). Every pair clears 4.5:1 text contrast in both modes. Not a status
+   * scale: success, warning and destructive keep their own tokens.
+   */
+  --decorative-red: var(--color-red-100);
+  --decorative-red-foreground: var(--color-red-700);
+  --decorative-orange: var(--color-orange-100);
+  --decorative-orange-foreground: var(--color-orange-700);
+  --decorative-amber: var(--color-amber-100);
+  --decorative-amber-foreground: var(--color-amber-700);
+  --decorative-green: var(--color-green-100);
+  --decorative-green-foreground: var(--color-green-700);
+  --decorative-teal: var(--color-teal-100);
+  --decorative-teal-foreground: var(--color-teal-700);
+  --decorative-blue: var(--color-blue-100);
+  --decorative-blue-foreground: var(--color-blue-700);
+  --decorative-violet: var(--color-violet-100);
+  --decorative-violet-foreground: var(--color-violet-700);
+  --decorative-pink: var(--color-pink-100);
+  --decorative-pink-foreground: var(--color-pink-700);
 }
 
 .dark {
@@ -801,6 +828,22 @@
   --chart-3: var(--chart-cat-3);
   --chart-4: var(--chart-cat-4);
   --chart-5: var(--chart-cat-5);
+  --decorative-red: var(--color-red-900);
+  --decorative-red-foreground: var(--color-red-300);
+  --decorative-orange: var(--color-orange-900);
+  --decorative-orange-foreground: var(--color-orange-300);
+  --decorative-amber: var(--color-amber-900);
+  --decorative-amber-foreground: var(--color-amber-300);
+  --decorative-green: var(--color-green-900);
+  --decorative-green-foreground: var(--color-green-300);
+  --decorative-teal: var(--color-teal-900);
+  --decorative-teal-foreground: var(--color-teal-300);
+  --decorative-blue: var(--color-blue-900);
+  --decorative-blue-foreground: var(--color-blue-300);
+  --decorative-violet: var(--color-violet-900);
+  --decorative-violet-foreground: var(--color-violet-300);
+  --decorative-pink: var(--color-pink-900);
+  --decorative-pink-foreground: var(--color-pink-300);
 }
 
 /*
@@ -896,6 +939,23 @@
       calc(l + var(--hover-shift)) c h / calc(alpha * var(--hover-opacity))
   );
   --color-ring: var(--ring);
+  /* Decorative pairs: soft fill + solid text (avatar initials, tags). */
+  --color-decorative-red: var(--decorative-red);
+  --color-decorative-red-foreground: var(--decorative-red-foreground);
+  --color-decorative-orange: var(--decorative-orange);
+  --color-decorative-orange-foreground: var(--decorative-orange-foreground);
+  --color-decorative-amber: var(--decorative-amber);
+  --color-decorative-amber-foreground: var(--decorative-amber-foreground);
+  --color-decorative-green: var(--decorative-green);
+  --color-decorative-green-foreground: var(--decorative-green-foreground);
+  --color-decorative-teal: var(--decorative-teal);
+  --color-decorative-teal-foreground: var(--decorative-teal-foreground);
+  --color-decorative-blue: var(--decorative-blue);
+  --color-decorative-blue-foreground: var(--decorative-blue-foreground);
+  --color-decorative-violet: var(--decorative-violet);
+  --color-decorative-violet-foreground: var(--decorative-violet-foreground);
+  --color-decorative-pink: var(--decorative-pink);
+  --color-decorative-pink-foreground: var(--decorative-pink-foreground);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
