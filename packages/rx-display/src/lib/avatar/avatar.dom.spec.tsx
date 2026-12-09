@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { avatarColorFromSeed } from '@gremorie/headless/avatar-color';
+import { avatarHueFromSeed } from '@gremorie/headless/avatar-color';
 import * as React from 'react';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -41,7 +41,7 @@ describe('AvatarFallback color', () => {
       </Avatar>,
     );
     const [el] = fallbacks();
-    const hue = avatarColorFromSeed('Maya Chen');
+    const hue = avatarHueFromSeed('Maya Chen');
     expect(el.dataset.color).toBe(hue);
     expect(el.className).toContain(`bg-decorative-${hue}`);
     expect(el.className).toContain(`text-decorative-${hue}-foreground`);
@@ -54,7 +54,21 @@ describe('AvatarFallback color', () => {
         <AvatarFallback>Ana Lima</AvatarFallback>
       </Avatar>,
     );
-    expect(fallbacks()[0].dataset.color).toBe(avatarColorFromSeed('Ana Lima'));
+    expect(fallbacks()[0].dataset.color).toBe(avatarHueFromSeed('Ana Lima'));
+  });
+
+  it('text split across expressions seeds like one string (parity with Angular)', () => {
+    const first = 'Ana';
+    const last = 'Lima';
+    render(
+      <Avatar>
+        <AvatarFallback>
+          {first[0]}
+          {last[0]}
+        </AvatarFallback>
+      </Avatar>,
+    );
+    expect(fallbacks()[0].dataset.color).toBe(avatarHueFromSeed('AL'));
   });
 
   it('the same person gets the same color in a group and alone', () => {
