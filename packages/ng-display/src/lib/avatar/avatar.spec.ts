@@ -149,4 +149,11 @@ describe('AvatarFallback color', () => {
     expect(el.className).toContain('bg-primary');
     expect(el.className).not.toMatch(/\bbg-decorative-/);
   });
+
+  it('the host is display: contents, so the fill covers the whole circle', async () => {
+    const fixture = await render();
+    const host = span(fixture.nativeElement, 'classed').parentElement!;
+    expect(host.tagName).toBe('GR-AVATAR-FALLBACK');
+    expect(host.className).toBe('contents');
+  });
 });
