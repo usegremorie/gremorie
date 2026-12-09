@@ -1,7 +1,6 @@
 export {
-  AVATAR_COLORS,
-  avatarColorFromSeed,
-  fnv1a,
+  AVATAR_HUES,
+  avatarHueFromSeed,
   resolveAvatarColor,
   type AvatarColor,
   type AvatarHue,
