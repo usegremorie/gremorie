@@ -120,6 +120,9 @@ function AvatarFallback({
       data-color={resolved}
       className={cn(
         'flex size-full items-center justify-center rounded-full text-sm group-data-[size=sm]/avatar:text-xs',
+        // In a group the next face covers the right edge: smaller initials,
+        // centered in the part that stays visible.
+        'in-data-[slot=avatar-group]:pe-1.5 in-data-[slot=avatar-group]:text-xs',
         fallbackColorClass[resolved],
         className,
       )}
