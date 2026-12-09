@@ -85,7 +85,7 @@ export const avatar = defineContract({
     rules: [
       'AvatarFallback renders while the image loads and stays if it errors or src is missing.',
       'Initials are colored by default: pass seed (the person name) so the same person gets the same hue in every group and list; use color="neutral" for the gray fallback.',
-      'size on the root propagates to AvatarBadge / AvatarGroupCount via data-size.',
+      'size on the root propagates to AvatarImage, AvatarFallback and AvatarBadge via data-size; in a group, AvatarGroupAction and AvatarGroupCount follow the size of the avatars.',
       'To stack people, use AvatarGroup (see the avatar-group contract).',
     ],
     example:
