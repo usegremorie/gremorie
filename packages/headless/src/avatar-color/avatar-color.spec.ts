@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  AVATAR_COLORS,
-  avatarColorFromSeed,
+  AVATAR_HUES,
+  avatarHueFromSeed,
   fnv1a,
   resolveAvatarColor,
 } from './avatar-color';
@@ -20,9 +20,9 @@ describe('fnv1a', () => {
   });
 });
 
-describe('AVATAR_COLORS', () => {
+describe('AVATAR_HUES', () => {
   it('is the 8 decorative hues, in order', () => {
-    expect(AVATAR_COLORS).toEqual([
+    expect(AVATAR_HUES).toEqual([
       'red',
       'orange',
       'amber',
@@ -35,42 +35,40 @@ describe('AVATAR_COLORS', () => {
   });
 });
 
-describe('avatarColorFromSeed', () => {
+describe('avatarHueFromSeed', () => {
   it('gives the same person the same color every time', () => {
-    expect(avatarColorFromSeed('Maya Chen')).toBe(
-      avatarColorFromSeed('Maya Chen'),
-    );
+    expect(avatarHueFromSeed('Maya Chen')).toBe(avatarHueFromSeed('Maya Chen'));
   });
 
   it('ignores surrounding space and case', () => {
-    expect(avatarColorFromSeed('  maya chen ')).toBe(
-      avatarColorFromSeed('Maya Chen'),
+    expect(avatarHueFromSeed('  maya chen ')).toBe(
+      avatarHueFromSeed('Maya Chen'),
     );
   });
 
   it('always returns one of the palette hues', () => {
     for (const name of ['Ana Lima', 'Bruno Costa', 'Zoe Park', 'x', '李雷']) {
-      expect(AVATAR_COLORS).toContain(avatarColorFromSeed(name));
+      expect(AVATAR_HUES).toContain(avatarHueFromSeed(name));
     }
   });
 
   it('spreads names across the palette', () => {
     const names = Array.from({ length: 400 }, (_, i) => `Person ${i}`);
-    const used = new Set(names.map(avatarColorFromSeed));
-    expect(used.size).toBe(AVATAR_COLORS.length);
+    const used = new Set(names.map(avatarHueFromSeed));
+    expect(used.size).toBe(AVATAR_HUES.length);
   });
 
   it('is pinned for known names (a change would recolor every avatar)', () => {
-    expect(avatarColorFromSeed('Ana Lima')).toBe('amber');
-    expect(avatarColorFromSeed('Bruno Costa')).toBe('green');
-    expect(avatarColorFromSeed('Felipe Souza')).toBe('red');
+    expect(avatarHueFromSeed('Ana Lima')).toBe('amber');
+    expect(avatarHueFromSeed('Bruno Costa')).toBe('green');
+    expect(avatarHueFromSeed('Felipe Souza')).toBe('red');
   });
 });
 
 describe('resolveAvatarColor', () => {
   it('auto hashes the seed', () => {
     expect(resolveAvatarColor('auto', 'Maya Chen')).toBe(
-      avatarColorFromSeed('Maya Chen'),
+      avatarHueFromSeed('Maya Chen'),
     );
   });
 

@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Component, signal } from '@angular/core';
 
-import { avatarColorFromSeed } from '@gremorie/headless/avatar-color';
+import { avatarHueFromSeed } from '@gremorie/headless/avatar-color';
 
 import {
   Avatar,
@@ -64,7 +64,68 @@ describe('Avatar', () => {
     expect(img).not.toBeNull();
     expect(img.getAttribute('alt')).toBe('me');
   });
+
+  it('removing the source after a load shows the fallback again', () => {
+    const fixture = render();
+    fixture.componentInstance.src.set('https://example.com/a.png');
+    fixture.detectChanges();
+    const img = fixture.nativeElement.querySelector(
+      '[data-slot="avatar-image"]',
+    ) as HTMLImageElement;
+    img.dispatchEvent(new Event('load'));
+    fixture.detectChanges();
+    expect(
+      fixture.nativeElement.querySelector('[data-slot="avatar-fallback"]'),
+    ).toBeNull();
+
+    fixture.componentInstance.src.set(undefined);
+    fixture.detectChanges();
+    expect(
+      fixture.nativeElement.querySelector('[data-slot="avatar-fallback"]'),
+    ).not.toBeNull();
+  });
+
+  it('a new source shows the fallback until it loads', () => {
+    const fixture = render();
+    fixture.componentInstance.src.set('https://example.com/a.png');
+    fixture.detectChanges();
+    (
+      fixture.nativeElement.querySelector(
+        '[data-slot="avatar-image"]',
+      ) as HTMLImageElement
+    ).dispatchEvent(new Event('load'));
+    fixture.detectChanges();
+
+    fixture.componentInstance.src.set('https://example.com/b.png');
+    fixture.detectChanges();
+    expect(
+      fixture.nativeElement.querySelector('[data-slot="avatar-fallback"]'),
+    ).not.toBeNull();
+  });
+
+  it('class on the image is merged onto the <img>', () => {
+    TestBed.configureTestingModule({ imports: [ImageClassHost] });
+    const fixture = TestBed.createComponent(ImageClassHost);
+    fixture.detectChanges();
+    const img = fixture.nativeElement.querySelector(
+      '[data-slot="avatar-image"]',
+    ) as HTMLImageElement;
+    expect(img.className).toContain('grayscale');
+    expect(img.className).toContain('size-full');
+    expect(img.parentElement?.className).toBe('contents');
+  });
 });
+
+@Component({
+  standalone: true,
+  imports: [Avatar, AvatarImage],
+  template: `
+    <gr-avatar>
+      <gr-avatar-image src="https://example.com/a.png" class="grayscale" />
+    </gr-avatar>
+  `,
+})
+class ImageClassHost {}
 
 @Component({
   standalone: true,
@@ -107,7 +168,7 @@ describe('AvatarFallback color', () => {
   it('auto: colors the initials from the seed, soft fill + solid text', async () => {
     const fixture = await render();
     const el = span(fixture.nativeElement, 'seeded');
-    const hue = avatarColorFromSeed('Maya Chen');
+    const hue = avatarHueFromSeed('Maya Chen');
     expect(el.dataset['color']).toBe(hue);
     expect(el.className).toContain(`bg-decorative-${hue}`);
     expect(el.className).toContain(`text-decorative-${hue}-foreground`);
@@ -117,7 +178,7 @@ describe('AvatarFallback color', () => {
   it('auto with no seed hashes the text it shows', async () => {
     const fixture = await render();
     expect(span(fixture.nativeElement, 'text').dataset['color']).toBe(
-      avatarColorFromSeed('Ana Lima'),
+      avatarHueFromSeed('Ana Lima'),
     );
   });
 

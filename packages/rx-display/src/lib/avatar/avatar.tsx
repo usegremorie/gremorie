@@ -26,15 +26,13 @@ import { cn } from '@gremorie/rx-core';
  * the fallback stays. This guarantees an Avatar never renders as
  * a broken image or empty circle.
  *
- * Per ADR-012, this primitive ships under
- * `@kalvner/kds/display/avatar` with `cn` imported by relative path.
- * Visual is token-driven (`bg-muted`, `text-muted-foreground`,
- * `ring-background`) so themes flow through automatically.
+ * Every color is a semantic token, so themes and dark mode flow through:
+ * the fallback takes a `decorative-*` pair (or `muted` for `neutral`), the
+ * badge `primary`, and the rings `background`.
  *
- * Sizes are exposed as a `size` prop on the root (`sm | default |
- * lg`) and propagated to subcomponents via `data-size`. For the
- * `xl` size mentioned in the docs, pass an explicit `size-12` or
- * larger via `className`.
+ * Sizes are a `size` prop on the root (`sm | default | lg`), propagated to
+ * the parts via `data-size`. For an `xl` avatar pass `size-12` or larger via
+ * `className`.
  */
 function Avatar({
   className,
@@ -88,11 +86,19 @@ const fallbackColorClass: Record<ResolvedAvatarColor, string> = {
   pink: 'bg-decorative-pink text-decorative-pink-foreground',
 };
 
-/** Text children as a seed: the shown name or initials. */
-const textOf = (children: React.ReactNode): string | undefined =>
-  typeof children === 'string' || typeof children === 'number'
-    ? String(children)
-    : undefined;
+/**
+ * Text children as a seed: the shown name or initials. Text split across
+ * expressions (`{first[0]}{last[0]}`) arrives as a list and is joined, so the
+ * seed matches the Angular edition, which reads the rendered text. Any
+ * element child (an icon) means there is no text to seed from.
+ */
+const textOf = (children: React.ReactNode): string | undefined => {
+  const parts = React.Children.toArray(children);
+  if (!parts.every((p) => typeof p === 'string' || typeof p === 'number')) {
+    return undefined;
+  }
+  return parts.join('');
+};
 
 function AvatarFallback({
   className,
@@ -120,9 +126,10 @@ function AvatarFallback({
       data-color={resolved}
       className={cn(
         'flex size-full items-center justify-center rounded-full text-sm group-data-[size=sm]/avatar:text-xs',
-        // In a group the next face covers the right edge: smaller initials,
-        // centered in the part that stays visible.
-        'in-data-[slot=avatar-group]:pe-1.5 in-data-[slot=avatar-group]:text-xs',
+        // In a group the next face covers 10px of the right edge. At the default
+        // size the initials would reach under it: smaller, and centered in
+        // the part that stays visible. lg already fits; sm is text-xs anyway.
+        'in-data-[slot=avatar-group]:group-data-[size=default]/avatar:pe-1.5 in-data-[slot=avatar-group]:group-data-[size=default]/avatar:text-xs',
         fallbackColorClass[resolved],
         className,
       )}

@@ -1,9 +1,10 @@
 import {
-  afterEveryRender,
+  afterNextRender,
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
   Directive,
   effect,
   ElementRef,
@@ -121,6 +122,9 @@ export class Avatar {
   standalone: true,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // Same as the fallback: `class` is an input merged onto the <img>, and the
+  // host is `contents` so the <img> is the avatar's flex item.
+  host: { '[attr.class]': '"contents"' },
   template: `
     @if (src()) {
       <img
@@ -142,22 +146,20 @@ export class AvatarImage {
   readonly src = input<string>();
   /** Alt text. Mirrors React `alt`. */
   readonly alt = input<string>('');
+  /** Extra classes merged over the defaults via `cn`. Mirrors React `className`. */
+  readonly class = input<string>();
 
   protected readonly computedClass = computed(() =>
-    cn('aspect-square size-full'),
+    cn('aspect-square size-full', this.class()),
   );
 
   constructor() {
-    // Mark loading whenever a source is set so the fallback shows until the
-    // image resolves (matching the Radix lifecycle). The (load)/(error)
-    // handlers on the <img> then settle the status to 'loaded' / 'error'.
+    // Every source starts over, as in Radix: a new one shows the fallback
+    // until it loads, and no source shows the fallback (never an empty
+    // circle). The (load)/(error) handlers on the <img> then settle it.
     effect(() => {
       const hasSrc = !!this.src();
-      untracked(() => {
-        if (hasSrc && this.service.status() === 'idle') {
-          this.service.status.set('loading');
-        }
-      });
+      untracked(() => this.service.status.set(hasSrc ? 'loading' : 'idle'));
     });
   }
 }
@@ -190,6 +192,7 @@ export class AvatarImage {
 export class AvatarFallback {
   protected readonly service = inject(AvatarService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly destroyRef = inject(DestroyRef);
 
   /**
    * `auto` (default) picks a decorative hue from `seed`, so a person keeps
@@ -206,7 +209,8 @@ export class AvatarFallback {
   /** Extra classes merged over the defaults via `cn`. Mirrors React `className`. */
   readonly class = input<string>();
 
-  /** The projected text, read after render (the content is not an input). */
+  /** The projected text (the content is not an input), kept current by a
+   *  MutationObserver rather than a read after every render of the app. */
   private readonly text = signal('');
 
   protected readonly resolved = computed(() =>
@@ -216,20 +220,27 @@ export class AvatarFallback {
   protected readonly computedClass = computed(() =>
     cn(
       'flex size-full items-center justify-center rounded-full text-sm group-data-[size=sm]/avatar:text-xs',
-      // In a group the next face covers the right edge: smaller initials,
-      // centered in the part that stays visible.
-      'in-data-[slot=avatar-group]:pe-1.5 in-data-[slot=avatar-group]:text-xs',
+      // In a group the next face covers 10px of the right edge. At the default
+      // size the initials would reach under it: smaller, and centered in
+      // the part that stays visible. lg already fits; sm is text-xs anyway.
+      'in-data-[slot=avatar-group]:group-data-[size=default]/avatar:pe-1.5 in-data-[slot=avatar-group]:group-data-[size=default]/avatar:text-xs',
       FALLBACK_COLOR_CLASS[this.resolved()],
       this.class(),
     ),
   );
 
   constructor() {
-    afterEveryRender({
-      read: () => {
-        const text = this.host.nativeElement.textContent?.trim() ?? '';
-        if (text !== untracked(this.text)) this.text.set(text);
-      },
+    afterNextRender(() => {
+      const el = this.host.nativeElement;
+      const read = () => this.text.set(el.textContent?.trim() ?? '');
+      read();
+      const observer = new MutationObserver(read);
+      observer.observe(el, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
+      this.destroyRef.onDestroy(() => observer.disconnect());
     });
   }
 }

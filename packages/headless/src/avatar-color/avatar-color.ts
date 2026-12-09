@@ -10,7 +10,7 @@
 
 /** The decorative hues, in palette order. Each maps to the tokens
  *  `decorative-<hue>` (soft background) and `decorative-<hue>-foreground`. */
-export const AVATAR_COLORS = [
+export const AVATAR_HUES = [
   'red',
   'orange',
   'amber',
@@ -21,7 +21,7 @@ export const AVATAR_COLORS = [
   'pink',
 ] as const;
 
-export type AvatarHue = (typeof AVATAR_COLORS)[number];
+export type AvatarHue = (typeof AVATAR_HUES)[number];
 
 /** What a consumer passes: `auto` hashes the seed, a hue fixes it,
  *  `neutral` keeps the gray fallback. */
@@ -43,9 +43,9 @@ export function fnv1a(text: string): number {
 }
 
 /** The hue for a seed. Surrounding space and case do not change it. */
-export function avatarColorFromSeed(seed: string): AvatarHue {
+export function avatarHueFromSeed(seed: string): AvatarHue {
   const hash = fnv1a(seed.trim().toLowerCase());
-  return AVATAR_COLORS[hash % AVATAR_COLORS.length] as AvatarHue;
+  return AVATAR_HUES[hash % AVATAR_HUES.length] as AvatarHue;
 }
 
 /** Resolves the `color` option against a seed. `auto` with no usable seed
@@ -56,5 +56,5 @@ export function resolveAvatarColor(
 ): ResolvedAvatarColor {
   if (color !== 'auto') return color;
   if (!seed || !seed.trim()) return 'neutral';
-  return avatarColorFromSeed(seed);
+  return avatarHueFromSeed(seed);
 }
