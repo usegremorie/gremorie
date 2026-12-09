@@ -171,9 +171,10 @@ export class AvatarImage {
   standalone: true,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  // `class` is an input merged onto the inner span; keep the host bare so a
-  // passed fill does not paint twice.
-  host: { '[attr.class]': 'null' },
+  // `class` is an input merged onto the inner span, so the host drops it (a
+  // passed fill would paint twice). The host is `contents`: the span is then
+  // the flex item of the avatar and `size-full` fills the circle.
+  host: { '[attr.class]': '"contents"' },
   template: `
     @if (service.showFallback()) {
       <span
@@ -215,6 +216,9 @@ export class AvatarFallback {
   protected readonly computedClass = computed(() =>
     cn(
       'flex size-full items-center justify-center rounded-full text-sm group-data-[size=sm]/avatar:text-xs',
+      // In a group the next face covers the right edge: smaller initials,
+      // centered in the part that stays visible.
+      'in-data-[slot=avatar-group]:pe-1.5 in-data-[slot=avatar-group]:text-xs',
       FALLBACK_COLOR_CLASS[this.resolved()],
       this.class(),
     ),
