@@ -112,8 +112,10 @@ tests); the workbench app is hosted on **Vercel**.
    Set both Storybooks to **public** (required for cross-origin iframe
    embedding). Copy each project token into repo secrets:
    - `CHROMATIC_RX_TOKEN`, `CHROMATIC_NG_TOKEN`
-     The workflow `.github/workflows/chromatic.yml` publishes both on push to
-     `main` (and on PRs), with TurboSnap to limit snapshot usage.
+     The workflow `.github/workflows/chromatic.yml` publishes both, and only
+     when started by hand (Actions → Chromatic → Run workflow), so snapshots are
+     spent only when a batch of changes is worth reviewing. TurboSnap limits
+     each run to the stories that changed.
 2. **Vercel** — create a project from this repo with **root directory =
    `apps/workbench`** (it uses `apps/workbench/vercel.json`). Set Production env
    vars to the Chromatic branch permalinks:
@@ -125,13 +127,12 @@ tests); the workbench app is hosted on **Vercel**.
 ### Publishing a component update (end to end)
 
 1. Align the editions locally (the loop above) and run the package checks.
-2. Open a PR. CI publishes both Storybooks to Chromatic and snapshots the
-   changed stories; review any visual diffs in the Chromatic UI and approve.
-3. Merge to `main`:
-   - Chromatic republishes both Storybooks → the branch permalinks now serve the
-     updated previews.
-   - Vercel rebuilds and redeploys the workbench → the public workbench reflects
-     the updated components (it reads the permalinks at build time).
+2. Open a PR and merge it to `main`. Chromatic does not run on either.
+3. When enough has changed, run the Chromatic workflow by hand on `main`:
+   - Chromatic snapshots the changed stories and republishes both Storybooks →
+     the branch permalinks now serve the updated previews.
+   - The public workbench reads those permalinks, so it shows the updated
+     components after that run (Vercel redeploys it on push to `main`).
 4. Verify on the live workbench URL (both columns updated, themes still parity).
 
 > This publishes the **showcase** (workbench + previews). Distributing the
