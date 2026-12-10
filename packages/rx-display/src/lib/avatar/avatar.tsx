@@ -113,8 +113,8 @@ function AvatarFallback({
    */
   color?: AvatarColor;
   /**
-   * What identifies the person, usually their name. Defaults to the text
-   * shown; pass the name when the fallback shows initials, since initials
+   * A stable id for the person, like the user id, so the color survives a
+   * name change. Defaults to the text shown, which suits prototypes; initials
    * collide ("Ana Lima" and "Andre Leal" are both "AL").
    */
   seed?: string;
