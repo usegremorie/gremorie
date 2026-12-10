@@ -5,15 +5,20 @@ description: 'Retrato de usuário ou entidade com fallback de imagem gracioso. T
 
 import { AvatarPreview } from '@/components/preview/display/avatar';
 import { AvatarFallbackPreview } from '@/components/preview/display/avatar-fallback';
+import { AvatarColoredInitialsPreview } from '@/components/preview/display/avatar-colored-initials';
 import { AvatarSizesPreview } from '@/components/preview/display/avatar-sizes';
 import { AvatarGroupPreview } from '@/components/preview/display/avatar-group';
+import { AvatarGroupHoverCardPreview } from '@/components/preview/display/avatar-group-hover-card';
+import { AvatarGroupCommandPreview } from '@/components/preview/display/avatar-group-command';
+import { AvatarGroupOverflowPreview } from '@/components/preview/display/avatar-group-overflow';
+import { AvatarGroupMobilePreview } from '@/components/preview/display/avatar-group-mobile';
 import { AvatarBadgePreview } from '@/components/preview/display/avatar-badge';
 
 ## Visão geral
 
 `Avatar` é o primitivo de retrato de usuário ou entidade. Ele envolve o Radix Avatar, que cuida do ciclo de carregamento da imagem para você: enquanto a fonte carrega, o `AvatarFallback` renderiza; se o load falhar ou o `src` estiver ausente, o fallback permanece. O Avatar nunca renderiza como imagem quebrada ou círculo vazio.
 
-Três tamanhos são oferecidos na raiz (`sm`, `default`, `lg`) e se propagam para os subcomponentes via `data-size`. Para composições mais ricas, adicione `AvatarBadge` para um ponto de presença ou indicador de status, e use `AvatarGroup` mais `AvatarGroupCount` para pilhas sobrepostas.
+Três tamanhos são oferecidos na raiz (`sm`, `default`, `lg`) e se propagam para os subcomponentes via `data-size`. Para composições mais ricas, adicione `AvatarBadge` para um ponto de presença ou indicador de status, e use `AvatarGroup` para pilhas de pessoas: os membros sobem à frente no hover, abrem um hover card, e um botão no fim mostra quem ficou de fora.
 
 ## Preview
 
@@ -28,9 +33,12 @@ Avatar                  root circle; sets size via data-size
 ├─ AvatarImage          the portrait; hidden until loaded
 ├─ AvatarFallback       initials/icon shown while loading or on error
 └─ AvatarBadge          small status dot anchored bottom-right
-AvatarGroup             overlapping -space-x-2 stack of Avatars
-├─ Avatar               each stacked portrait (see above)
-└─ AvatarGroupCount     "+N" overflow chip
+AvatarGroup             role=group, needs aria-label; data-animated
+├─ Avatar               a member that opens nothing (not focusable)
+├─ AvatarGroupItem      focusable button or link, needs a name; hover card trigger
+│  └─ Avatar
+├─ AvatarGroupAction    trailing button: +N, pill, 99+ or icon; opens any overlay
+└─ AvatarGroupCount     static chip, for a group that is one trigger (mobile)
 ```
 
 ## Instalação
@@ -126,9 +134,11 @@ A imagem. Envolve o `Avatar.Image` do Radix. Repassa todas as props de `img`, in
 
 O conteúdo de fallback (tipicamente iniciais). Envolve o `Avatar.Fallback` do Radix.
 
-| Prop      | Type     | Default | Description                                                                       |
-| --------- | -------- | ------- | --------------------------------------------------------------------------------- |
-| `delayMs` | `number` | -       | Atrasa a renderização do fallback para evitar um flash enquanto a imagem carrega. |
+| Prop      | Type                           | Default  | Description                                                                                                                                                                   |
+| --------- | ------------------------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `color`   | `"auto" \| "neutral" \| <hue>` | `"auto"` | `auto` escolhe uma cor decorativa a partir do `seed`. Uma cor (`red`, `orange`, `amber`, `green`, `teal`, `blue`, `violet`, `pink`) fixa o tom. `neutral` é o fallback cinza. |
+| `seed`    | `string`                       | -        | Um id estável da pessoa, como o id do usuário, para a cor sobreviver a uma troca de nome. Por padrão usa o texto mostrado.                                                    |
+| `delayMs` | `number`                       | -        | Atrasa a renderização do fallback para evitar um flash enquanto a imagem carrega.                                                                                             |
 
 ### `<AvatarBadge>`
 
@@ -138,18 +148,48 @@ Os tamanhos se adaptam automaticamente ao `data-size` do Avatar pai - o badge pe
 
 ### `<AvatarGroup>`
 
-Container para Avatars sobrepostos. Aplica `-space-x-2` e um ring de 2px em cada Avatar filho para que eles se leiam como uma pilha.
+Fileira sobreposta de pessoas. Renderiza `role="group"`: dê a ele um `aria-label` (ex: "Palestrantes"). Cada membro se sobrepõe ao próximo com um anel na cor do fundo da página.
+
+| Prop       | Tipo      | Padrão | Descrição                                                                                                                  |
+| ---------- | --------- | ------ | -------------------------------------------------------------------------------------------------------------------------- |
+| `animated` | `boolean` | `true` | Sobe à frente do grupo o membro em hover, em foco ou aberto. Com movimento reduzido, só o empilhamento muda, sem aumentar. |
+
+Filhos diretos aceitos: `Avatar`, `AvatarGroupItem`, `AvatarGroupAction`, `AvatarGroupCount`, ou uma raiz e um gatilho de overlay compostos sobre eles (`HoverCard`, `Popover`, `DropdownMenu`, `Drawer` com `asChild`). Qualquer outro wrapper quebra a sobreposição.
+
+### `<AvatarGroupItem>`
+
+Um membro que a pessoa consegue alcançar: um `<button>` por padrão, um link com `href`, ou o seu próprio elemento com `asChild` (links de rota). É o único membro que recebe foco, então precisa de nome: `aria-label` ou o nome da pessoa. Envolve um `Avatar`.
+
+| Prop      | Tipo      | Padrão  | Descrição                                     |
+| --------- | --------- | ------- | --------------------------------------------- |
+| `href`    | `string`  | -       | Renderiza o membro como link.                 |
+| `asChild` | `boolean` | `false` | Mescla no seu elemento filho (ex: um `Link`). |
+
+### `<AvatarGroupAction>`
+
+O botão do fim. Mostra quem ficou de fora e abre o que você compuser em volta dele. Os filhos substituem o conteúdo (um ícone de seta, por exemplo).
+
+| Prop         | Tipo                        | Padrão             | Descrição                                                                                                                     |
+| ------------ | --------------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| `count`      | `number`                    | -                  | Quantas pessoas não aparecem. `0` ou ausente mostra o ícone.                                                                  |
+| `overflow`   | `"auto" \| "cap" \| "icon"` | `"auto"`           | `auto`: o número (círculo até 99, depois pílula, compacto a partir de 1000). `cap`: `${cap}+` em pílula. `icon`: reticências. |
+| `cap`        | `number`                    | `99`               | Maior número antes de `overflow="cap"` trocar para `${cap}+`.                                                                 |
+| `locale`     | `string`                    | -                  | Locale do número compacto (`+12K`, `+12 mil`).                                                                                |
+| `aria-label` | `string`                    | `"+N more people"` | Nome acessível. O padrão é em inglês e contém o texto visível: passe um traduzido.                                            |
+
+Com renderização no servidor, passe `locale` para o número compacto (a partir de 1000) sair igual no servidor e no navegador.
 
 ### `<AvatarGroupCount>`
 
-Indicador "+N" ao final para Avatars ocultos em um grupo. Herda o tamanho do grupo pelos seletores `group-has-data-[size=*]/avatar-group`.
+Um chip estático, não um botão. Use quando o grupo inteiro é um único gatilho (o padrão mobile abaixo), onde nada dentro pode receber foco. Aceita os mesmos `count`, `overflow`, `cap` e `locale` do `AvatarGroupAction`; sem `count`, renderiza os filhos.
 
 ## Composição
 
 1. **`<Avatar>`** é o container - sempre renderiza um círculo.
 2. **Dentro do Avatar**: coloque `<AvatarImage>` primeiro, depois `<AvatarFallback>` como rede de segurança. Ambos devem ser irmãos; o Radix coordena o ciclo de vida.
 3. **`<AvatarBadge>`** é opcional e posicionado de forma absoluta - coloque-o como último filho do `Avatar`.
-4. **Grupos**: envolva vários `Avatar`s em `<AvatarGroup>` e termine com `<AvatarGroupCount>` se houver overflow.
+4. **Grupos**: envolva os membros em `<AvatarGroup>`. Use um `Avatar` puro para o membro que não abre nada, `<AvatarGroupItem>` para o que tem hover card ou link, e termine com `<AvatarGroupAction>` quando houver gente de fora.
+5. **Overlays**: hover cards, listas e sheets vêm do `@gremorie/rx-overlays` e são compostos em volta dos membros com `asChild`. O pacote de display não depende deles, então instale os overlays que usar.
 
 ## Variações
 
@@ -169,13 +209,145 @@ Três tamanhos são oferecidos na raiz: `sm` (`size-6`), `default` (`size-8`) e 
 
 Quando a fonte da imagem está ausente ou falha ao carregar, o `AvatarFallback` renderiza automaticamente - tipicamente iniciais. O Avatar nunca mostra uma imagem quebrada.
 
+### Iniciais coloridas
+
+<ComponentPreview name="display/avatar-colored-initials">
+  <AvatarColoredInitialsPreview />
+</ComponentPreview>
+
+As iniciais são coloridas por padrão: fundo suave e iniciais sólidas, dos pares de tokens `decorative-*`. A cor vem do `seed`, então a mesma pessoa mantém a mesma cor sozinha, num grupo e numa lista. Passe algo que nunca muda, como o id do usuário: o nome pode mudar, e a cor mudaria junto. Sem `seed` a cor vem do texto mostrado, o que serve para protótipos, mas iniciais se repetem ("Ana Lima" e "André Leal" são os dois "AL"). Use `color` com uma cor para fixar o tom, ou `neutral` para o fallback cinza. A foto, quando carrega, cobre a cor.
+
+```tsx
+<Avatar>
+  <AvatarImage src={person.photo} alt={person.name} />
+  <AvatarFallback seed={person.id}>{person.initials}</AvatarFallback>
+</Avatar>
+```
+
 ### Grupo sobreposto
 
 <ComponentPreview name="display/avatar-group">
   <AvatarGroupPreview />
 </ComponentPreview>
 
-O `AvatarGroup` aplica `-space-x-2` e um ring de fundo para que os avatares se leiam como uma pilha. Termine com `AvatarGroupCount` para mostrar o overflow.
+Os membros se sobrepõem com um anel na cor do fundo para que se leiam como uma pilha. O `AvatarGroupAction` fecha a fileira com quem ficou de fora; passe o mouse num membro para vê-lo subir à frente.
+
+### Grupo com hover cards
+
+<ComponentPreview name="display/avatar-group-hover-card">
+  <AvatarGroupHoverCardPreview />
+</ComponentPreview>
+
+Cada membro é um `AvatarGroupItem` usado como gatilho do hover card. O card mostra um título e uma descrição, com um slot de mídia opcional à direita: uma foto, um featured icon, um gráfico, ou nada.
+
+**Requer:** `Avatar`, `AvatarGroup`, `AvatarGroupItem`, `AvatarGroupAction`, `Item` (`@gremorie/rx-display`) e `HoverCard` (`@gremorie/rx-overlays`).
+
+### Grupo com lista e busca
+
+<ComponentPreview name="display/avatar-group-command">
+  <AvatarGroupCommandPreview />
+</ComponentPreview>
+
+O `AvatarGroupAction` é um botão de verdade, então pode ser o gatilho de qualquer overlay. Aqui ele abre um popover com a lista de todos e busca.
+
+**Requer:** `Avatar`, `AvatarGroup`, `AvatarGroupAction` (`@gremorie/rx-display`), `Popover` e `Command` (`@gremorie/rx-overlays`).
+
+### Excedente
+
+<ComponentPreview name="display/avatar-group-overflow">
+  <AvatarGroupOverflowPreview />
+</ComponentPreview>
+
+O botão do fim sempre diz quantas pessoas ficaram de fora. Até 99 o número cabe no círculo; acima disso o botão vira uma pílula, e a partir de 1000 usa o formato compacto do `locale`. `overflow="cap"` para em `99+` (ou no seu `cap`), `overflow="icon"` mostra reticências, e os filhos substituem o conteúdo inteiro.
+
+**Requer:** `Avatar`, `AvatarGroup`, `AvatarGroupAction` (`@gremorie/rx-display`).
+
+### Como filtro
+
+Faça de cada membro um botão de alternância: `aria-pressed` no `AvatarGroupItem`, e o seu clique filtra a lista. O membro selecionado fica à frente com o anel `primary`, como na subida do hover.
+
+```tsx
+<AvatarGroup aria-label="Filtrar por responsável">
+  {people.map((person) => (
+    <AvatarGroupItem
+      key={person.id}
+      aria-label={person.name}
+      aria-pressed={selected.includes(person.id)}
+      onClick={() => toggle(person.id)}
+    >
+      <Avatar>
+        <AvatarImage src={person.avatar} alt="" />
+        <AvatarFallback>{person.initials}</AvatarFallback>
+      </Avatar>
+    </AvatarGroupItem>
+  ))}
+</AvatarGroup>
+```
+
+O tamanho vem dos avatares: `size="sm" | "default" | "lg"` em cada `Avatar`, e itens, botão do fim e contador acompanham.
+
+### Sem animação
+
+```tsx
+<AvatarGroup aria-label="Equipe" animated={false}>
+  {/* membros */}
+</AvatarGroup>
+```
+
+`animated={false}` deixa o grupo parado: nada sobe no hover nem com um overlay aberto. O membro em foco continua vindo para a frente, para o anel de foco nunca ficar coberto.
+
+O grupo adiciona `pe-2` para compensar a sobreposição do último membro: um `className` que zera o padding do fim (`p-0`, `px-*`) deixa o último membro sobrando 8px.
+
+### Mobile
+
+<ComponentPreview name="display/avatar-group-mobile">
+  <AvatarGroupMobilePreview />
+</ComponentPreview>
+
+Hover cards não abrem no toque. Em telas pequenas, faça do grupo inteiro um único botão que abre um bottom sheet com todos em lista. Dentro desse botão use só `Avatar` e `AvatarGroupCount`, nunca `AvatarGroupItem` nem `AvatarGroupAction` (botão dentro de botão é inválido). A troca entre este e o grupo de desktop por breakpoint fica com o seu app.
+
+**Requer:** `Avatar`, `AvatarGroup`, `AvatarGroupCount`, `Item` (`@gremorie/rx-display`) e `Drawer` (`@gremorie/rx-overlays`).
+
+### Angular
+
+A edição Angular tem as mesmas peças em elementos nativos, e as diretivas de gatilho vêm do `@gremorie/ng-overlays`, então nada é importado do motor:
+
+```html
+<gr-avatar-group aria-label="Palestrantes">
+  <gr-hover-card>
+    <button
+      gr-avatar-group-item
+      aria-label="Evan You"
+      [grHoverCardTriggerFor]="card"
+    >
+      <gr-avatar><gr-avatar-fallback>EY</gr-avatar-fallback></gr-avatar>
+    </button>
+    <ng-template #card brnHoverCardContent>
+      <gr-hover-card-content>Evan You</gr-hover-card-content>
+    </ng-template>
+  </gr-hover-card>
+  <gr-popover>
+    <button
+      gr-avatar-group-action
+      grPopoverTrigger
+      [count]="128"
+      aria-label="Mais 128 pessoas"
+    ></button>
+    <ng-template brnPopoverContent>
+      <gr-popover-content class="p-0"
+        ><!-- gr-command com as pessoas --></gr-popover-content
+      >
+    </ng-template>
+  </gr-popover>
+</gr-avatar-group>
+```
+
+Imports: `AvatarGroup`, `AvatarGroupItem`, `AvatarGroupAction`, `Avatar`, `AvatarFallback` de `@gremorie/ng-display`; `HoverCard`, `HoverCardContent`, `HoverCardTriggerFor`, `BrnHoverCardContent`, `Popover`, `PopoverContent`, `PopoverTriggerDirective`, `BrnPopoverContent` de `@gremorie/ng-overlays`.
+
+Dois detalhes do Angular:
+
+- **Nome:** passe o nome como `aria-label="..."` ou `[aria-label]="..."` (o input). Um binding em `[attr.aria-label]` é substituído pelo nome padrão em inglês.
+- **Conteúdo próprio:** projete sem condição. Um bloco de controle dentro do botão (`@if`) conta como conteúdo e esconde o `+N` padrão; coloque a condição em volta de dois botões.
 
 ### Com badge de presença
 
@@ -191,7 +363,11 @@ O `AvatarBadge` posiciona-se de forma absoluta no canto inferior direito e adapt
 - **Conteúdo de fallback**: quando a imagem falha, o texto de fallback (tipicamente iniciais) vira o label anunciado. Mantenha-o significativo - "KA" é anunciado como "K A"; use o nome completo em `aria-label` na raiz do Avatar se as iniciais forem muito enigmáticas.
 - **Uso decorativo**: quando um Avatar é puramente decorativo (ex. em uma ilustração de marketing), passe `alt=""` no `AvatarImage` e adicione `aria-hidden="true"` na raiz do Avatar para que a AT o ignore.
 - **Badges de presença**: `AvatarBadge` é um `<span>` sem semântica. Transmita a presença pelo contexto (ex. um tooltip irmão ou texto), não só pela cor.
-- **Contagens de grupo**: `AvatarGroupCount` é anunciado como "+3" ou o que você colocar dentro - envolva com um texto como "e mais 3" para uma saída mais clara no leitor de tela.
+- **Nome do grupo**: o `AvatarGroup` renderiza `role="group"`; dê a ele um `aria-label` para o leitor de tela anunciar quem são as pessoas ("Palestrantes", "Responsáveis").
+- **Foco só onde algo acontece**: só `AvatarGroupItem` e `AvatarGroupAction` recebem foco. Um `Avatar` puro no grupo é pulado pelo Tab, então o grupo continua curto de percorrer.
+- **Nomes**: todo `AvatarGroupItem` precisa de nome (`aria-label` com o nome da pessoa). O hover card é complemento: não abre no toque e o leitor de tela não o lê.
+- **Botão do fim**: o nome padrão contém o texto visível ("+5 more people"), então o controle por voz o encontra. Passe um `aria-label` traduzido em outros idiomas.
+- **Movimento**: a subida respeita `prefers-reduced-motion` (sem aumentar, só o empilhamento muda), e `animated={false}` a desliga.
 
 ## Relacionados
 

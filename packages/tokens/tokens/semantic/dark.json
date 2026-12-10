@@ -173,27 +173,6 @@
     "$type": "color",
     "$value": "{color.pink.600}"
   },
-  "chart-seq-1": {
-    "$type": "color",
-    "$value": "{color.blue.900}",
-    "$description": "Sequential inverts: on a dark surface the scale has to climb towards light, or its top end disappears into the background."
-  },
-  "chart-seq-2": {
-    "$type": "color",
-    "$value": "{color.blue.700}"
-  },
-  "chart-seq-3": {
-    "$type": "color",
-    "$value": "{color.blue.500}"
-  },
-  "chart-seq-4": {
-    "$type": "color",
-    "$value": "{color.blue.300}"
-  },
-  "chart-seq-5": {
-    "$type": "color",
-    "$value": "{color.blue.100}"
-  },
   "chart-div-1": {
     "$type": "color",
     "$value": "{color.blue.300}",
@@ -268,5 +247,69 @@
   "chart-5": {
     "$type": "color",
     "$value": "{chart-cat-5}"
+  },
+  "decorative-red": {
+    "$type": "color",
+    "$value": "{color.red.900}"
+  },
+  "decorative-red-foreground": {
+    "$type": "color",
+    "$value": "{color.red.300}"
+  },
+  "decorative-orange": {
+    "$type": "color",
+    "$value": "{color.orange.900}"
+  },
+  "decorative-orange-foreground": {
+    "$type": "color",
+    "$value": "{color.orange.300}"
+  },
+  "decorative-amber": {
+    "$type": "color",
+    "$value": "{color.amber.900}"
+  },
+  "decorative-amber-foreground": {
+    "$type": "color",
+    "$value": "{color.amber.300}"
+  },
+  "decorative-green": {
+    "$type": "color",
+    "$value": "{color.green.900}"
+  },
+  "decorative-green-foreground": {
+    "$type": "color",
+    "$value": "{color.green.300}"
+  },
+  "decorative-teal": {
+    "$type": "color",
+    "$value": "{color.teal.900}"
+  },
+  "decorative-teal-foreground": {
+    "$type": "color",
+    "$value": "{color.teal.300}"
+  },
+  "decorative-blue": {
+    "$type": "color",
+    "$value": "{color.blue.900}"
+  },
+  "decorative-blue-foreground": {
+    "$type": "color",
+    "$value": "{color.blue.300}"
+  },
+  "decorative-violet": {
+    "$type": "color",
+    "$value": "{color.violet.900}"
+  },
+  "decorative-violet-foreground": {
+    "$type": "color",
+    "$value": "{color.violet.300}"
+  },
+  "decorative-pink": {
+    "$type": "color",
+    "$value": "{color.pink.900}"
+  },
+  "decorative-pink-foreground": {
+    "$type": "color",
+    "$value": "{color.pink.300}"
   }
 }

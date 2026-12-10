@@ -4,11 +4,13 @@ import { calendar } from './calendar.contract';
 import { checkbox } from './checkbox.contract';
 import { colorPicker } from './color-picker.contract';
 import { datePicker } from './date-picker.contract';
+import { dropzone } from './dropzone.contract';
 import { field } from './field.contract';
 import { form } from './form.contract';
 import { input } from './input.contract';
 import { inputGroup } from './input-group.contract';
 import { inputOtp } from './input-otp.contract';
+import { numberField } from './number-field.contract';
 import { label } from './label.contract';
 import { radioGroup } from './radio-group.contract';
 import { select } from './select.contract';
@@ -33,9 +35,11 @@ export const FORMS_CONTRACTS = [
   toggleGroup,
   buttonGroup,
   inputOtp,
+  numberField,
   inputGroup,
   calendar,
   datePicker,
+  dropzone,
   colorPicker,
   field,
   form,

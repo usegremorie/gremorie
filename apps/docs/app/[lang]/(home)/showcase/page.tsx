@@ -18,10 +18,7 @@ export function generateStaticParams() {
 export default function ShowcasePage() {
   return (
     <>
-      <main
-        className="mx-auto w-full max-w-[1600px] px-4 pt-12 pb-16 sm:px-6 lg:px-10"
-        id="main"
-      >
+      <main className="w-full px-4 pt-12 pb-16 sm:px-6 lg:px-10" id="main">
         <header className="mb-10 max-w-2xl">
           <h1 className="font-semibold text-3xl tracking-tight">Showcase</h1>
           <p className="mt-3 text-muted-foreground">

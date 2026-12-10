@@ -138,6 +138,24 @@ export const ITEMS: ItemConfig[] = [
     registryDependencies: [],
   },
   {
+    name: 'ng-qr-code',
+    framework: 'ng',
+    title: 'QR Code (Angular)',
+    description:
+      'Scannable QR code drawn as one SVG path, colored by tokens (text-foreground on bg-background) with a four-module quiet zone. Props: value, ecc (L, M, Q, H), size (sm, md, lg), aria-label, and a projected center mark. Encoded with uqr. Mirrors React QrCode from @gremorie/rx-display.',
+    categories: ['display', 'primitives'],
+    packageRoot: 'packages/ng-display',
+    sourceFiles: [
+      'src/lib/qr-code/qr-code.ts',
+      'src/lib/qr-code/qr-code.logic.ts',
+      'src/lib/qr-code/index.ts',
+    ],
+    targetPrefix: 'src/app/gremorie/qr-code',
+    srcStrip: 'src/lib/qr-code/',
+    dependencies: ['@angular/core', 'class-variance-authority', 'uqr'],
+    registryDependencies: ['ng-utils'],
+  },
+  {
     name: 'ng-item',
     framework: 'ng',
     title: 'Item (Angular)',
@@ -822,6 +840,37 @@ export const ITEMS: ItemConfig[] = [
     registryDependencies: ['ng-utils'],
   },
   {
+    name: 'ng-dropzone',
+    framework: 'ng',
+    title: 'Dropzone (Angular)',
+    description:
+      'Drop target for files that also opens the native picker (click, Enter, Space), with accept, size and count validation and the same error codes as React. Native drag and drop, no extra dependency. Parts: gr-dropzone + icon + title + description + action. State in data-drag-active, data-drag-reject, data-disabled, data-invalid. Mirrors React Dropzone from @gremorie/rx-forms.',
+    categories: ['forms'],
+    packageRoot: 'packages/ng-forms',
+    sourceFiles: ['src/lib/dropzone/dropzone.ts', 'src/lib/dropzone/index.ts'],
+    targetPrefix: 'src/app/gremorie/dropzone',
+    srcStrip: 'src/lib/dropzone/',
+    dependencies: ['@angular/core'],
+    registryDependencies: ['ng-utils', 'ng-button'],
+  },
+  {
+    name: 'ng-number-field',
+    framework: 'ng',
+    title: 'Number Field (Angular)',
+    description:
+      'Number input with step buttons (WAI-ARIA spinbutton): no browser spinner, typed text committed on Enter or blur, rounded to step and kept inside min/max, arrow / page / Home / End keys, hold-to-repeat buttons. Works with [(value)], formControl and ngModel. Logic shared with React through @gremorie/headless/number-field. Mirrors React NumberField from @gremorie/rx-forms.',
+    categories: ['forms'],
+    packageRoot: 'packages/ng-forms',
+    sourceFiles: [
+      'src/lib/number-field/number-field.ts',
+      'src/lib/number-field/index.ts',
+    ],
+    targetPrefix: 'src/app/gremorie/number-field',
+    srcStrip: 'src/lib/number-field/',
+    dependencies: ['@angular/core', '@angular/forms', '@gremorie/headless'],
+    registryDependencies: ['ng-utils', 'ng-input-group'],
+  },
+  {
     name: 'ng-input-otp',
     framework: 'ng',
     title: 'Input OTP (Angular)',
@@ -1083,6 +1132,7 @@ export const ITEMS: ItemConfig[] = [
     packageRoot: 'packages/ng-overlays',
     sourceFiles: [
       'src/lib/hover-card/hover-card.ts',
+      'src/lib/hover-card/hover-card-trigger-for.ts',
       'src/lib/hover-card/index.ts',
     ],
     targetPrefix: 'src/app/gremorie/hover-card',
@@ -1098,7 +1148,11 @@ export const ITEMS: ItemConfig[] = [
       'Anchored interactive content overlay built on Spartan-ng brain Popover. Triggers on click and hosts interactive content - date pickers, mini forms, share menus. Distinct from Tooltip (hover-only) and HoverCard (hover previews). Mirrors React Popover from @gremorie/rx-overlays.',
     categories: ['overlays'],
     packageRoot: 'packages/ng-overlays',
-    sourceFiles: ['src/lib/popover/popover.ts', 'src/lib/popover/index.ts'],
+    sourceFiles: [
+      'src/lib/popover/popover.ts',
+      'src/lib/popover/popover-trigger-directive.ts',
+      'src/lib/popover/index.ts',
+    ],
     targetPrefix: 'src/app/gremorie/popover',
     srcStrip: 'src/lib/popover/',
     dependencies: ['@angular/core', '@spartan-ng/brain'],
@@ -1297,7 +1351,7 @@ export const ITEMS: ItemConfig[] = [
     sourceFiles: ['src/lib/avatar/avatar.ts', 'src/lib/avatar/index.ts'],
     targetPrefix: 'src/app/gremorie/avatar',
     srcStrip: 'src/lib/avatar/',
-    dependencies: ['@angular/core'],
+    dependencies: ['@angular/core', '@gremorie/headless'],
     registryDependencies: ['ng-utils'],
   },
   {
@@ -1741,6 +1795,20 @@ export const ITEMS: ItemConfig[] = [
     registryDependencies: ['rx-utils', 'rx-button', 'rx-input', 'rx-textarea'],
   },
   {
+    name: 'rx-number-field',
+    framework: 'rx',
+    title: 'Number Field (React)',
+    description:
+      'Number input with step buttons (WAI-ARIA spinbutton): no browser spinner, typed text committed on Enter or blur, rounded to step and kept inside min/max, arrow / page / Home / End keys, hold-to-repeat buttons. Logic shared with Angular through @gremorie/headless/number-field.',
+    categories: ['forms'],
+    packageRoot: 'packages/rx-forms',
+    sourceFiles: ['src/lib/number-field/number-field.tsx'],
+    targetPrefix: 'src/components/gremorie/forms/number-field',
+    srcStrip: 'src/lib/number-field/',
+    dependencies: ['@gremorie/headless', 'lucide-react'],
+    registryDependencies: ['rx-utils', 'rx-input-group'],
+  },
+  {
     name: 'rx-dropdown-menu',
     framework: 'rx',
     title: 'Dropdown Menu (React)',
@@ -1956,7 +2024,7 @@ export const ITEMS: ItemConfig[] = [
     sourceFiles: ['src/lib/avatar/avatar.tsx'],
     targetPrefix: 'src/components/gremorie/display/avatar',
     srcStrip: 'src/lib/avatar/',
-    dependencies: ['radix-ui'],
+    dependencies: ['@gremorie/headless', 'lucide-react', 'radix-ui'],
     registryDependencies: ['rx-utils'],
   },
   {
@@ -2042,6 +2110,23 @@ export const ITEMS: ItemConfig[] = [
     srcStrip: 'src/lib/item/',
     dependencies: ['class-variance-authority', 'radix-ui'],
     registryDependencies: ['rx-utils', 'rx-separator'],
+  },
+  {
+    name: 'rx-qr-code',
+    framework: 'rx',
+    title: 'QR Code (React)',
+    description:
+      'Scannable QR code drawn as one SVG path, colored by tokens (text-foreground on bg-background) with a four-module quiet zone. Props: value, ecc (L, M, Q, H), size (sm, md, lg), aria-label, and a centered icon. Encoded with uqr.',
+    categories: ['display'],
+    packageRoot: 'packages/rx-display',
+    sourceFiles: [
+      'src/lib/qr-code/qr-code.tsx',
+      'src/lib/qr-code/qr-code.logic.ts',
+    ],
+    targetPrefix: 'src/components/gremorie/display/qr-code',
+    srcStrip: 'src/lib/qr-code/',
+    dependencies: ['class-variance-authority', 'uqr'],
+    registryDependencies: ['rx-utils'],
   },
   {
     name: 'rx-separator',
@@ -2360,6 +2445,20 @@ export const ITEMS: ItemConfig[] = [
     srcStrip: 'src/lib/form/',
     dependencies: ['radix-ui', 'react-hook-form'],
     registryDependencies: ['rx-utils', 'rx-label'],
+  },
+  {
+    name: 'rx-dropzone',
+    framework: 'rx',
+    title: 'Dropzone (React)',
+    description:
+      'Drop target for files built on react-dropzone - drag files in or activate the area (click, Enter, Space) to open the picker, with accept, size and count validation. Parts: Dropzone + icon + title + description + action. State in data-drag-active, data-drag-reject, data-disabled, data-invalid.',
+    categories: ['forms'],
+    packageRoot: 'packages/rx-forms',
+    sourceFiles: ['src/lib/dropzone/dropzone.tsx'],
+    targetPrefix: 'src/components/gremorie/forms/dropzone',
+    srcStrip: 'src/lib/dropzone/',
+    dependencies: ['react-dropzone'],
+    registryDependencies: ['rx-utils', 'rx-button'],
   },
   {
     name: 'rx-input-otp',

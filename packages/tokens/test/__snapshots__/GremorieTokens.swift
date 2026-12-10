@@ -68,6 +68,22 @@ public struct GremorieColors: Sendable {
     public let chart3: Color
     public let chart4: Color
     public let chart5: Color
+    public let decorativeRed: Color
+    public let decorativeRedForeground: Color
+    public let decorativeOrange: Color
+    public let decorativeOrangeForeground: Color
+    public let decorativeAmber: Color
+    public let decorativeAmberForeground: Color
+    public let decorativeGreen: Color
+    public let decorativeGreenForeground: Color
+    public let decorativeTeal: Color
+    public let decorativeTealForeground: Color
+    public let decorativeBlue: Color
+    public let decorativeBlueForeground: Color
+    public let decorativeViolet: Color
+    public let decorativeVioletForeground: Color
+    public let decorativePink: Color
+    public let decorativePinkForeground: Color
 }
 
 public enum GremorieTheme: String, CaseIterable, Sendable {
@@ -134,11 +150,11 @@ extension GremorieColors {
         chartCat3: Color(.sRGB, red: 0, green: 0.788235, blue: 0.313725, opacity: 1),
         chartCat4: Color(.sRGB, red: 0, green: 0.721569, blue: 0.858824, opacity: 1),
         chartCat5: Color(.sRGB, red: 0.964706, green: 0.2, blue: 0.603922, opacity: 1),
-        chartSeq1: Color(.sRGB, red: 0.745098, green: 0.858824, blue: 1, opacity: 1),
-        chartSeq2: Color(.sRGB, red: 0.317647, green: 0.635294, blue: 1, opacity: 1),
-        chartSeq3: Color(.sRGB, red: 0.082353, green: 0.364706, blue: 0.988235, opacity: 1),
-        chartSeq4: Color(.sRGB, red: 0.098039, green: 0.235294, blue: 0.721569, opacity: 1),
-        chartSeq5: Color(.sRGB, red: 0.086275, green: 0.141176, blue: 0.337255, opacity: 1),
+        chartSeq1: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        chartSeq2: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
+        chartSeq3: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
+        chartSeq4: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        chartSeq5: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
         chartDiv1: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
         chartDiv2: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
         chartDiv3: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
@@ -160,7 +176,23 @@ extension GremorieColors {
         chart2: Color(.sRGB, red: 0.988235, green: 0.6, blue: 0, opacity: 1),
         chart3: Color(.sRGB, red: 0, green: 0.788235, blue: 0.313725, opacity: 1),
         chart4: Color(.sRGB, red: 0, green: 0.721569, blue: 0.858824, opacity: 1),
-        chart5: Color(.sRGB, red: 0.964706, green: 0.2, blue: 0.603922, opacity: 1)
+        chart5: Color(.sRGB, red: 0.964706, green: 0.2, blue: 0.603922, opacity: 1),
+        decorativeRed: Color(.sRGB, red: 1, green: 0.886275, blue: 0.886275, opacity: 1),
+        decorativeRedForeground: Color(.sRGB, red: 0.756863, green: 0, blue: 0.027451, opacity: 1),
+        decorativeOrange: Color(.sRGB, red: 1, green: 0.929412, blue: 0.831373, opacity: 1),
+        decorativeOrangeForeground: Color(.sRGB, red: 0.792157, green: 0.207843, blue: 0, opacity: 1),
+        decorativeAmber: Color(.sRGB, red: 0.996078, green: 0.952941, blue: 0.776471, opacity: 1),
+        decorativeAmberForeground: Color(.sRGB, red: 0.733333, green: 0.301961, blue: 0, opacity: 1),
+        decorativeGreen: Color(.sRGB, red: 0.862745, green: 0.988235, blue: 0.905882, opacity: 1),
+        decorativeGreenForeground: Color(.sRGB, red: 0, green: 0.509804, blue: 0.211765, opacity: 1),
+        decorativeTeal: Color(.sRGB, red: 0.796078, green: 0.984314, blue: 0.945098, opacity: 1),
+        decorativeTealForeground: Color(.sRGB, red: 0, green: 0.470588, blue: 0.435294, opacity: 1),
+        decorativeBlue: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        decorativeBlueForeground: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        decorativeViolet: Color(.sRGB, red: 0.929412, green: 0.913725, blue: 0.996078, opacity: 1),
+        decorativeVioletForeground: Color(.sRGB, red: 0.439216, green: 0.031373, blue: 0.905882, opacity: 1),
+        decorativePink: Color(.sRGB, red: 0.988235, green: 0.905882, blue: 0.952941, opacity: 1),
+        decorativePinkForeground: Color(.sRGB, red: 0.776471, green: 0, blue: 0.360784, opacity: 1)
     )
 
     public static let defaultDark = GremorieColors(
@@ -202,11 +234,11 @@ extension GremorieColors {
         chartCat3: Color(.sRGB, red: 0, green: 0.65098, blue: 0.243137, opacity: 1),
         chartCat4: Color(.sRGB, red: 0, green: 0.572549, blue: 0.721569, opacity: 1),
         chartCat5: Color(.sRGB, red: 0.901961, green: 0, blue: 0.462745, opacity: 1),
-        chartSeq1: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
-        chartSeq2: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        chartSeq1: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        chartSeq2: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
         chartSeq3: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
-        chartSeq4: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
-        chartSeq5: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        chartSeq4: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        chartSeq5: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
         chartDiv1: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
         chartDiv2: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
         chartDiv3: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
@@ -228,7 +260,23 @@ extension GremorieColors {
         chart2: Color(.sRGB, red: 0.882353, green: 0.443137, blue: 0, opacity: 1),
         chart3: Color(.sRGB, red: 0, green: 0.65098, blue: 0.243137, opacity: 1),
         chart4: Color(.sRGB, red: 0, green: 0.572549, blue: 0.721569, opacity: 1),
-        chart5: Color(.sRGB, red: 0.901961, green: 0, blue: 0.462745, opacity: 1)
+        chart5: Color(.sRGB, red: 0.901961, green: 0, blue: 0.462745, opacity: 1),
+        decorativeRed: Color(.sRGB, red: 0.509804, green: 0.094118, blue: 0.101961, opacity: 1),
+        decorativeRedForeground: Color(.sRGB, red: 1, green: 0.635294, blue: 0.635294, opacity: 1),
+        decorativeOrange: Color(.sRGB, red: 0.494118, green: 0.164706, blue: 0.047059, opacity: 1),
+        decorativeOrangeForeground: Color(.sRGB, red: 1, green: 0.721569, blue: 0.415686, opacity: 1),
+        decorativeAmber: Color(.sRGB, red: 0.482353, green: 0.2, blue: 0.023529, opacity: 1),
+        decorativeAmberForeground: Color(.sRGB, red: 1, green: 0.823529, blue: 0.188235, opacity: 1),
+        decorativeGreen: Color(.sRGB, red: 0.05098, green: 0.329412, blue: 0.168627, opacity: 1),
+        decorativeGreenForeground: Color(.sRGB, red: 0.482353, green: 0.945098, blue: 0.658824, opacity: 1),
+        decorativeTeal: Color(.sRGB, red: 0.043137, green: 0.309804, blue: 0.290196, opacity: 1),
+        decorativeTealForeground: Color(.sRGB, red: 0.27451, green: 0.92549, blue: 0.835294, opacity: 1),
+        decorativeBlue: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
+        decorativeBlueForeground: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
+        decorativeViolet: Color(.sRGB, red: 0.301961, green: 0.090196, blue: 0.603922, opacity: 1),
+        decorativeVioletForeground: Color(.sRGB, red: 0.768627, green: 0.705882, blue: 1, opacity: 1),
+        decorativePink: Color(.sRGB, red: 0.52549, green: 0.062745, blue: 0.262745, opacity: 1),
+        decorativePinkForeground: Color(.sRGB, red: 0.992157, green: 0.647059, blue: 0.835294, opacity: 1)
     )
 
     public static let claudeLight = GremorieColors(
@@ -270,11 +318,11 @@ extension GremorieColors {
         chartCat3: Color(.sRGB, red: 0, green: 0.788235, blue: 0.313725, opacity: 1),
         chartCat4: Color(.sRGB, red: 0, green: 0.721569, blue: 0.858824, opacity: 1),
         chartCat5: Color(.sRGB, red: 0.964706, green: 0.2, blue: 0.603922, opacity: 1),
-        chartSeq1: Color(.sRGB, red: 0.745098, green: 0.858824, blue: 1, opacity: 1),
-        chartSeq2: Color(.sRGB, red: 0.317647, green: 0.635294, blue: 1, opacity: 1),
-        chartSeq3: Color(.sRGB, red: 0.082353, green: 0.364706, blue: 0.988235, opacity: 1),
-        chartSeq4: Color(.sRGB, red: 0.098039, green: 0.235294, blue: 0.721569, opacity: 1),
-        chartSeq5: Color(.sRGB, red: 0.086275, green: 0.141176, blue: 0.337255, opacity: 1),
+        chartSeq1: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        chartSeq2: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
+        chartSeq3: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
+        chartSeq4: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        chartSeq5: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
         chartDiv1: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
         chartDiv2: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
         chartDiv3: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
@@ -296,7 +344,23 @@ extension GremorieColors {
         chart2: Color(.sRGB, red: 0.988235, green: 0.6, blue: 0, opacity: 1),
         chart3: Color(.sRGB, red: 0, green: 0.788235, blue: 0.313725, opacity: 1),
         chart4: Color(.sRGB, red: 0, green: 0.721569, blue: 0.858824, opacity: 1),
-        chart5: Color(.sRGB, red: 0.964706, green: 0.2, blue: 0.603922, opacity: 1)
+        chart5: Color(.sRGB, red: 0.964706, green: 0.2, blue: 0.603922, opacity: 1),
+        decorativeRed: Color(.sRGB, red: 1, green: 0.886275, blue: 0.886275, opacity: 1),
+        decorativeRedForeground: Color(.sRGB, red: 0.756863, green: 0, blue: 0.027451, opacity: 1),
+        decorativeOrange: Color(.sRGB, red: 1, green: 0.929412, blue: 0.831373, opacity: 1),
+        decorativeOrangeForeground: Color(.sRGB, red: 0.792157, green: 0.207843, blue: 0, opacity: 1),
+        decorativeAmber: Color(.sRGB, red: 0.996078, green: 0.952941, blue: 0.776471, opacity: 1),
+        decorativeAmberForeground: Color(.sRGB, red: 0.733333, green: 0.301961, blue: 0, opacity: 1),
+        decorativeGreen: Color(.sRGB, red: 0.862745, green: 0.988235, blue: 0.905882, opacity: 1),
+        decorativeGreenForeground: Color(.sRGB, red: 0, green: 0.509804, blue: 0.211765, opacity: 1),
+        decorativeTeal: Color(.sRGB, red: 0.796078, green: 0.984314, blue: 0.945098, opacity: 1),
+        decorativeTealForeground: Color(.sRGB, red: 0, green: 0.470588, blue: 0.435294, opacity: 1),
+        decorativeBlue: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        decorativeBlueForeground: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        decorativeViolet: Color(.sRGB, red: 0.929412, green: 0.913725, blue: 0.996078, opacity: 1),
+        decorativeVioletForeground: Color(.sRGB, red: 0.439216, green: 0.031373, blue: 0.905882, opacity: 1),
+        decorativePink: Color(.sRGB, red: 0.988235, green: 0.905882, blue: 0.952941, opacity: 1),
+        decorativePinkForeground: Color(.sRGB, red: 0.776471, green: 0, blue: 0.360784, opacity: 1)
     )
 
     public static let claudeDark = GremorieColors(
@@ -338,11 +402,11 @@ extension GremorieColors {
         chartCat3: Color(.sRGB, red: 0, green: 0.65098, blue: 0.243137, opacity: 1),
         chartCat4: Color(.sRGB, red: 0, green: 0.572549, blue: 0.721569, opacity: 1),
         chartCat5: Color(.sRGB, red: 0.901961, green: 0, blue: 0.462745, opacity: 1),
-        chartSeq1: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
-        chartSeq2: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        chartSeq1: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        chartSeq2: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
         chartSeq3: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
-        chartSeq4: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
-        chartSeq5: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        chartSeq4: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        chartSeq5: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
         chartDiv1: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
         chartDiv2: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
         chartDiv3: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
@@ -364,7 +428,23 @@ extension GremorieColors {
         chart2: Color(.sRGB, red: 0.882353, green: 0.443137, blue: 0, opacity: 1),
         chart3: Color(.sRGB, red: 0, green: 0.65098, blue: 0.243137, opacity: 1),
         chart4: Color(.sRGB, red: 0, green: 0.572549, blue: 0.721569, opacity: 1),
-        chart5: Color(.sRGB, red: 0.901961, green: 0, blue: 0.462745, opacity: 1)
+        chart5: Color(.sRGB, red: 0.901961, green: 0, blue: 0.462745, opacity: 1),
+        decorativeRed: Color(.sRGB, red: 0.509804, green: 0.094118, blue: 0.101961, opacity: 1),
+        decorativeRedForeground: Color(.sRGB, red: 1, green: 0.635294, blue: 0.635294, opacity: 1),
+        decorativeOrange: Color(.sRGB, red: 0.494118, green: 0.164706, blue: 0.047059, opacity: 1),
+        decorativeOrangeForeground: Color(.sRGB, red: 1, green: 0.721569, blue: 0.415686, opacity: 1),
+        decorativeAmber: Color(.sRGB, red: 0.482353, green: 0.2, blue: 0.023529, opacity: 1),
+        decorativeAmberForeground: Color(.sRGB, red: 1, green: 0.823529, blue: 0.188235, opacity: 1),
+        decorativeGreen: Color(.sRGB, red: 0.05098, green: 0.329412, blue: 0.168627, opacity: 1),
+        decorativeGreenForeground: Color(.sRGB, red: 0.482353, green: 0.945098, blue: 0.658824, opacity: 1),
+        decorativeTeal: Color(.sRGB, red: 0.043137, green: 0.309804, blue: 0.290196, opacity: 1),
+        decorativeTealForeground: Color(.sRGB, red: 0.27451, green: 0.92549, blue: 0.835294, opacity: 1),
+        decorativeBlue: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
+        decorativeBlueForeground: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
+        decorativeViolet: Color(.sRGB, red: 0.301961, green: 0.090196, blue: 0.603922, opacity: 1),
+        decorativeVioletForeground: Color(.sRGB, red: 0.768627, green: 0.705882, blue: 1, opacity: 1),
+        decorativePink: Color(.sRGB, red: 0.52549, green: 0.062745, blue: 0.262745, opacity: 1),
+        decorativePinkForeground: Color(.sRGB, red: 0.992157, green: 0.647059, blue: 0.835294, opacity: 1)
     )
 
     public static let chatgptLight = GremorieColors(
@@ -406,11 +486,11 @@ extension GremorieColors {
         chartCat3: Color(.sRGB, red: 0, green: 0.788235, blue: 0.313725, opacity: 1),
         chartCat4: Color(.sRGB, red: 0, green: 0.721569, blue: 0.858824, opacity: 1),
         chartCat5: Color(.sRGB, red: 0.964706, green: 0.2, blue: 0.603922, opacity: 1),
-        chartSeq1: Color(.sRGB, red: 0.745098, green: 0.858824, blue: 1, opacity: 1),
-        chartSeq2: Color(.sRGB, red: 0.317647, green: 0.635294, blue: 1, opacity: 1),
-        chartSeq3: Color(.sRGB, red: 0.082353, green: 0.364706, blue: 0.988235, opacity: 1),
-        chartSeq4: Color(.sRGB, red: 0.098039, green: 0.235294, blue: 0.721569, opacity: 1),
-        chartSeq5: Color(.sRGB, red: 0.086275, green: 0.141176, blue: 0.337255, opacity: 1),
+        chartSeq1: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        chartSeq2: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
+        chartSeq3: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
+        chartSeq4: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        chartSeq5: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
         chartDiv1: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
         chartDiv2: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
         chartDiv3: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
@@ -432,7 +512,23 @@ extension GremorieColors {
         chart2: Color(.sRGB, red: 0.988235, green: 0.6, blue: 0, opacity: 1),
         chart3: Color(.sRGB, red: 0, green: 0.788235, blue: 0.313725, opacity: 1),
         chart4: Color(.sRGB, red: 0, green: 0.721569, blue: 0.858824, opacity: 1),
-        chart5: Color(.sRGB, red: 0.964706, green: 0.2, blue: 0.603922, opacity: 1)
+        chart5: Color(.sRGB, red: 0.964706, green: 0.2, blue: 0.603922, opacity: 1),
+        decorativeRed: Color(.sRGB, red: 1, green: 0.886275, blue: 0.886275, opacity: 1),
+        decorativeRedForeground: Color(.sRGB, red: 0.756863, green: 0, blue: 0.027451, opacity: 1),
+        decorativeOrange: Color(.sRGB, red: 1, green: 0.929412, blue: 0.831373, opacity: 1),
+        decorativeOrangeForeground: Color(.sRGB, red: 0.792157, green: 0.207843, blue: 0, opacity: 1),
+        decorativeAmber: Color(.sRGB, red: 0.996078, green: 0.952941, blue: 0.776471, opacity: 1),
+        decorativeAmberForeground: Color(.sRGB, red: 0.733333, green: 0.301961, blue: 0, opacity: 1),
+        decorativeGreen: Color(.sRGB, red: 0.862745, green: 0.988235, blue: 0.905882, opacity: 1),
+        decorativeGreenForeground: Color(.sRGB, red: 0, green: 0.509804, blue: 0.211765, opacity: 1),
+        decorativeTeal: Color(.sRGB, red: 0.796078, green: 0.984314, blue: 0.945098, opacity: 1),
+        decorativeTealForeground: Color(.sRGB, red: 0, green: 0.470588, blue: 0.435294, opacity: 1),
+        decorativeBlue: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        decorativeBlueForeground: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        decorativeViolet: Color(.sRGB, red: 0.929412, green: 0.913725, blue: 0.996078, opacity: 1),
+        decorativeVioletForeground: Color(.sRGB, red: 0.439216, green: 0.031373, blue: 0.905882, opacity: 1),
+        decorativePink: Color(.sRGB, red: 0.988235, green: 0.905882, blue: 0.952941, opacity: 1),
+        decorativePinkForeground: Color(.sRGB, red: 0.776471, green: 0, blue: 0.360784, opacity: 1)
     )
 
     public static let chatgptDark = GremorieColors(
@@ -474,11 +570,11 @@ extension GremorieColors {
         chartCat3: Color(.sRGB, red: 0, green: 0.65098, blue: 0.243137, opacity: 1),
         chartCat4: Color(.sRGB, red: 0, green: 0.572549, blue: 0.721569, opacity: 1),
         chartCat5: Color(.sRGB, red: 0.901961, green: 0, blue: 0.462745, opacity: 1),
-        chartSeq1: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
-        chartSeq2: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        chartSeq1: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        chartSeq2: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
         chartSeq3: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
-        chartSeq4: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
-        chartSeq5: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        chartSeq4: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        chartSeq5: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
         chartDiv1: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
         chartDiv2: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
         chartDiv3: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
@@ -500,7 +596,23 @@ extension GremorieColors {
         chart2: Color(.sRGB, red: 0.882353, green: 0.443137, blue: 0, opacity: 1),
         chart3: Color(.sRGB, red: 0, green: 0.65098, blue: 0.243137, opacity: 1),
         chart4: Color(.sRGB, red: 0, green: 0.572549, blue: 0.721569, opacity: 1),
-        chart5: Color(.sRGB, red: 0.901961, green: 0, blue: 0.462745, opacity: 1)
+        chart5: Color(.sRGB, red: 0.901961, green: 0, blue: 0.462745, opacity: 1),
+        decorativeRed: Color(.sRGB, red: 0.509804, green: 0.094118, blue: 0.101961, opacity: 1),
+        decorativeRedForeground: Color(.sRGB, red: 1, green: 0.635294, blue: 0.635294, opacity: 1),
+        decorativeOrange: Color(.sRGB, red: 0.494118, green: 0.164706, blue: 0.047059, opacity: 1),
+        decorativeOrangeForeground: Color(.sRGB, red: 1, green: 0.721569, blue: 0.415686, opacity: 1),
+        decorativeAmber: Color(.sRGB, red: 0.482353, green: 0.2, blue: 0.023529, opacity: 1),
+        decorativeAmberForeground: Color(.sRGB, red: 1, green: 0.823529, blue: 0.188235, opacity: 1),
+        decorativeGreen: Color(.sRGB, red: 0.05098, green: 0.329412, blue: 0.168627, opacity: 1),
+        decorativeGreenForeground: Color(.sRGB, red: 0.482353, green: 0.945098, blue: 0.658824, opacity: 1),
+        decorativeTeal: Color(.sRGB, red: 0.043137, green: 0.309804, blue: 0.290196, opacity: 1),
+        decorativeTealForeground: Color(.sRGB, red: 0.27451, green: 0.92549, blue: 0.835294, opacity: 1),
+        decorativeBlue: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
+        decorativeBlueForeground: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
+        decorativeViolet: Color(.sRGB, red: 0.301961, green: 0.090196, blue: 0.603922, opacity: 1),
+        decorativeVioletForeground: Color(.sRGB, red: 0.768627, green: 0.705882, blue: 1, opacity: 1),
+        decorativePink: Color(.sRGB, red: 0.52549, green: 0.062745, blue: 0.262745, opacity: 1),
+        decorativePinkForeground: Color(.sRGB, red: 0.992157, green: 0.647059, blue: 0.835294, opacity: 1)
     )
 
     public static let geminiLight = GremorieColors(
@@ -542,11 +654,11 @@ extension GremorieColors {
         chartCat3: Color(.sRGB, red: 0, green: 0.788235, blue: 0.313725, opacity: 1),
         chartCat4: Color(.sRGB, red: 0, green: 0.721569, blue: 0.858824, opacity: 1),
         chartCat5: Color(.sRGB, red: 0.964706, green: 0.2, blue: 0.603922, opacity: 1),
-        chartSeq1: Color(.sRGB, red: 0.745098, green: 0.858824, blue: 1, opacity: 1),
-        chartSeq2: Color(.sRGB, red: 0.317647, green: 0.635294, blue: 1, opacity: 1),
-        chartSeq3: Color(.sRGB, red: 0.082353, green: 0.364706, blue: 0.988235, opacity: 1),
-        chartSeq4: Color(.sRGB, red: 0.098039, green: 0.235294, blue: 0.721569, opacity: 1),
-        chartSeq5: Color(.sRGB, red: 0.086275, green: 0.141176, blue: 0.337255, opacity: 1),
+        chartSeq1: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        chartSeq2: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
+        chartSeq3: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
+        chartSeq4: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        chartSeq5: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
         chartDiv1: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
         chartDiv2: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
         chartDiv3: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
@@ -568,7 +680,23 @@ extension GremorieColors {
         chart2: Color(.sRGB, red: 0.988235, green: 0.6, blue: 0, opacity: 1),
         chart3: Color(.sRGB, red: 0, green: 0.788235, blue: 0.313725, opacity: 1),
         chart4: Color(.sRGB, red: 0, green: 0.721569, blue: 0.858824, opacity: 1),
-        chart5: Color(.sRGB, red: 0.964706, green: 0.2, blue: 0.603922, opacity: 1)
+        chart5: Color(.sRGB, red: 0.964706, green: 0.2, blue: 0.603922, opacity: 1),
+        decorativeRed: Color(.sRGB, red: 1, green: 0.886275, blue: 0.886275, opacity: 1),
+        decorativeRedForeground: Color(.sRGB, red: 0.756863, green: 0, blue: 0.027451, opacity: 1),
+        decorativeOrange: Color(.sRGB, red: 1, green: 0.929412, blue: 0.831373, opacity: 1),
+        decorativeOrangeForeground: Color(.sRGB, red: 0.792157, green: 0.207843, blue: 0, opacity: 1),
+        decorativeAmber: Color(.sRGB, red: 0.996078, green: 0.952941, blue: 0.776471, opacity: 1),
+        decorativeAmberForeground: Color(.sRGB, red: 0.733333, green: 0.301961, blue: 0, opacity: 1),
+        decorativeGreen: Color(.sRGB, red: 0.862745, green: 0.988235, blue: 0.905882, opacity: 1),
+        decorativeGreenForeground: Color(.sRGB, red: 0, green: 0.509804, blue: 0.211765, opacity: 1),
+        decorativeTeal: Color(.sRGB, red: 0.796078, green: 0.984314, blue: 0.945098, opacity: 1),
+        decorativeTealForeground: Color(.sRGB, red: 0, green: 0.470588, blue: 0.435294, opacity: 1),
+        decorativeBlue: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        decorativeBlueForeground: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        decorativeViolet: Color(.sRGB, red: 0.929412, green: 0.913725, blue: 0.996078, opacity: 1),
+        decorativeVioletForeground: Color(.sRGB, red: 0.439216, green: 0.031373, blue: 0.905882, opacity: 1),
+        decorativePink: Color(.sRGB, red: 0.988235, green: 0.905882, blue: 0.952941, opacity: 1),
+        decorativePinkForeground: Color(.sRGB, red: 0.776471, green: 0, blue: 0.360784, opacity: 1)
     )
 
     public static let geminiDark = GremorieColors(
@@ -610,11 +738,11 @@ extension GremorieColors {
         chartCat3: Color(.sRGB, red: 0, green: 0.65098, blue: 0.243137, opacity: 1),
         chartCat4: Color(.sRGB, red: 0, green: 0.572549, blue: 0.721569, opacity: 1),
         chartCat5: Color(.sRGB, red: 0.901961, green: 0, blue: 0.462745, opacity: 1),
-        chartSeq1: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
-        chartSeq2: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        chartSeq1: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        chartSeq2: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
         chartSeq3: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
-        chartSeq4: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
-        chartSeq5: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        chartSeq4: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        chartSeq5: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
         chartDiv1: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
         chartDiv2: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
         chartDiv3: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
@@ -636,7 +764,23 @@ extension GremorieColors {
         chart2: Color(.sRGB, red: 0.882353, green: 0.443137, blue: 0, opacity: 1),
         chart3: Color(.sRGB, red: 0, green: 0.65098, blue: 0.243137, opacity: 1),
         chart4: Color(.sRGB, red: 0, green: 0.572549, blue: 0.721569, opacity: 1),
-        chart5: Color(.sRGB, red: 0.901961, green: 0, blue: 0.462745, opacity: 1)
+        chart5: Color(.sRGB, red: 0.901961, green: 0, blue: 0.462745, opacity: 1),
+        decorativeRed: Color(.sRGB, red: 0.509804, green: 0.094118, blue: 0.101961, opacity: 1),
+        decorativeRedForeground: Color(.sRGB, red: 1, green: 0.635294, blue: 0.635294, opacity: 1),
+        decorativeOrange: Color(.sRGB, red: 0.494118, green: 0.164706, blue: 0.047059, opacity: 1),
+        decorativeOrangeForeground: Color(.sRGB, red: 1, green: 0.721569, blue: 0.415686, opacity: 1),
+        decorativeAmber: Color(.sRGB, red: 0.482353, green: 0.2, blue: 0.023529, opacity: 1),
+        decorativeAmberForeground: Color(.sRGB, red: 1, green: 0.823529, blue: 0.188235, opacity: 1),
+        decorativeGreen: Color(.sRGB, red: 0.05098, green: 0.329412, blue: 0.168627, opacity: 1),
+        decorativeGreenForeground: Color(.sRGB, red: 0.482353, green: 0.945098, blue: 0.658824, opacity: 1),
+        decorativeTeal: Color(.sRGB, red: 0.043137, green: 0.309804, blue: 0.290196, opacity: 1),
+        decorativeTealForeground: Color(.sRGB, red: 0.27451, green: 0.92549, blue: 0.835294, opacity: 1),
+        decorativeBlue: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
+        decorativeBlueForeground: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
+        decorativeViolet: Color(.sRGB, red: 0.301961, green: 0.090196, blue: 0.603922, opacity: 1),
+        decorativeVioletForeground: Color(.sRGB, red: 0.768627, green: 0.705882, blue: 1, opacity: 1),
+        decorativePink: Color(.sRGB, red: 0.52549, green: 0.062745, blue: 0.262745, opacity: 1),
+        decorativePinkForeground: Color(.sRGB, red: 0.992157, green: 0.647059, blue: 0.835294, opacity: 1)
     )
 
     public static let perplexityLight = GremorieColors(
@@ -678,11 +822,11 @@ extension GremorieColors {
         chartCat3: Color(.sRGB, red: 0, green: 0.788235, blue: 0.313725, opacity: 1),
         chartCat4: Color(.sRGB, red: 0, green: 0.721569, blue: 0.858824, opacity: 1),
         chartCat5: Color(.sRGB, red: 0.964706, green: 0.2, blue: 0.603922, opacity: 1),
-        chartSeq1: Color(.sRGB, red: 0.745098, green: 0.858824, blue: 1, opacity: 1),
-        chartSeq2: Color(.sRGB, red: 0.317647, green: 0.635294, blue: 1, opacity: 1),
-        chartSeq3: Color(.sRGB, red: 0.082353, green: 0.364706, blue: 0.988235, opacity: 1),
-        chartSeq4: Color(.sRGB, red: 0.098039, green: 0.235294, blue: 0.721569, opacity: 1),
-        chartSeq5: Color(.sRGB, red: 0.086275, green: 0.141176, blue: 0.337255, opacity: 1),
+        chartSeq1: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        chartSeq2: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
+        chartSeq3: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
+        chartSeq4: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        chartSeq5: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
         chartDiv1: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
         chartDiv2: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
         chartDiv3: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
@@ -704,7 +848,23 @@ extension GremorieColors {
         chart2: Color(.sRGB, red: 0.988235, green: 0.6, blue: 0, opacity: 1),
         chart3: Color(.sRGB, red: 0, green: 0.788235, blue: 0.313725, opacity: 1),
         chart4: Color(.sRGB, red: 0, green: 0.721569, blue: 0.858824, opacity: 1),
-        chart5: Color(.sRGB, red: 0.964706, green: 0.2, blue: 0.603922, opacity: 1)
+        chart5: Color(.sRGB, red: 0.964706, green: 0.2, blue: 0.603922, opacity: 1),
+        decorativeRed: Color(.sRGB, red: 1, green: 0.886275, blue: 0.886275, opacity: 1),
+        decorativeRedForeground: Color(.sRGB, red: 0.756863, green: 0, blue: 0.027451, opacity: 1),
+        decorativeOrange: Color(.sRGB, red: 1, green: 0.929412, blue: 0.831373, opacity: 1),
+        decorativeOrangeForeground: Color(.sRGB, red: 0.792157, green: 0.207843, blue: 0, opacity: 1),
+        decorativeAmber: Color(.sRGB, red: 0.996078, green: 0.952941, blue: 0.776471, opacity: 1),
+        decorativeAmberForeground: Color(.sRGB, red: 0.733333, green: 0.301961, blue: 0, opacity: 1),
+        decorativeGreen: Color(.sRGB, red: 0.862745, green: 0.988235, blue: 0.905882, opacity: 1),
+        decorativeGreenForeground: Color(.sRGB, red: 0, green: 0.509804, blue: 0.211765, opacity: 1),
+        decorativeTeal: Color(.sRGB, red: 0.796078, green: 0.984314, blue: 0.945098, opacity: 1),
+        decorativeTealForeground: Color(.sRGB, red: 0, green: 0.470588, blue: 0.435294, opacity: 1),
+        decorativeBlue: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        decorativeBlueForeground: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        decorativeViolet: Color(.sRGB, red: 0.929412, green: 0.913725, blue: 0.996078, opacity: 1),
+        decorativeVioletForeground: Color(.sRGB, red: 0.439216, green: 0.031373, blue: 0.905882, opacity: 1),
+        decorativePink: Color(.sRGB, red: 0.988235, green: 0.905882, blue: 0.952941, opacity: 1),
+        decorativePinkForeground: Color(.sRGB, red: 0.776471, green: 0, blue: 0.360784, opacity: 1)
     )
 
     public static let perplexityDark = GremorieColors(
@@ -746,11 +906,11 @@ extension GremorieColors {
         chartCat3: Color(.sRGB, red: 0, green: 0.65098, blue: 0.243137, opacity: 1),
         chartCat4: Color(.sRGB, red: 0, green: 0.572549, blue: 0.721569, opacity: 1),
         chartCat5: Color(.sRGB, red: 0.901961, green: 0, blue: 0.462745, opacity: 1),
-        chartSeq1: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
-        chartSeq2: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        chartSeq1: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        chartSeq2: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
         chartSeq3: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
-        chartSeq4: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
-        chartSeq5: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        chartSeq4: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        chartSeq5: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
         chartDiv1: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
         chartDiv2: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
         chartDiv3: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
@@ -772,7 +932,23 @@ extension GremorieColors {
         chart2: Color(.sRGB, red: 0.882353, green: 0.443137, blue: 0, opacity: 1),
         chart3: Color(.sRGB, red: 0, green: 0.65098, blue: 0.243137, opacity: 1),
         chart4: Color(.sRGB, red: 0, green: 0.572549, blue: 0.721569, opacity: 1),
-        chart5: Color(.sRGB, red: 0.901961, green: 0, blue: 0.462745, opacity: 1)
+        chart5: Color(.sRGB, red: 0.901961, green: 0, blue: 0.462745, opacity: 1),
+        decorativeRed: Color(.sRGB, red: 0.509804, green: 0.094118, blue: 0.101961, opacity: 1),
+        decorativeRedForeground: Color(.sRGB, red: 1, green: 0.635294, blue: 0.635294, opacity: 1),
+        decorativeOrange: Color(.sRGB, red: 0.494118, green: 0.164706, blue: 0.047059, opacity: 1),
+        decorativeOrangeForeground: Color(.sRGB, red: 1, green: 0.721569, blue: 0.415686, opacity: 1),
+        decorativeAmber: Color(.sRGB, red: 0.482353, green: 0.2, blue: 0.023529, opacity: 1),
+        decorativeAmberForeground: Color(.sRGB, red: 1, green: 0.823529, blue: 0.188235, opacity: 1),
+        decorativeGreen: Color(.sRGB, red: 0.05098, green: 0.329412, blue: 0.168627, opacity: 1),
+        decorativeGreenForeground: Color(.sRGB, red: 0.482353, green: 0.945098, blue: 0.658824, opacity: 1),
+        decorativeTeal: Color(.sRGB, red: 0.043137, green: 0.309804, blue: 0.290196, opacity: 1),
+        decorativeTealForeground: Color(.sRGB, red: 0.27451, green: 0.92549, blue: 0.835294, opacity: 1),
+        decorativeBlue: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
+        decorativeBlueForeground: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
+        decorativeViolet: Color(.sRGB, red: 0.301961, green: 0.090196, blue: 0.603922, opacity: 1),
+        decorativeVioletForeground: Color(.sRGB, red: 0.768627, green: 0.705882, blue: 1, opacity: 1),
+        decorativePink: Color(.sRGB, red: 0.52549, green: 0.062745, blue: 0.262745, opacity: 1),
+        decorativePinkForeground: Color(.sRGB, red: 0.992157, green: 0.647059, blue: 0.835294, opacity: 1)
     )
 
     public static let mistralLight = GremorieColors(
@@ -814,11 +990,11 @@ extension GremorieColors {
         chartCat3: Color(.sRGB, red: 0, green: 0.788235, blue: 0.313725, opacity: 1),
         chartCat4: Color(.sRGB, red: 0, green: 0.721569, blue: 0.858824, opacity: 1),
         chartCat5: Color(.sRGB, red: 0.964706, green: 0.2, blue: 0.603922, opacity: 1),
-        chartSeq1: Color(.sRGB, red: 0.745098, green: 0.858824, blue: 1, opacity: 1),
-        chartSeq2: Color(.sRGB, red: 0.317647, green: 0.635294, blue: 1, opacity: 1),
-        chartSeq3: Color(.sRGB, red: 0.082353, green: 0.364706, blue: 0.988235, opacity: 1),
-        chartSeq4: Color(.sRGB, red: 0.098039, green: 0.235294, blue: 0.721569, opacity: 1),
-        chartSeq5: Color(.sRGB, red: 0.086275, green: 0.141176, blue: 0.337255, opacity: 1),
+        chartSeq1: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        chartSeq2: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
+        chartSeq3: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
+        chartSeq4: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        chartSeq5: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
         chartDiv1: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
         chartDiv2: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
         chartDiv3: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
@@ -840,7 +1016,23 @@ extension GremorieColors {
         chart2: Color(.sRGB, red: 0.988235, green: 0.6, blue: 0, opacity: 1),
         chart3: Color(.sRGB, red: 0, green: 0.788235, blue: 0.313725, opacity: 1),
         chart4: Color(.sRGB, red: 0, green: 0.721569, blue: 0.858824, opacity: 1),
-        chart5: Color(.sRGB, red: 0.964706, green: 0.2, blue: 0.603922, opacity: 1)
+        chart5: Color(.sRGB, red: 0.964706, green: 0.2, blue: 0.603922, opacity: 1),
+        decorativeRed: Color(.sRGB, red: 1, green: 0.886275, blue: 0.886275, opacity: 1),
+        decorativeRedForeground: Color(.sRGB, red: 0.756863, green: 0, blue: 0.027451, opacity: 1),
+        decorativeOrange: Color(.sRGB, red: 1, green: 0.929412, blue: 0.831373, opacity: 1),
+        decorativeOrangeForeground: Color(.sRGB, red: 0.792157, green: 0.207843, blue: 0, opacity: 1),
+        decorativeAmber: Color(.sRGB, red: 0.996078, green: 0.952941, blue: 0.776471, opacity: 1),
+        decorativeAmberForeground: Color(.sRGB, red: 0.733333, green: 0.301961, blue: 0, opacity: 1),
+        decorativeGreen: Color(.sRGB, red: 0.862745, green: 0.988235, blue: 0.905882, opacity: 1),
+        decorativeGreenForeground: Color(.sRGB, red: 0, green: 0.509804, blue: 0.211765, opacity: 1),
+        decorativeTeal: Color(.sRGB, red: 0.796078, green: 0.984314, blue: 0.945098, opacity: 1),
+        decorativeTealForeground: Color(.sRGB, red: 0, green: 0.470588, blue: 0.435294, opacity: 1),
+        decorativeBlue: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        decorativeBlueForeground: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        decorativeViolet: Color(.sRGB, red: 0.929412, green: 0.913725, blue: 0.996078, opacity: 1),
+        decorativeVioletForeground: Color(.sRGB, red: 0.439216, green: 0.031373, blue: 0.905882, opacity: 1),
+        decorativePink: Color(.sRGB, red: 0.988235, green: 0.905882, blue: 0.952941, opacity: 1),
+        decorativePinkForeground: Color(.sRGB, red: 0.776471, green: 0, blue: 0.360784, opacity: 1)
     )
 
     public static let mistralDark = GremorieColors(
@@ -882,11 +1074,11 @@ extension GremorieColors {
         chartCat3: Color(.sRGB, red: 0, green: 0.65098, blue: 0.243137, opacity: 1),
         chartCat4: Color(.sRGB, red: 0, green: 0.572549, blue: 0.721569, opacity: 1),
         chartCat5: Color(.sRGB, red: 0.901961, green: 0, blue: 0.462745, opacity: 1),
-        chartSeq1: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
-        chartSeq2: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        chartSeq1: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        chartSeq2: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
         chartSeq3: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
-        chartSeq4: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
-        chartSeq5: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        chartSeq4: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        chartSeq5: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
         chartDiv1: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
         chartDiv2: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
         chartDiv3: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
@@ -908,7 +1100,23 @@ extension GremorieColors {
         chart2: Color(.sRGB, red: 0.882353, green: 0.443137, blue: 0, opacity: 1),
         chart3: Color(.sRGB, red: 0, green: 0.65098, blue: 0.243137, opacity: 1),
         chart4: Color(.sRGB, red: 0, green: 0.572549, blue: 0.721569, opacity: 1),
-        chart5: Color(.sRGB, red: 0.901961, green: 0, blue: 0.462745, opacity: 1)
+        chart5: Color(.sRGB, red: 0.901961, green: 0, blue: 0.462745, opacity: 1),
+        decorativeRed: Color(.sRGB, red: 0.509804, green: 0.094118, blue: 0.101961, opacity: 1),
+        decorativeRedForeground: Color(.sRGB, red: 1, green: 0.635294, blue: 0.635294, opacity: 1),
+        decorativeOrange: Color(.sRGB, red: 0.494118, green: 0.164706, blue: 0.047059, opacity: 1),
+        decorativeOrangeForeground: Color(.sRGB, red: 1, green: 0.721569, blue: 0.415686, opacity: 1),
+        decorativeAmber: Color(.sRGB, red: 0.482353, green: 0.2, blue: 0.023529, opacity: 1),
+        decorativeAmberForeground: Color(.sRGB, red: 1, green: 0.823529, blue: 0.188235, opacity: 1),
+        decorativeGreen: Color(.sRGB, red: 0.05098, green: 0.329412, blue: 0.168627, opacity: 1),
+        decorativeGreenForeground: Color(.sRGB, red: 0.482353, green: 0.945098, blue: 0.658824, opacity: 1),
+        decorativeTeal: Color(.sRGB, red: 0.043137, green: 0.309804, blue: 0.290196, opacity: 1),
+        decorativeTealForeground: Color(.sRGB, red: 0.27451, green: 0.92549, blue: 0.835294, opacity: 1),
+        decorativeBlue: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
+        decorativeBlueForeground: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
+        decorativeViolet: Color(.sRGB, red: 0.301961, green: 0.090196, blue: 0.603922, opacity: 1),
+        decorativeVioletForeground: Color(.sRGB, red: 0.768627, green: 0.705882, blue: 1, opacity: 1),
+        decorativePink: Color(.sRGB, red: 0.52549, green: 0.062745, blue: 0.262745, opacity: 1),
+        decorativePinkForeground: Color(.sRGB, red: 0.992157, green: 0.647059, blue: 0.835294, opacity: 1)
     )
 
     public static let purpleLight = GremorieColors(
@@ -950,11 +1158,11 @@ extension GremorieColors {
         chartCat3: Color(.sRGB, red: 0, green: 0.788235, blue: 0.313725, opacity: 1),
         chartCat4: Color(.sRGB, red: 0, green: 0.721569, blue: 0.858824, opacity: 1),
         chartCat5: Color(.sRGB, red: 0.964706, green: 0.2, blue: 0.603922, opacity: 1),
-        chartSeq1: Color(.sRGB, red: 0.745098, green: 0.858824, blue: 1, opacity: 1),
-        chartSeq2: Color(.sRGB, red: 0.317647, green: 0.635294, blue: 1, opacity: 1),
-        chartSeq3: Color(.sRGB, red: 0.082353, green: 0.364706, blue: 0.988235, opacity: 1),
-        chartSeq4: Color(.sRGB, red: 0.098039, green: 0.235294, blue: 0.721569, opacity: 1),
-        chartSeq5: Color(.sRGB, red: 0.086275, green: 0.141176, blue: 0.337255, opacity: 1),
+        chartSeq1: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        chartSeq2: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
+        chartSeq3: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
+        chartSeq4: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        chartSeq5: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
         chartDiv1: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
         chartDiv2: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
         chartDiv3: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
@@ -976,7 +1184,23 @@ extension GremorieColors {
         chart2: Color(.sRGB, red: 0.988235, green: 0.6, blue: 0, opacity: 1),
         chart3: Color(.sRGB, red: 0, green: 0.788235, blue: 0.313725, opacity: 1),
         chart4: Color(.sRGB, red: 0, green: 0.721569, blue: 0.858824, opacity: 1),
-        chart5: Color(.sRGB, red: 0.964706, green: 0.2, blue: 0.603922, opacity: 1)
+        chart5: Color(.sRGB, red: 0.964706, green: 0.2, blue: 0.603922, opacity: 1),
+        decorativeRed: Color(.sRGB, red: 1, green: 0.886275, blue: 0.886275, opacity: 1),
+        decorativeRedForeground: Color(.sRGB, red: 0.756863, green: 0, blue: 0.027451, opacity: 1),
+        decorativeOrange: Color(.sRGB, red: 1, green: 0.929412, blue: 0.831373, opacity: 1),
+        decorativeOrangeForeground: Color(.sRGB, red: 0.792157, green: 0.207843, blue: 0, opacity: 1),
+        decorativeAmber: Color(.sRGB, red: 0.996078, green: 0.952941, blue: 0.776471, opacity: 1),
+        decorativeAmberForeground: Color(.sRGB, red: 0.733333, green: 0.301961, blue: 0, opacity: 1),
+        decorativeGreen: Color(.sRGB, red: 0.862745, green: 0.988235, blue: 0.905882, opacity: 1),
+        decorativeGreenForeground: Color(.sRGB, red: 0, green: 0.509804, blue: 0.211765, opacity: 1),
+        decorativeTeal: Color(.sRGB, red: 0.796078, green: 0.984314, blue: 0.945098, opacity: 1),
+        decorativeTealForeground: Color(.sRGB, red: 0, green: 0.470588, blue: 0.435294, opacity: 1),
+        decorativeBlue: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        decorativeBlueForeground: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        decorativeViolet: Color(.sRGB, red: 0.929412, green: 0.913725, blue: 0.996078, opacity: 1),
+        decorativeVioletForeground: Color(.sRGB, red: 0.439216, green: 0.031373, blue: 0.905882, opacity: 1),
+        decorativePink: Color(.sRGB, red: 0.988235, green: 0.905882, blue: 0.952941, opacity: 1),
+        decorativePinkForeground: Color(.sRGB, red: 0.776471, green: 0, blue: 0.360784, opacity: 1)
     )
 
     public static let purpleDark = GremorieColors(
@@ -1018,11 +1242,11 @@ extension GremorieColors {
         chartCat3: Color(.sRGB, red: 0, green: 0.65098, blue: 0.243137, opacity: 1),
         chartCat4: Color(.sRGB, red: 0, green: 0.572549, blue: 0.721569, opacity: 1),
         chartCat5: Color(.sRGB, red: 0.901961, green: 0, blue: 0.462745, opacity: 1),
-        chartSeq1: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
-        chartSeq2: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        chartSeq1: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        chartSeq2: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
         chartSeq3: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
-        chartSeq4: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
-        chartSeq5: Color(.sRGB, red: 0.858824, green: 0.917647, blue: 0.996078, opacity: 1),
+        chartSeq4: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
+        chartSeq5: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
         chartDiv1: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
         chartDiv2: Color(.sRGB, red: 0.168627, green: 0.498039, blue: 1, opacity: 1),
         chartDiv3: Color(.sRGB, red: 0.078431, green: 0.278431, blue: 0.901961, opacity: 1),
@@ -1044,7 +1268,23 @@ extension GremorieColors {
         chart2: Color(.sRGB, red: 0.882353, green: 0.443137, blue: 0, opacity: 1),
         chart3: Color(.sRGB, red: 0, green: 0.65098, blue: 0.243137, opacity: 1),
         chart4: Color(.sRGB, red: 0, green: 0.572549, blue: 0.721569, opacity: 1),
-        chart5: Color(.sRGB, red: 0.901961, green: 0, blue: 0.462745, opacity: 1)
+        chart5: Color(.sRGB, red: 0.901961, green: 0, blue: 0.462745, opacity: 1),
+        decorativeRed: Color(.sRGB, red: 0.509804, green: 0.094118, blue: 0.101961, opacity: 1),
+        decorativeRedForeground: Color(.sRGB, red: 1, green: 0.635294, blue: 0.635294, opacity: 1),
+        decorativeOrange: Color(.sRGB, red: 0.494118, green: 0.164706, blue: 0.047059, opacity: 1),
+        decorativeOrangeForeground: Color(.sRGB, red: 1, green: 0.721569, blue: 0.415686, opacity: 1),
+        decorativeAmber: Color(.sRGB, red: 0.482353, green: 0.2, blue: 0.023529, opacity: 1),
+        decorativeAmberForeground: Color(.sRGB, red: 1, green: 0.823529, blue: 0.188235, opacity: 1),
+        decorativeGreen: Color(.sRGB, red: 0.05098, green: 0.329412, blue: 0.168627, opacity: 1),
+        decorativeGreenForeground: Color(.sRGB, red: 0.482353, green: 0.945098, blue: 0.658824, opacity: 1),
+        decorativeTeal: Color(.sRGB, red: 0.043137, green: 0.309804, blue: 0.290196, opacity: 1),
+        decorativeTealForeground: Color(.sRGB, red: 0.27451, green: 0.92549, blue: 0.835294, opacity: 1),
+        decorativeBlue: Color(.sRGB, red: 0.109804, green: 0.223529, blue: 0.556863, opacity: 1),
+        decorativeBlueForeground: Color(.sRGB, red: 0.556863, green: 0.772549, blue: 1, opacity: 1),
+        decorativeViolet: Color(.sRGB, red: 0.301961, green: 0.090196, blue: 0.603922, opacity: 1),
+        decorativeVioletForeground: Color(.sRGB, red: 0.768627, green: 0.705882, blue: 1, opacity: 1),
+        decorativePink: Color(.sRGB, red: 0.52549, green: 0.062745, blue: 0.262745, opacity: 1),
+        decorativePinkForeground: Color(.sRGB, red: 0.992157, green: 0.647059, blue: 0.835294, opacity: 1)
     )
 
 }

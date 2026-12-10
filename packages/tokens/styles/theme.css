@@ -73,7 +73,11 @@
   --color-black-a20: oklch(0 0 0 / 0.2); /* #00000033 */
   --color-black-a30: oklch(0 0 0 / 0.3); /* #0000004d */
   --color-black-a40: oklch(0 0 0 / 0.4); /* #00000066 */
+  --color-black-a50: oklch(0 0 0 / 0.5); /* #00000080 */
   --color-black-a60: oklch(0 0 0 / 0.6); /* #00000099 */
+  --color-black-a70: oklch(0 0 0 / 0.7); /* #000000b3 */
+  --color-black-a80: oklch(0 0 0 / 0.8); /* #000000cc */
+  --color-black-a90: oklch(0 0 0 / 0.9); /* #000000e6 */
 
   /*
    * White alpha scale: translucent white that reads on any surface.
@@ -89,7 +93,11 @@
   --color-white-a20: oklch(1 0 0 / 0.2); /* #ffffff33 */
   --color-white-a30: oklch(1 0 0 / 0.3); /* #ffffff4d */
   --color-white-a40: oklch(1 0 0 / 0.4); /* #ffffff66 */
+  --color-white-a50: oklch(1 0 0 / 0.5); /* #ffffff80 */
   --color-white-a60: oklch(1 0 0 / 0.6); /* #ffffff99 */
+  --color-white-a70: oklch(1 0 0 / 0.7); /* #ffffffb3 */
+  --color-white-a80: oklch(1 0 0 / 0.8); /* #ffffffcc */
+  --color-white-a90: oklch(1 0 0 / 0.9); /* #ffffffe6 */
 
   /*
    * Full canonical red scale (Tailwind v4). NOTE: --destructive binds to
@@ -488,6 +496,18 @@
   --tracking-normal: 0em;
 
   /*
+   * Transition durations for state changes (hover, focus, open). fast for small
+   * feedback, normal for elements that move or scale.
+   */
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+
+  /*
+   * Standard easing for transitions: quick start, gentle settle.
+   */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /*
    * Entrance animations over the gremorie-* keyframes (motion partial): menus
    * and dropdowns pop in, attachments fade in.
    */
@@ -613,15 +633,14 @@
    *
    * One hue, light to dark, for data with a natural order. Read by lightness
    * rather than hue, so it survives colour-vision deficiency by construction.
-   * Steps are 200/400/600/800/950 rather than the evenly numbered ones: 600 to
-   * 700 measures ΔL 0.058, under the 0.06 the eye needs to call two steps
-   * apart.
+   * One scale for both themes: a bigger value is always darker
+   * (100/300/500/700/900).
    */
-  --chart-seq-1: var(--color-blue-200);
-  --chart-seq-2: var(--color-blue-400);
-  --chart-seq-3: var(--color-blue-600);
-  --chart-seq-4: var(--color-blue-800);
-  --chart-seq-5: var(--color-blue-950);
+  --chart-seq-1: var(--color-blue-100);
+  --chart-seq-2: var(--color-blue-300);
+  --chart-seq-3: var(--color-blue-500);
+  --chart-seq-4: var(--color-blue-700);
+  --chart-seq-5: var(--color-blue-900);
 
   /*
    * Divergent
@@ -681,6 +700,33 @@
   --chart-3: var(--chart-cat-3);
   --chart-4: var(--chart-cat-4);
   --chart-5: var(--chart-cat-5);
+
+  /*
+   * Decorative
+   *
+   * Soft background + solid text pairs for content that needs identity, not
+   * status: avatar initials, tags, category icons. Eight hues, one primitive
+   * family per pair, the same family in both modes so an item keeps its colour
+   * when the mode flips; only the steps change (100 / 700 light, 900 / 300
+   * dark). Every pair clears 4.5:1 text contrast in both modes. Not a status
+   * scale: success, warning and destructive keep their own tokens.
+   */
+  --decorative-red: var(--color-red-100);
+  --decorative-red-foreground: var(--color-red-700);
+  --decorative-orange: var(--color-orange-100);
+  --decorative-orange-foreground: var(--color-orange-700);
+  --decorative-amber: var(--color-amber-100);
+  --decorative-amber-foreground: var(--color-amber-700);
+  --decorative-green: var(--color-green-100);
+  --decorative-green-foreground: var(--color-green-700);
+  --decorative-teal: var(--color-teal-100);
+  --decorative-teal-foreground: var(--color-teal-700);
+  --decorative-blue: var(--color-blue-100);
+  --decorative-blue-foreground: var(--color-blue-700);
+  --decorative-violet: var(--color-violet-100);
+  --decorative-violet-foreground: var(--color-violet-700);
+  --decorative-pink: var(--color-pink-100);
+  --decorative-pink-foreground: var(--color-pink-700);
 }
 
 .dark {
@@ -753,16 +799,6 @@
   --chart-cat-5: var(--color-pink-600);
 
   /*
-   * Sequential inverts: on a dark surface the scale has to climb towards light,
-   * or its top end disappears into the background.
-   */
-  --chart-seq-1: var(--color-blue-900);
-  --chart-seq-2: var(--color-blue-700);
-  --chart-seq-3: var(--color-blue-500);
-  --chart-seq-4: var(--color-blue-300);
-  --chart-seq-5: var(--color-blue-100);
-
-  /*
    * Same poles; the pivot darkens so it still reads as the middle rather than
    * as the brightest thing on the chart.
    */
@@ -792,6 +828,22 @@
   --chart-3: var(--chart-cat-3);
   --chart-4: var(--chart-cat-4);
   --chart-5: var(--chart-cat-5);
+  --decorative-red: var(--color-red-900);
+  --decorative-red-foreground: var(--color-red-300);
+  --decorative-orange: var(--color-orange-900);
+  --decorative-orange-foreground: var(--color-orange-300);
+  --decorative-amber: var(--color-amber-900);
+  --decorative-amber-foreground: var(--color-amber-300);
+  --decorative-green: var(--color-green-900);
+  --decorative-green-foreground: var(--color-green-300);
+  --decorative-teal: var(--color-teal-900);
+  --decorative-teal-foreground: var(--color-teal-300);
+  --decorative-blue: var(--color-blue-900);
+  --decorative-blue-foreground: var(--color-blue-300);
+  --decorative-violet: var(--color-violet-900);
+  --decorative-violet-foreground: var(--color-violet-300);
+  --decorative-pink: var(--color-pink-900);
+  --decorative-pink-foreground: var(--color-pink-300);
 }
 
 /*
@@ -887,6 +939,23 @@
       calc(l + var(--hover-shift)) c h / calc(alpha * var(--hover-opacity))
   );
   --color-ring: var(--ring);
+  /* Decorative pairs: soft fill + solid text (avatar initials, tags). */
+  --color-decorative-red: var(--decorative-red);
+  --color-decorative-red-foreground: var(--decorative-red-foreground);
+  --color-decorative-orange: var(--decorative-orange);
+  --color-decorative-orange-foreground: var(--decorative-orange-foreground);
+  --color-decorative-amber: var(--decorative-amber);
+  --color-decorative-amber-foreground: var(--decorative-amber-foreground);
+  --color-decorative-green: var(--decorative-green);
+  --color-decorative-green-foreground: var(--decorative-green-foreground);
+  --color-decorative-teal: var(--decorative-teal);
+  --color-decorative-teal-foreground: var(--decorative-teal-foreground);
+  --color-decorative-blue: var(--decorative-blue);
+  --color-decorative-blue-foreground: var(--decorative-blue-foreground);
+  --color-decorative-violet: var(--decorative-violet);
+  --color-decorative-violet-foreground: var(--decorative-violet-foreground);
+  --color-decorative-pink: var(--decorative-pink);
+  --color-decorative-pink-foreground: var(--decorative-pink-foreground);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -1181,7 +1250,7 @@ html {
  *   data-tonal="on"    neutrals take the accent hue at low chroma
  *
  * --seed-50…950 is the scale of the chosen colour. The accent moves primary
- * (600 light, 500 dark) and what follows it: ring, the checked switch and the
+ * (600 in both modes) and what follows it: ring, the checked switch and the
  * sidebar primary. Its text is black or white, whichever contrasts more.
  */
 :root[data-accent]:not([data-accent='neutral']) {
@@ -1200,10 +1269,6 @@ html {
   --sidebar-ring: var(--primary);
 }
 
-.dark[data-accent]:not([data-accent='neutral']) {
-  --primary: var(--seed-500);
-}
-
 :root[data-translucency='solid'] {
   --surface-opacity: 100%;
   --surface-backdrop: none;
@@ -1212,18 +1277,22 @@ html {
 /* Immersive: the page takes the scale, everything on it turns translucent. */
 :root[data-translucency='immersive'] {
   --background: var(--seed-100);
-  --card: var(--color-white-a60);
+  --card: var(--color-white-a40);
   --surface-opacity: 80%;
   --secondary: var(--color-black-a5);
   --muted: var(--color-black-a5);
   --accent: var(--color-black-a8);
-  --border: var(--color-black-a10);
+  --border: var(--color-black-a5);
   --input: var(--color-black-a10);
   --selected: var(--color-gray-0);
+  /* Text is black with alpha, so it takes the page colour like the surfaces. */
+  --foreground: var(--color-black-a90);
+  --secondary-foreground: var(--color-black-a80);
+  --muted-foreground: var(--color-black-a50);
 }
 
 .dark[data-translucency='immersive'] {
-  --background: var(--seed-900);
+  --background: var(--seed-950);
   --card: var(--color-white-a5);
   --popover: var(--seed-950);
   --surface-opacity: 70%;
@@ -1233,6 +1302,9 @@ html {
   --border: var(--color-white-a10);
   --input: var(--color-white-a15);
   --selected: var(--color-white-a15);
+  --foreground: var(--color-white-a90);
+  --secondary-foreground: var(--color-white-a80);
+  --muted-foreground: var(--color-white-a50);
 }
 
 :root[data-translucency='immersive'] body {
@@ -1248,10 +1320,10 @@ html {
 
 .dark[data-translucency='immersive'] body {
   background-image:
-    radial-gradient(60% 50% at 15% 10%, var(--seed-800), transparent 70%),
+    radial-gradient(60% 50% at 15% 10%, var(--seed-900), transparent 70%),
     radial-gradient(
       50% 60% at 90% 80%,
-      oklch(from var(--seed-800) l c calc(h + 60)),
+      oklch(from var(--seed-900) l c calc(h + 60)),
       transparent 70%
     );
 }

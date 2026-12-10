@@ -17,3 +17,12 @@
 @source "../../rx-core/src/**/*.{ts,tsx}";
 @source "../../../apps/docs/components/preview/blocks/**/*.{ts,tsx}";
 @source "../../../apps/showcase/rx/**/*.{ts,tsx}";
+
+/* Page base, same as the Angular Storybook (packages/playground/src/styles.css).
+   Without it the body has no color, so every component that inherits its text
+   color (Item title, ghost button, menu label...) rendered black in dark mode. */
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}

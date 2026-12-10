@@ -25,8 +25,14 @@
       "target": "src/app/gremorie/popover/popover.ts"
     },
     {
+      "path": "src/lib/popover/popover-trigger-directive.ts",
+      "content": "import { Directive } from '@angular/core';\nimport { BrnPopoverTrigger } from '@spartan-ng/brain/popover';\n\n/**\n * PopoverTriggerDirective - makes the consumer's own `<button>` the popover\n * trigger, without `gr-popover-trigger` (which renders a button of its own, so\n * nesting a button there would put a button inside a button). Mirrors React\n * `<PopoverTrigger asChild>`.\n *\n * Opens the enclosing `gr-popover` on click and sets `aria-haspopup`,\n * `aria-expanded`, `aria-controls` and `data-state` on the button.\n *\n * @example\n * ```html\n * <gr-popover>\n *   <button gr-avatar-group-action grPopoverTrigger [count]=\"128\"></button>\n *   <ng-template brnPopoverContent>\n *     <gr-popover-content>…</gr-popover-content>\n *   </ng-template>\n * </gr-popover>\n * ```\n */\n@Directive({\n  selector: 'button[grPopoverTrigger]',\n  standalone: true,\n  hostDirectives: [BrnPopoverTrigger],\n  // No `data-slot` here: the host keeps its own (e.g. `avatar-group-action`).\n})\nexport class PopoverTriggerDirective {}\n",
+      "type": "registry:component",
+      "target": "src/app/gremorie/popover/popover-trigger-directive.ts"
+    },
+    {
       "path": "src/lib/popover/index.ts",
-      "content": "export {\n  Popover,\n  PopoverTrigger,\n  PopoverContent,\n  PopoverAnchor,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverDescription,\n} from './popover';\n",
+      "content": "export {\n  Popover,\n  PopoverTrigger,\n  PopoverContent,\n  PopoverAnchor,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverDescription,\n} from './popover';\nexport { PopoverTriggerDirective } from './popover-trigger-directive';\n// Re-exported so the content template needs no import from the engine.\nexport { BrnPopoverContent } from '@spartan-ng/brain/popover';\n",
       "type": "registry:lib",
       "target": "src/app/gremorie/popover/index.ts"
     }

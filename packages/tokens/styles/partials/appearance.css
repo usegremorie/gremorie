@@ -9,7 +9,7 @@
  *   data-tonal="on"    neutrals take the accent hue at low chroma
  *
  * --seed-50…950 is the scale of the chosen colour. The accent moves primary
- * (600 light, 500 dark) and what follows it: ring, the checked switch and the
+ * (600 in both modes) and what follows it: ring, the checked switch and the
  * sidebar primary. Its text is black or white, whichever contrasts more.
  */
 :root[data-accent]:not([data-accent='neutral']) {
@@ -28,10 +28,6 @@
   --sidebar-ring: var(--primary);
 }
 
-.dark[data-accent]:not([data-accent='neutral']) {
-  --primary: var(--seed-500);
-}
-
 :root[data-translucency='solid'] {
   --surface-opacity: 100%;
   --surface-backdrop: none;
@@ -40,18 +36,22 @@
 /* Immersive: the page takes the scale, everything on it turns translucent. */
 :root[data-translucency='immersive'] {
   --background: var(--seed-100);
-  --card: var(--color-white-a60);
+  --card: var(--color-white-a40);
   --surface-opacity: 80%;
   --secondary: var(--color-black-a5);
   --muted: var(--color-black-a5);
   --accent: var(--color-black-a8);
-  --border: var(--color-black-a10);
+  --border: var(--color-black-a5);
   --input: var(--color-black-a10);
   --selected: var(--color-gray-0);
+  /* Text is black with alpha, so it takes the page colour like the surfaces. */
+  --foreground: var(--color-black-a90);
+  --secondary-foreground: var(--color-black-a80);
+  --muted-foreground: var(--color-black-a50);
 }
 
 .dark[data-translucency='immersive'] {
-  --background: var(--seed-900);
+  --background: var(--seed-950);
   --card: var(--color-white-a5);
   --popover: var(--seed-950);
   --surface-opacity: 70%;
@@ -61,6 +61,9 @@
   --border: var(--color-white-a10);
   --input: var(--color-white-a15);
   --selected: var(--color-white-a15);
+  --foreground: var(--color-white-a90);
+  --secondary-foreground: var(--color-white-a80);
+  --muted-foreground: var(--color-white-a50);
 }
 
 :root[data-translucency='immersive'] body {
@@ -76,10 +79,10 @@
 
 .dark[data-translucency='immersive'] body {
   background-image:
-    radial-gradient(60% 50% at 15% 10%, var(--seed-800), transparent 70%),
+    radial-gradient(60% 50% at 15% 10%, var(--seed-900), transparent 70%),
     radial-gradient(
       50% 60% at 90% 80%,
-      oklch(from var(--seed-800) l c calc(h + 60)),
+      oklch(from var(--seed-900) l c calc(h + 60)),
       transparent 70%
     );
 }

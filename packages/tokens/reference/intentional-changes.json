@@ -225,6 +225,41 @@
   },
   {
     "file": "theme.css",
+    "selector": ":root",
+    "prop": "--chart-seq-1",
+    "to": "var(--color-blue-100)",
+    "reason": "Sequential is one scale for both themes: a bigger value is always darker."
+  },
+  {
+    "file": "theme.css",
+    "selector": ":root",
+    "prop": "--chart-seq-2",
+    "to": "var(--color-blue-300)",
+    "reason": "Sequential is one scale for both themes: a bigger value is always darker."
+  },
+  {
+    "file": "theme.css",
+    "selector": ":root",
+    "prop": "--chart-seq-3",
+    "to": "var(--color-blue-500)",
+    "reason": "Sequential is one scale for both themes: a bigger value is always darker."
+  },
+  {
+    "file": "theme.css",
+    "selector": ":root",
+    "prop": "--chart-seq-4",
+    "to": "var(--color-blue-700)",
+    "reason": "Sequential is one scale for both themes: a bigger value is always darker."
+  },
+  {
+    "file": "theme.css",
+    "selector": ":root",
+    "prop": "--chart-seq-5",
+    "to": "var(--color-blue-900)",
+    "reason": "Sequential is one scale for both themes: a bigger value is always darker."
+  },
+  {
+    "file": "theme.css",
     "selector": "@theme",
     "prop": "--color-black-a3",
     "to": "oklch(0 0 0 / 0.03)",
@@ -289,8 +324,36 @@
   {
     "file": "theme.css",
     "selector": "@theme",
+    "prop": "--color-black-a50",
+    "to": "oklch(0 0 0 / 0.5)",
+    "reason": "Alpha scale: translucent black and white primitives for contours and translucent presets."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme",
     "prop": "--color-black-a60",
     "to": "oklch(0 0 0 / 0.6)",
+    "reason": "Alpha scale: translucent black and white primitives for contours and translucent presets."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme",
+    "prop": "--color-black-a70",
+    "to": "oklch(0 0 0 / 0.7)",
+    "reason": "Alpha scale: translucent black and white primitives for contours and translucent presets."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme",
+    "prop": "--color-black-a80",
+    "to": "oklch(0 0 0 / 0.8)",
+    "reason": "Alpha scale: translucent black and white primitives for contours and translucent presets."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme",
+    "prop": "--color-black-a90",
+    "to": "oklch(0 0 0 / 0.9)",
     "reason": "Alpha scale: translucent black and white primitives for contours and translucent presets."
   },
   {
@@ -359,8 +422,36 @@
   {
     "file": "theme.css",
     "selector": "@theme",
+    "prop": "--color-white-a50",
+    "to": "oklch(1 0 0 / 0.5)",
+    "reason": "Alpha scale: translucent black and white primitives for contours and translucent presets."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme",
     "prop": "--color-white-a60",
     "to": "oklch(1 0 0 / 0.6)",
+    "reason": "Alpha scale: translucent black and white primitives for contours and translucent presets."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme",
+    "prop": "--color-white-a70",
+    "to": "oklch(1 0 0 / 0.7)",
+    "reason": "Alpha scale: translucent black and white primitives for contours and translucent presets."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme",
+    "prop": "--color-white-a80",
+    "to": "oklch(1 0 0 / 0.8)",
+    "reason": "Alpha scale: translucent black and white primitives for contours and translucent presets."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme",
+    "prop": "--color-white-a90",
+    "to": "oklch(1 0 0 / 0.9)",
     "reason": "Alpha scale: translucent black and white primitives for contours and translucent presets."
   },
   {
@@ -425,5 +516,362 @@
     "prop": "--color-field-hover",
     "to": "oklch(from color-mix(in oklab, var(--input) 30%, transparent) calc(l + var(--hover-shift)) c h / calc(alpha * var(--hover-opacity)))",
     "reason": "Derived hover colour: the fill moved by --hover-shift and --hover-opacity, no token per colour."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme",
+    "prop": "--duration-fast",
+    "to": "150ms",
+    "reason": "Motion duration token for small state feedback (hover, focus). Approved by Kal for the AvatarGroup lift (task wdp7exe32u)."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme",
+    "prop": "--duration-normal",
+    "to": "200ms",
+    "reason": "Motion duration token for elements that move or scale (AvatarGroup lift)."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme",
+    "prop": "--ease-standard",
+    "to": "cubic-bezier(0.2, 0, 0, 1)",
+    "reason": "Standard easing token for transitions, paired with the duration tokens."
+  },
+  {
+    "file": "theme.css",
+    "selector": ":root",
+    "prop": "--decorative-red",
+    "to": "var(--color-red-100)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ":root",
+    "prop": "--decorative-red-foreground",
+    "to": "var(--color-red-700)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ".dark",
+    "prop": "--decorative-red",
+    "to": "var(--color-red-900)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ".dark",
+    "prop": "--decorative-red-foreground",
+    "to": "var(--color-red-300)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme inline",
+    "prop": "--color-decorative-red",
+    "to": "var(--decorative-red)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme inline",
+    "prop": "--color-decorative-red-foreground",
+    "to": "var(--decorative-red-foreground)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ":root",
+    "prop": "--decorative-orange",
+    "to": "var(--color-orange-100)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ":root",
+    "prop": "--decorative-orange-foreground",
+    "to": "var(--color-orange-700)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ".dark",
+    "prop": "--decorative-orange",
+    "to": "var(--color-orange-900)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ".dark",
+    "prop": "--decorative-orange-foreground",
+    "to": "var(--color-orange-300)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme inline",
+    "prop": "--color-decorative-orange",
+    "to": "var(--decorative-orange)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme inline",
+    "prop": "--color-decorative-orange-foreground",
+    "to": "var(--decorative-orange-foreground)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ":root",
+    "prop": "--decorative-amber",
+    "to": "var(--color-amber-100)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ":root",
+    "prop": "--decorative-amber-foreground",
+    "to": "var(--color-amber-700)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ".dark",
+    "prop": "--decorative-amber",
+    "to": "var(--color-amber-900)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ".dark",
+    "prop": "--decorative-amber-foreground",
+    "to": "var(--color-amber-300)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme inline",
+    "prop": "--color-decorative-amber",
+    "to": "var(--decorative-amber)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme inline",
+    "prop": "--color-decorative-amber-foreground",
+    "to": "var(--decorative-amber-foreground)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ":root",
+    "prop": "--decorative-green",
+    "to": "var(--color-green-100)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ":root",
+    "prop": "--decorative-green-foreground",
+    "to": "var(--color-green-700)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ".dark",
+    "prop": "--decorative-green",
+    "to": "var(--color-green-900)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ".dark",
+    "prop": "--decorative-green-foreground",
+    "to": "var(--color-green-300)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme inline",
+    "prop": "--color-decorative-green",
+    "to": "var(--decorative-green)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme inline",
+    "prop": "--color-decorative-green-foreground",
+    "to": "var(--decorative-green-foreground)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ":root",
+    "prop": "--decorative-teal",
+    "to": "var(--color-teal-100)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ":root",
+    "prop": "--decorative-teal-foreground",
+    "to": "var(--color-teal-700)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ".dark",
+    "prop": "--decorative-teal",
+    "to": "var(--color-teal-900)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ".dark",
+    "prop": "--decorative-teal-foreground",
+    "to": "var(--color-teal-300)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme inline",
+    "prop": "--color-decorative-teal",
+    "to": "var(--decorative-teal)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme inline",
+    "prop": "--color-decorative-teal-foreground",
+    "to": "var(--decorative-teal-foreground)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ":root",
+    "prop": "--decorative-blue",
+    "to": "var(--color-blue-100)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ":root",
+    "prop": "--decorative-blue-foreground",
+    "to": "var(--color-blue-700)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ".dark",
+    "prop": "--decorative-blue",
+    "to": "var(--color-blue-900)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ".dark",
+    "prop": "--decorative-blue-foreground",
+    "to": "var(--color-blue-300)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme inline",
+    "prop": "--color-decorative-blue",
+    "to": "var(--decorative-blue)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme inline",
+    "prop": "--color-decorative-blue-foreground",
+    "to": "var(--decorative-blue-foreground)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ":root",
+    "prop": "--decorative-violet",
+    "to": "var(--color-violet-100)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ":root",
+    "prop": "--decorative-violet-foreground",
+    "to": "var(--color-violet-700)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ".dark",
+    "prop": "--decorative-violet",
+    "to": "var(--color-violet-900)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ".dark",
+    "prop": "--decorative-violet-foreground",
+    "to": "var(--color-violet-300)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme inline",
+    "prop": "--color-decorative-violet",
+    "to": "var(--decorative-violet)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme inline",
+    "prop": "--color-decorative-violet-foreground",
+    "to": "var(--decorative-violet-foreground)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ":root",
+    "prop": "--decorative-pink",
+    "to": "var(--color-pink-100)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ":root",
+    "prop": "--decorative-pink-foreground",
+    "to": "var(--color-pink-700)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ".dark",
+    "prop": "--decorative-pink",
+    "to": "var(--color-pink-900)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": ".dark",
+    "prop": "--decorative-pink-foreground",
+    "to": "var(--color-pink-300)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme inline",
+    "prop": "--color-decorative-pink",
+    "to": "var(--decorative-pink)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
+  },
+  {
+    "file": "theme.css",
+    "selector": "@theme inline",
+    "prop": "--color-decorative-pink-foreground",
+    "to": "var(--decorative-pink-foreground)",
+    "reason": "Decorative palette (soft fill + solid text) for colored avatar initials. Approved by Kal (task wdp7exeb4d)."
   }
 ]
