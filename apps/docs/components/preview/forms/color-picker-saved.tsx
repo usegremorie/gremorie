@@ -1,7 +1,5 @@
 'use client';
 
-import * as React from 'react';
-
 import {
   ColorPicker,
   ColorPickerChannelInput,
@@ -10,6 +8,7 @@ import {
   ColorPickerSaveTrigger,
   ColorPickerSavedColors,
 } from '@gremorie/rx-forms';
+import * as React from 'react';
 
 export function ColorPickerSavedPreview() {
   const [saved, setSaved] = React.useState([

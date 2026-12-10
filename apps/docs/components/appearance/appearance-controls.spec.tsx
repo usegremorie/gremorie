@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
+import { TooltipProvider } from '@gremorie/rx-overlays';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { TooltipProvider } from '@gremorie/rx-overlays';
+import { AppearanceControls } from './appearance-controls';
 
 import { APPEARANCE_KEY } from '@/lib/appearance';
-import { AppearanceControls } from './appearance-controls';
 
 (
   globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }

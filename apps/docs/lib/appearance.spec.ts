@@ -1,10 +1,11 @@
-import { converter, wcagContrast } from 'culori';
-import { describe, expect, it } from 'vitest';
 import {
   formatColor,
   maxChroma,
   parseColor,
 } from '@gremorie/headless/color-picker';
+import { converter, wcagContrast } from 'culori';
+import { describe, expect, it } from 'vitest';
+
 import {
   ACCENTS,
   APPEARANCE_KEY,
@@ -172,7 +173,7 @@ describe('appearance state', () => {
   });
 
   // The pre-paint script is a string by design, evaluated as the browser does.
-  /* eslint-disable @typescript-eslint/no-implied-eval, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return */
+  /* eslint-disable @typescript-eslint/no-implied-eval, @typescript-eslint/no-unsafe-call */
   it('the pre-paint script applies a custom colour like applyAppearance', () => {
     const root = fakeRoot();
     new Function('localStorage', 'document', APPEARANCE_SCRIPT)(
@@ -195,7 +196,7 @@ describe('appearance state', () => {
     expect(root.vars.size).toBe(0);
   });
 
-  /* eslint-enable @typescript-eslint/no-implied-eval, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return */
+  /* eslint-enable @typescript-eslint/no-implied-eval, @typescript-eslint/no-unsafe-call */
   it('sets the three attributes, and none for the default', () => {
     const root = fakeRoot();
     applyAppearance(VIOLET, root);
