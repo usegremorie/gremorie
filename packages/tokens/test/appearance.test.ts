@@ -79,7 +79,7 @@ describe('appearance: accent', () => {
     );
   });
 
-  it('moves only primary and what follows it: 600 light, 500 dark', () => {
+  it('moves only primary and what follows it: 600 in both modes', () => {
     const light = block(ACCENTED);
     expect(decl(light, '--primary')).toBe('var(--seed-600)');
     for (const p of [
@@ -90,10 +90,8 @@ describe('appearance: accent', () => {
     ]) {
       expect(decl(light, p)).toBe('var(--primary)');
     }
-    expect(decl(block(ACCENTED_DARK), '--primary')).toBe('var(--seed-500)');
-    expect(css.indexOf(`\n${ACCENTED_DARK} {`)).toBeGreaterThan(
-      css.indexOf(`\n${ACCENTED} {`),
-    );
+    // One step for both modes, so there is no dark override.
+    expect(css.includes(`\n${ACCENTED_DARK} {`)).toBe(false);
   });
 
   it('picks black or white primary text, whichever contrasts more, every accent and mode', () => {
@@ -146,12 +144,12 @@ describe('appearance: translucency', () => {
     );
   });
 
-  it('immersive dark: white 5% card, menu on the 950 step at 70%', () => {
+  it('immersive dark: page and menu on the 950 step, white 5% card at 70%', () => {
     const body = block(IMMERSIVE_DARK);
     expect(decl(body, '--card')).toBe('var(--color-white-a5)');
     expect(decl(body, '--popover')).toBe('var(--seed-950)');
     expect(decl(body, '--surface-opacity')).toBe('70%');
-    expect(decl(body, '--background')).toBe('var(--seed-900)');
+    expect(decl(body, '--background')).toBe('var(--seed-950)');
     expect(decl(block(IMMERSIVE), '--background')).toBe('var(--seed-100)');
   });
 
@@ -159,6 +157,55 @@ describe('appearance: translucency', () => {
     const light = props(block(IMMERSIVE));
     const dark = props(block(IMMERSIVE_DARK));
     expect(light.filter((p) => !dark.includes(p))).toEqual([]);
+  });
+
+  it('immersive text is white or black with alpha, never an opaque grey', () => {
+    const expected = {
+      [IMMERSIVE]: ['black-a90', 'black-a80', 'black-a50'],
+      [IMMERSIVE_DARK]: ['white-a90', 'white-a80', 'white-a50'],
+    };
+    for (const [selector, [fg, secondary, muted]] of Object.entries(expected)) {
+      const body = block(selector);
+      expect(decl(body, '--foreground'), selector).toBe(`var(--color-${fg})`);
+      expect(decl(body, '--secondary-foreground'), selector).toBe(
+        `var(--color-${secondary})`,
+      );
+      expect(decl(body, '--muted-foreground'), selector).toBe(
+        `var(--color-${muted})`,
+      );
+    }
+  });
+
+  // Immersive muted sits at a50 so icons read quieter than labels. That is
+  // below 4.5:1 for small text, a decision taken on purpose; the floor kept
+  // here is 3:1, the non-text contrast for icons (WCAG 1.4.11).
+  it('immersive muted keeps 3:1 on the page and the card, every accent', () => {
+    const alpha = (name: string) => {
+      const [hue, step] = name.split('-') as [string, string];
+      return palette[hue]![step]!.$value;
+    };
+    const ref = (body: string, prop: string) =>
+      /var\(--color-([\w-]+)\)/.exec(decl(body, prop) ?? '')?.[1] ?? '';
+    for (const selector of [IMMERSIVE, IMMERSIVE_DARK]) {
+      const body = block(selector);
+      // The page step is read from the CSS, so the test follows the token.
+      const pages = [
+        /var\(--seed-(\d+)\)/.exec(decl(body, '--background') ?? '')![1]!,
+      ];
+      const muted = alpha(ref(body, '--muted-foreground'));
+      const card = alpha(ref(body, '--card'));
+      for (const a of ACCENTS) {
+        for (const step of pages) {
+          const page = palette[a]![step]!.$value;
+          const where = `${selector} ${a}-${step}`;
+          expect(contrastRatio(muted, page), where).toBeGreaterThanOrEqual(3);
+          expect(
+            contrastRatio(muted, card, page),
+            `${where} card`,
+          ).toBeGreaterThanOrEqual(3);
+        }
+      }
+    }
   });
 
   it('reduced transparency wins over immersive', () => {
@@ -201,6 +248,19 @@ describe('appearance: tonal', () => {
 });
 
 describe('appearance: primitives', () => {
+  it('keeps the black and white alpha scales symmetric, a3 to a90', () => {
+    const steps = (c: string) => Object.keys(palette[c]!).sort();
+    expect(steps('black')).toEqual(steps('white'));
+    for (const a of [3, 5, 8, 10, 12, 15, 20, 30, 40, 50, 60, 70, 80, 90]) {
+      expect(palette.black![`a${a}`]?.$value.alpha, `black-a${a}`).toBe(
+        a / 100,
+      );
+      expect(palette.white![`a${a}`]?.$value.alpha, `white-a${a}`).toBe(
+        a / 100,
+      );
+    }
+  });
+
   it('never redeclares a primitive inside an appearance rule', () => {
     const rules = [
       ...css.matchAll(
