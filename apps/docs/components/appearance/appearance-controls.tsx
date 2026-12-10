@@ -1,7 +1,7 @@
 'use client';
 
-import { cn } from '@gremorie/rx-core';
 import { parseColor } from '@gremorie/headless/color-picker';
+import { cn } from '@gremorie/rx-core';
 import {
   Button,
   ColorPicker,
@@ -19,6 +19,10 @@ import { BlendIcon, LayersIcon, MoonIcon, SunIcon } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
+import { copyFor } from './copy';
+import { ResponsiveMenu } from './responsive-menu';
+import { TranslucencyIllustration } from './translucency-illustration';
+
 import {
   ACCENTS,
   DEFAULT_APPEARANCE,
@@ -30,9 +34,6 @@ import {
   type Accent,
   type Appearance,
 } from '@/lib/appearance';
-import { copyFor } from './copy';
-import { ResponsiveMenu } from './responsive-menu';
-import { TranslucencyIllustration } from './translucency-illustration';
 
 /** Swatch fill: the accent's 500 primitive; neutral is half foreground, half page. */
 const swatch = (a: Accent) =>
