@@ -1,5 +1,26 @@
 # @gremorie/rx-forms
 
+## 0.13.0
+
+### Minor Changes
+
+- a08b32d: New Dropzone component in both editions: a drop target for files that also opens the native picker (click, Enter, Space), validates `accept`, `maxSize` and `maxFiles`, and reports accepted and rejected files. State in `data-drag-active`, `data-drag-reject`, `data-disabled` and `data-invalid`. React wraps `react-dropzone` (new dependency of `@gremorie/rx-forms`); Angular uses native drag and drop with the same rules and error codes, and `filesDropped` / `filesAccepted` / `filesRejected` outputs.
+- 34b3b1f: NumberField in both editions.
+
+  - New `NumberField` (rx-forms) and `gr-number-field` (ng-forms): a number input with step buttons, following the WAI-ARIA spinbutton pattern, with no browser spinner.
+  - Typed text (`,` or `.`) commits on Enter or blur, rounded to `step` and kept inside `min`/`max`; invalid text reverts and an empty field is `null`.
+  - Arrow keys step, PageUp/PageDown and Shift+Arrow take `largeStep`, Home/End go to the limits; the buttons stay out of the tab order and repeat while held.
+  - Angular: `[(value)]`, `formControl` and `ngModel`.
+  - New entry point `@gremorie/headless/number-field` with the shared parsing, clamping, stepping and keys.
+
+### Patch Changes
+
+- d401b45: Switch: every size follows one rule, track length = two thumbs plus a 2px gap on each side. The default track is 36px long instead of 44px (height stays 20px, thumb travels 16px); `sm` already matched (28 × 16px).
+- Updated dependencies [000c92e]
+- Updated dependencies [d6517f4]
+- Updated dependencies [34b3b1f]
+  - @gremorie/headless@0.13.0
+
 ## 0.12.0
 
 ### Minor Changes
