@@ -137,9 +137,15 @@ export interface ChannelLabels {
   saturation?: string;
   /** HSV parts: the area's y axis. */
   brightness?: string;
+  /** Channel fields: RGB channels and the hex field. */
+  red?: string;
+  green?: string;
+  blue?: string;
+  hex?: string;
 }
 
-const LABELS: Required<ChannelLabels> = {
+/** English names, used where a label is not given. */
+export const DEFAULT_CHANNEL_LABELS: Required<ChannelLabels> = {
   lightness: 'Lightness',
   chroma: 'Chroma',
   hue: 'Hue',
@@ -147,6 +153,10 @@ const LABELS: Required<ChannelLabels> = {
   degrees: 'degrees',
   saturation: 'Saturation',
   brightness: 'Brightness',
+  red: 'Red',
+  green: 'Green',
+  blue: 'Blue',
+  hex: 'Hex',
 };
 
 /** Readable value for `aria-valuetext`, e.g. "Hue 200 degrees". */
@@ -155,7 +165,7 @@ export function channelValueText(
   channel: ColorChannel,
   labels: ChannelLabels = {},
 ): string {
-  const words = { ...LABELS, ...labels };
+  const words = { ...DEFAULT_CHANNEL_LABELS, ...labels };
   const value = getChannelValue(color, channel);
   if (channel === 'hue')
     return `${words.hue} ${Math.round(value)} ${words.degrees}`;
