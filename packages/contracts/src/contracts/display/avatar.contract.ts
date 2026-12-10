@@ -15,9 +15,8 @@ export const avatar = defineContract({
     ├─ avatar-fallback (initials/icon while loading or on error)
     └─ avatar-badge (small status dot, bottom-right)
 
-    <avatar-group> (overlapping -space-x-2 row)
-    ├─ avatar ...
-    └─ avatar-group-count ("+N" overflow chip)`,
+    Grouping (AvatarGroup, AvatarGroupItem, AvatarGroupAction,
+    AvatarGroupCount) has its own contract: avatar-group.`,
   props: [
     {
       name: 'size',
@@ -38,6 +37,29 @@ export const avatar = defineContract({
       default: '',
       adapts: { rx: 'forwarded Radix Image prop' },
       desc: 'AvatarImage: alt text.',
+    },
+    {
+      name: 'color',
+      type: "'auto' | 'neutral' | 'red' | 'orange' | 'amber' | 'green' | 'teal' | 'blue' | 'violet' | 'pink'",
+      default: 'auto',
+      options: [
+        'auto',
+        'neutral',
+        'red',
+        'orange',
+        'amber',
+        'green',
+        'teal',
+        'blue',
+        'violet',
+        'pink',
+      ],
+      desc: 'AvatarFallback: auto picks a decorative hue from seed (soft fill, solid initials), so a person keeps one color everywhere; a hue fixes it; neutral is the gray fallback.',
+    },
+    {
+      name: 'seed',
+      type: 'string',
+      desc: "AvatarFallback: a stable id for the person (like the user id) for auto color, so the color survives a name change. Defaults to the fallback's text, which suits prototypes; initials collide.",
     },
     {
       name: 'className',
@@ -62,8 +84,9 @@ export const avatar = defineContract({
     ],
     rules: [
       'AvatarFallback renders while the image loads and stays if it errors or src is missing.',
-      'size on the root propagates to AvatarBadge / AvatarGroupCount via data-size.',
-      'AvatarGroup wraps the avatars; AvatarGroupCount is the trailing "+N" chip.',
+      'Initials are colored by default: pass seed (a stable id, like the user id) so the same person gets the same hue in every group and list, even after a name change; use color="neutral" for the gray fallback.',
+      'size on the root propagates to AvatarImage, AvatarFallback and AvatarBadge via data-size; in a group, AvatarGroupAction and AvatarGroupCount follow the size of the avatars.',
+      'To stack people, use AvatarGroup (see the avatar-group contract).',
     ],
     example:
       '<avatar size="lg"><avatar-image src="/me.png" alt="Me" /><avatar-fallback>CN</avatar-fallback></avatar>',
