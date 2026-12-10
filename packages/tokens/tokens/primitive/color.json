@@ -161,12 +161,44 @@
           "alpha": 0.4
         }
       },
+      "a50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0, 0, 0],
+          "alpha": 0.5
+        }
+      },
       "a60": {
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
           "components": [0, 0, 0],
           "alpha": 0.6
+        }
+      },
+      "a70": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0, 0, 0],
+          "alpha": 0.7
+        }
+      },
+      "a80": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0, 0, 0],
+          "alpha": 0.8
+        }
+      },
+      "a90": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0, 0, 0],
+          "alpha": 0.9
         }
       }
     },
@@ -244,12 +276,44 @@
           "alpha": 0.4
         }
       },
+      "a50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [1, 0, 0],
+          "alpha": 0.5
+        }
+      },
       "a60": {
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
           "components": [1, 0, 0],
           "alpha": 0.6
+        }
+      },
+      "a70": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [1, 0, 0],
+          "alpha": 0.7
+        }
+      },
+      "a80": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [1, 0, 0],
+          "alpha": 0.8
+        }
+      },
+      "a90": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [1, 0, 0],
+          "alpha": 0.9
         }
       }
     },
