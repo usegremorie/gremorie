@@ -1,6 +1,6 @@
 {
   "name": "@gremorie/ng-display",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Display primitives for Angular - Card and Badge. Companion to Spartan-ng (fills the gap for Card and Badge). Part of Gremorie.",
   "license": "MIT",
   "repository": {
@@ -33,7 +33,7 @@
     "@gremorie/ng-forms": ">=0.5.1"
   },
   "dependencies": {
-    "@gremorie/headless": "^0.11.0",
+    "@gremorie/headless": "^0.12.0",
     "uqr": "^0.1.3"
   },
   "sideEffects": false,
