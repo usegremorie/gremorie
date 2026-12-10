@@ -1,5 +1,27 @@
 # @gremorie/react
 
+## 0.13.0
+
+### Patch Changes
+
+- Updated dependencies [000c92e]
+- Updated dependencies [d6517f4]
+- Updated dependencies [7c53599]
+- Updated dependencies [2675bc5]
+- Updated dependencies [a08b32d]
+- Updated dependencies [34b3b1f]
+- Updated dependencies [2a7f81c]
+- Updated dependencies [d401b45]
+  - @gremorie/rx-display@0.13.0
+  - @gremorie/rx-data@0.13.0
+  - @gremorie/rx-ai@0.13.0
+  - @gremorie/rx-forms@0.13.0
+  - @gremorie/rx-core@0.13.0
+  - @gremorie/rx-overlays@0.13.0
+  - @gremorie/rx-feedback@0.13.0
+  - @gremorie/rx-containers@0.13.0
+  - @gremorie/rx-navigation@0.13.0
+
 ## 0.12.0
 
 ### Patch Changes
