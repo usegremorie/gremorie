@@ -638,7 +638,6 @@
   --chart-cat-4: var(--color-cyan-600);
   --chart-cat-5: var(--color-pink-600);
 
-
   /* Same poles; the pivot darkens so it still reads as the middle rather
      than as the brightest thing on the chart. */
   --chart-div-1: var(--color-blue-300);
