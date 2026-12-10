@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import { buildQrMatrix } from './qr-code.logic';
 
 const URL_VALUE = 'https://pocketbook.example/link/K7Q2-M9XD';
