@@ -1,6 +1,6 @@
 {
   "name": "@gremorie/rx-display",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "React display primitives for Gremorie - Accordion, Avatar, Badge, Card, Carousel, Collapsible, Separator, Table.",
   "license": "MIT",
   "repository": {
@@ -41,7 +41,7 @@
     "react": "^18 || ^19"
   },
   "dependencies": {
-    "@gremorie/headless": "^0.11.0",
+    "@gremorie/headless": "^0.12.0",
     "class-variance-authority": "^0.7.1",
     "embla-carousel-react": "^8.6.0",
     "lucide-react": "^0.547.0",
