@@ -137,7 +137,7 @@ The fallback content (typically initials). Wraps Radix `Avatar.Fallback`.
 | Prop      | Type                           | Default  | Description                                                                                                                                                      |
 | --------- | ------------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `color`   | `"auto" \| "neutral" \| <hue>` | `"auto"` | `auto` picks a decorative hue from `seed`. A hue (`red`, `orange`, `amber`, `green`, `teal`, `blue`, `violet`, `pink`) fixes it. `neutral` is the gray fallback. |
-| `seed`    | `string`                       | -        | What identifies the person, usually the name. Defaults to the text shown.                                                                                        |
+| `seed`    | `string`                       | -        | A stable id for the person, like the user id, so the color survives a name change. Defaults to the text shown.                                                   |
 | `delayMs` | `number`                       | -        | Delays the fallback render to avoid a flash while the image loads.                                                                                               |
 
 ### `<AvatarBadge>`
@@ -215,12 +215,12 @@ When the image source is missing or fails to load, `AvatarFallback` renders auto
   <AvatarColoredInitialsPreview />
 </ComponentPreview>
 
-Initials are colored by default: a soft fill with solid initials, from the `decorative-*` token pairs. The hue comes from `seed`, so the same person keeps the same color alone, in a group and in a list. Pass the person's name as `seed` when the fallback shows initials, because initials collide ("Ana Lima" and "Andre Leal" are both "AL"). Set `color` to a hue to fix it, or to `neutral` for the gray fallback. A photo, when it loads, covers the color.
+Initials are colored by default: a soft fill with solid initials, from the `decorative-*` token pairs. The hue comes from `seed`, so the same person keeps the same color alone, in a group and in a list. Pass something that never changes, like the user's id: a name can change, and the color would change with it. Without `seed` the hue comes from the text shown, which is fine for prototypes, but initials collide ("Ana Lima" and "Andre Leal" are both "AL"). Set `color` to a hue to fix it, or to `neutral` for the gray fallback. A photo, when it loads, covers the color.
 
 ```tsx
 <Avatar>
   <AvatarImage src={person.photo} alt={person.name} />
-  <AvatarFallback seed={person.name}>{person.initials}</AvatarFallback>
+  <AvatarFallback seed={person.id}>{person.initials}</AvatarFallback>
 </Avatar>
 ```
 
