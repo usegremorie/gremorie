@@ -1,5 +1,34 @@
 # @gremorie/tokens
 
+## 0.13.0
+
+### Minor Changes
+
+- 000c92e: Colored avatar initials in both editions.
+
+  - `AvatarFallback` / `gr-avatar-fallback` color the initials by default: a soft fill with solid initials. New `color` prop (`auto` by default, one of eight hues, or `neutral` for the previous gray) and `seed`, the text that picks the hue (defaults to the fallback's text; pass the person's name). The same person keeps the same color everywhere. `data-color` exposes the resolved hue.
+  - New semantic tokens: eight decorative pairs, `--decorative-{red,orange,amber,green,teal,blue,violet,pink}` (soft fill) and `--decorative-*-foreground` (solid text), with Tailwind utilities (`bg-decorative-blue`, `text-decorative-blue-foreground`). Light uses steps 100 / 700, dark 900 / 300; every pair clears 4.5:1.
+  - New entry point `@gremorie/headless/avatar-color`: the palette and the stable hue for a name (FNV-1a).
+  - Angular: `gr-avatar-fallback` gains a `class` input, like React `className`.
+
+- d6517f4: Interactive AvatarGroup in both editions.
+
+  - `AvatarGroup` lifts the hovered, focused or open member in front of the group (`animated`, on by default; no scaling with reduced motion) and renders `role="group"`.
+  - New `AvatarGroupItem`: a focusable member (button, link with `href`, or `asChild`) to use as a hover card trigger.
+  - New `AvatarGroupAction`: the trailing button. `overflow="auto"` shows the number (circle up to 99, then a pill, compact from 1000), `cap` shows `99+`, `icon` shows an ellipsis; children replace the content. It is a real button, so it opens any overlay composed around it (popover with a searchable list, hover card, dropdown, drawer).
+  - `AvatarGroupCount` takes the same `count`, `overflow`, `cap` and `locale`, for a group that is one trigger (the mobile bottom sheet pattern).
+  - Angular: the parts sit on native elements (`button[gr-avatar-group-item]`, `a[gr-avatar-group-item]`, `button[gr-avatar-group-action]`). New `grHoverCardTriggerFor` and `grPopoverTrigger` directives in ng-overlays make any element the trigger, and `BrnHoverCardContent`, `BrnPopoverContent` and `BrnDrawerContent` are re-exported, so nothing is imported from the engine.
+  - New motion tokens: `--duration-fast`, `--duration-normal` and `--ease-standard`.
+  - New entry point `@gremorie/headless/avatar-group` with the shared overflow rule and accessible name.
+
+### Patch Changes
+
+- 7c53599: Chart decisions.
+
+  - The tooltip `dashed` indicator is a 3px left border (`border-l-3`) in both editions: at 1px or 2px it read as a solid line.
+  - The sequential palette is one scale for both themes: `--chart-seq-1` to `--chart-seq-5` are blue 100/300/500/700/900, and a bigger value is always darker. The dark override is gone.
+  - Angular line and area charts key their points by index, not label: repeated x labels (J, F, M, A, M, J...) keep one point each, as in React. The label is only the tick text.
+
 ## 0.12.0
 
 ### Minor Changes
