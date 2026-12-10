@@ -137,7 +137,7 @@ O conteúdo de fallback (tipicamente iniciais). Envolve o `Avatar.Fallback` do R
 | Prop      | Type                           | Default  | Description                                                                                                                                                                   |
 | --------- | ------------------------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `color`   | `"auto" \| "neutral" \| <hue>` | `"auto"` | `auto` escolhe uma cor decorativa a partir do `seed`. Uma cor (`red`, `orange`, `amber`, `green`, `teal`, `blue`, `violet`, `pink`) fixa o tom. `neutral` é o fallback cinza. |
-| `seed`    | `string`                       | -        | O que identifica a pessoa, normalmente o nome. Por padrão usa o texto mostrado.                                                                                               |
+| `seed`    | `string`                       | -        | Um id estável da pessoa, como o id do usuário, para a cor sobreviver a uma troca de nome. Por padrão usa o texto mostrado.                                                    |
 | `delayMs` | `number`                       | -        | Atrasa a renderização do fallback para evitar um flash enquanto a imagem carrega.                                                                                             |
 
 ### `<AvatarBadge>`
@@ -215,12 +215,12 @@ Quando a fonte da imagem está ausente ou falha ao carregar, o `AvatarFallback` 
   <AvatarColoredInitialsPreview />
 </ComponentPreview>
 
-As iniciais são coloridas por padrão: fundo suave e iniciais sólidas, dos pares de tokens `decorative-*`. A cor vem do `seed`, então a mesma pessoa mantém a mesma cor sozinha, num grupo e numa lista. Passe o nome da pessoa em `seed` quando o fallback mostra iniciais, porque iniciais se repetem ("Ana Lima" e "André Leal" são os dois "AL"). Use `color` com uma cor para fixar o tom, ou `neutral` para o fallback cinza. A foto, quando carrega, cobre a cor.
+As iniciais são coloridas por padrão: fundo suave e iniciais sólidas, dos pares de tokens `decorative-*`. A cor vem do `seed`, então a mesma pessoa mantém a mesma cor sozinha, num grupo e numa lista. Passe algo que nunca muda, como o id do usuário: o nome pode mudar, e a cor mudaria junto. Sem `seed` a cor vem do texto mostrado, o que serve para protótipos, mas iniciais se repetem ("Ana Lima" e "André Leal" são os dois "AL"). Use `color` com uma cor para fixar o tom, ou `neutral` para o fallback cinza. A foto, quando carrega, cobre a cor.
 
 ```tsx
 <Avatar>
   <AvatarImage src={person.photo} alt={person.name} />
-  <AvatarFallback seed={person.name}>{person.initials}</AvatarFallback>
+  <AvatarFallback seed={person.id}>{person.initials}</AvatarFallback>
 </Avatar>
 ```
 
