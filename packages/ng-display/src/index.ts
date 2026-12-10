@@ -35,9 +35,13 @@ export {
 export {
   Avatar,
   AvatarBadge,
+  type AvatarColor,
   AvatarFallback,
   AvatarGroup,
+  AvatarGroupAction,
   AvatarGroupCount,
+  AvatarGroupItem,
+  type AvatarGroupOverflow,
   AvatarImage,
   AvatarService,
   type AvatarSize,
@@ -59,6 +63,14 @@ export {
   type FeaturedIconSize,
   type FeaturedIconTheme,
 } from './lib/featured-icon';
+
+// QrCode
+export {
+  QrCode,
+  qrCodeVariants,
+  type QrCodeEcc,
+  type QrCodeSize,
+} from './lib/qr-code';
 
 // Item
 export {

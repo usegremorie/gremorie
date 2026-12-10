@@ -48,6 +48,23 @@
       calc(l + var(--hover-shift)) c h / calc(alpha * var(--hover-opacity))
   );
   --color-ring: var(--ring);
+  /* Decorative pairs: soft fill + solid text (avatar initials, tags). */
+  --color-decorative-red: var(--decorative-red);
+  --color-decorative-red-foreground: var(--decorative-red-foreground);
+  --color-decorative-orange: var(--decorative-orange);
+  --color-decorative-orange-foreground: var(--decorative-orange-foreground);
+  --color-decorative-amber: var(--decorative-amber);
+  --color-decorative-amber-foreground: var(--decorative-amber-foreground);
+  --color-decorative-green: var(--decorative-green);
+  --color-decorative-green-foreground: var(--decorative-green-foreground);
+  --color-decorative-teal: var(--decorative-teal);
+  --color-decorative-teal-foreground: var(--decorative-teal-foreground);
+  --color-decorative-blue: var(--decorative-blue);
+  --color-decorative-blue-foreground: var(--decorative-blue-foreground);
+  --color-decorative-violet: var(--decorative-violet);
+  --color-decorative-violet-foreground: var(--decorative-violet-foreground);
+  --color-decorative-pink: var(--decorative-pink);
+  --color-decorative-pink-foreground: var(--decorative-pink-foreground);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);

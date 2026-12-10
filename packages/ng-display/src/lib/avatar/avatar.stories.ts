@@ -97,16 +97,75 @@ export const WithBadge: Story = {
   }),
 };
 
+const PEOPLE = [
+  'Ana Souza',
+  'Bruno Lima',
+  'Carla Dias',
+  'Diego Rocha',
+  'Elisa Prado',
+  'Felipe Moura',
+];
+const initialsOf = (name: string) =>
+  name
+    .split(' ')
+    .map((part) => part[0])
+    .join('');
+const fallback = (name: string) =>
+  `<gr-avatar><gr-avatar-fallback seed="${name}">${initialsOf(name)}</gr-avatar-fallback></gr-avatar>`;
+
 /** A stacked group with an overflow count. */
 export const Group: Story = {
   render: () => ({
     template: `
       <gr-avatar-group>
-        <gr-avatar><gr-avatar-fallback>AB</gr-avatar-fallback></gr-avatar>
-        <gr-avatar><gr-avatar-fallback>CD</gr-avatar-fallback></gr-avatar>
-        <gr-avatar><gr-avatar-fallback>EF</gr-avatar-fallback></gr-avatar>
+        ${PEOPLE.slice(0, 3).map(fallback).join('')}
         <gr-avatar-group-count>+5</gr-avatar-group-count>
       </gr-avatar-group>
+    `,
+  }),
+};
+
+/**
+ * Colored initials (default): the hue comes from `seed`. In an app pass the
+ * user id, so the color survives a name change; here the name stands in for it,
+ * so the same person has the same color alone and in a group.
+ */
+export const ColoredInitials: Story = {
+  render: () => ({
+    template: `
+      <div class="flex flex-col gap-4">
+        <div class="flex gap-2">${PEOPLE.map(fallback).join('')}</div>
+        <gr-avatar-group>
+          ${PEOPLE.slice(0, 4).map(fallback).join('')}
+          <gr-avatar-group-count>+2</gr-avatar-group-count>
+        </gr-avatar-group>
+      </div>
+    `,
+  }),
+};
+
+/** Every `color`: the eight decorative hues, then `neutral`. */
+export const Palette: Story = {
+  render: () => ({
+    template: `
+      <div class="flex flex-wrap gap-2">
+        ${[
+          'red',
+          'orange',
+          'amber',
+          'green',
+          'teal',
+          'blue',
+          'violet',
+          'pink',
+          'neutral',
+        ]
+          .map(
+            (color) =>
+              `<gr-avatar size="lg"><gr-avatar-fallback color="${color}" title="${color}">${color.slice(0, 2).toUpperCase()}</gr-avatar-fallback></gr-avatar>`,
+          )
+          .join('')}
+      </div>
     `,
   }),
 };
