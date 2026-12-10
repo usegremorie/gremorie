@@ -220,10 +220,11 @@ export class AvatarFallback {
   protected readonly computedClass = computed(() =>
     cn(
       'flex size-full items-center justify-center rounded-full text-sm group-data-[size=sm]/avatar:text-xs',
-      // In a group the next face covers 10px of the right edge. At the default
-      // size the initials would reach under it: smaller, and centered in
-      // the part that stays visible. lg already fits; sm is text-xs anyway.
+      // In a group the next face covers the right edge (10px at the default
+      // size, 6px at sm). The initials center in the part that stays
+      // visible; at the default size they also drop to text-xs. lg fits.
       'in-data-[slot=avatar-group]:group-data-[size=default]/avatar:pe-1.5 in-data-[slot=avatar-group]:group-data-[size=default]/avatar:text-xs',
+      'in-data-[slot=avatar-group]:group-data-[size=sm]/avatar:pe-1.5',
       FALLBACK_COLOR_CLASS[this.resolved()],
       this.class(),
     ),
@@ -292,6 +293,8 @@ const groupClass = cn(
   // Every direct child overlaps (wrapped avatars, links and triggers too);
   // members inside `display: contents` roots carry their own `-me-2`.
   '*:-me-2',
+  // sm overlaps by 4px: 8px would hide a third of a 24px face.
+  'has-data-[size=sm]:pe-1 has-data-[size=sm]:*:-me-1',
   // Bare avatars: ring and lift themselves (they open nothing).
   '*:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background',
   '*:data-[slot=avatar]:transition-transform *:data-[slot=avatar]:duration-(--duration-normal) *:data-[slot=avatar]:ease-(--ease-standard)',
@@ -301,7 +304,7 @@ const groupClass = cn(
 
 /** Item and action: a static, focusable box whose inner element lifts. */
 const memberClass = cn(
-  'relative -me-2 flex shrink-0 rounded-full outline-none',
+  'relative -me-2 flex shrink-0 rounded-full outline-none group-has-data-[size=sm]/avatar-group:-me-1',
   // Focus: the ring is drawn on the lifted child, so the background ring and
   // the neighbours can never cover it; raising on focus is stacking, not
   // motion, so it does not depend on `animated`.
@@ -325,6 +328,17 @@ const chipClass = cn(
   'group-has-data-[size=sm]/avatar-group:h-6 group-has-data-[size=sm]/avatar-group:min-w-6 group-has-data-[size=sm]/avatar-group:text-xs',
   '[&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3',
 );
+
+/**
+ * The action reads as a secondary button: the same fill, text, hover and open
+ * state. The count opens nothing, so it keeps the muted chip.
+ */
+const actionClass = cn(
+  memberClass,
+  'hover:*:bg-secondary-hover aria-expanded:*:bg-secondary-hover',
+  '*:transition-[transform,translate,scale,background-color]',
+);
+const actionChipClass = cn(chipClass, 'bg-secondary text-secondary-foreground');
 
 /**
  * AvatarGroup - an overlapping row of people. Mirrors React `AvatarGroup`.
@@ -457,7 +471,7 @@ export class AvatarGroupAction extends AvatarGroupOverflowBase {
   });
   /** Present only while the default content renders (nothing projected). */
   private readonly fallback = viewChild<ElementRef>('fallback');
-  protected readonly chipClass = chipClass;
+  protected readonly chipClass = actionChipClass;
   protected readonly shape = computed(() =>
     this.fallback() ? this.view().shape : 'circle',
   );
@@ -465,7 +479,7 @@ export class AvatarGroupAction extends AvatarGroupOverflowBase {
     () => this.ariaLabel() ?? overflowAriaLabel(this.count(), this.view()),
   );
   protected readonly mergedClass = computed(() =>
-    cn(memberClass, this.class()),
+    cn(actionClass, this.class()),
   );
 }
 
@@ -514,7 +528,7 @@ export class AvatarGroupCount extends AvatarGroupOverflowBase {
   readonly class = input<string>();
   protected readonly mergedClass = computed(() =>
     cn(
-      'relative -me-2 shrink-0 ring-2 ring-background',
+      'relative -me-2 shrink-0 ring-2 ring-background group-has-data-[size=sm]/avatar-group:-me-1',
       chipClass,
       this.class(),
     ),

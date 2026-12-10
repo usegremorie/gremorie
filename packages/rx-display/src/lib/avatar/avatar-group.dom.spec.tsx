@@ -299,3 +299,31 @@ describe('AvatarGroupCount', () => {
     expect(q('[data-slot="avatar-group-count"]').textContent).toBe('+3');
   });
 });
+
+describe('secondary action, muted count', () => {
+  it('the action chip is a secondary button: fill, text, hover and open', () => {
+    render(<AvatarGroupAction count={8} />);
+    const action = q('[data-slot="avatar-group-action"]');
+    const chip = classes(action.firstElementChild!);
+    expect(chip).toContain('bg-secondary');
+    expect(chip).toContain('text-secondary-foreground');
+    expect(chip).not.toContain('bg-muted');
+    // On the button, so hover works without the lift (animated={false}).
+    expect(classes(action)).toContain('hover:*:bg-secondary-hover');
+    expect(classes(action)).toContain('aria-expanded:*:bg-secondary-hover');
+  });
+
+  it('the count opens nothing and keeps the muted chip', () => {
+    render(<AvatarGroupCount count={8} />);
+    const cls = classes(q('[data-slot="avatar-group-count"]'));
+    expect(cls).toContain('bg-muted');
+    expect(cls.some((c) => c.includes('secondary'))).toBe(false);
+  });
+
+  it('sm overlaps by 4px instead of 8px', () => {
+    render(<AvatarGroup />);
+    expect(classes(q('[data-slot="avatar-group"]'))).toContain(
+      'has-data-[size=sm]:*:-me-1',
+    );
+  });
+});

@@ -317,3 +317,32 @@ describe('gr-avatar-group-count', () => {
     ).toBe('+3');
   });
 });
+
+describe('secondary action, muted count', () => {
+  it('the action chip is a secondary button: fill, text, hover and open', () => {
+    const el = (mount(ActionHost).nativeElement as HTMLElement).querySelector(
+      '[data-slot="avatar-group-action"]',
+    )!;
+    const chip = classes(el.firstElementChild!);
+    expect(chip).toContain('bg-secondary');
+    expect(chip).toContain('text-secondary-foreground');
+    expect(chip).not.toContain('bg-muted');
+    // On the button, so hover works without the lift ([animated]="false").
+    expect(classes(el)).toContain('hover:*:bg-secondary-hover');
+    expect(classes(el)).toContain('aria-expanded:*:bg-secondary-hover');
+  });
+
+  it('the count opens nothing and keeps the muted chip', () => {
+    const el = mount(CountHost).nativeElement as HTMLElement;
+    const cls = classes(el.querySelector('[data-testid="counted"]')!);
+    expect(cls).toContain('bg-muted');
+    expect(cls.some((c) => c.includes('secondary'))).toBe(false);
+  });
+
+  it('sm overlaps by 4px instead of 8px', () => {
+    const el = mount(GroupHost).nativeElement as HTMLElement;
+    expect(classes(el.querySelector('[data-slot="avatar-group"]')!)).toContain(
+      'has-data-[size=sm]:*:-me-1',
+    );
+  });
+});
