@@ -126,7 +126,8 @@ export const Group: Story = {
 };
 
 /**
- * Colored initials (default): the hue comes from `seed`, the person's name,
+ * Colored initials (default): the hue comes from `seed`. In an app pass the
+ * user id, so the color survives a name change; here the name stands in for it,
  * so the same person has the same color alone and in a group.
  */
 export const ColoredInitials: Story = {
