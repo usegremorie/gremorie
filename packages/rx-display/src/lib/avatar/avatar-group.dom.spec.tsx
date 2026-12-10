@@ -327,3 +327,23 @@ describe('secondary action, muted count', () => {
     );
   });
 });
+
+describe('the group does not restyle its avatars', () => {
+  it('a fallback in the group carries no group-only rule: initials stay centered at their size', () => {
+    render(
+      <AvatarGroup aria-label="Speakers">
+        <Avatar>
+          <AvatarFallback>KA</AvatarFallback>
+        </Avatar>
+        <Avatar size="sm">
+          <AvatarFallback>EY</AvatarFallback>
+        </Avatar>
+      </AvatarGroup>,
+    );
+    const fallbacks = host.querySelectorAll('[data-slot="avatar-fallback"]');
+    expect(fallbacks).toHaveLength(2);
+    for (const el of fallbacks) {
+      expect(el.className).not.toContain('avatar-group');
+    }
+  });
+});
