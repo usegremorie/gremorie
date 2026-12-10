@@ -1,6 +1,13 @@
 {
   "title": "Text",
   "icon": "TextCursorInput",
-  "description": "Text entry - input, input group, OTP, textarea, and label.",
-  "pages": ["input", "input-group", "input-otp", "textarea", "label"]
+  "description": "Text entry - input, input group, number field, OTP, textarea, and label.",
+  "pages": [
+    "input",
+    "input-group",
+    "number-field",
+    "input-otp",
+    "textarea",
+    "label"
+  ]
 }

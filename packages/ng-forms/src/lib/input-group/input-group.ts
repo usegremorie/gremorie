@@ -67,7 +67,7 @@ export class InputGroup {
 
   protected readonly computedClass = computed(() =>
     cn(
-      'group/input-group border-input bg-field shadow-xs relative flex w-full items-center rounded-md border outline-none transition-[color,box-shadow]',
+      'group/input-group border-input bg-field shadow-xs relative flex w-full items-center rounded-sm border outline-none transition-[color,box-shadow]',
       'h-9 has-[>textarea]:h-auto has-[>gr-input-group-textarea]:h-auto',
       'has-[>[data-align=inline-start]]:[&>input]:pl-2',
       'has-[>[data-align=inline-end]]:[&>input]:pr-2',
