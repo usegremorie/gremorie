@@ -822,6 +822,23 @@ export const ITEMS: ItemConfig[] = [
     registryDependencies: ['ng-utils'],
   },
   {
+    name: 'ng-number-field',
+    framework: 'ng',
+    title: 'Number Field (Angular)',
+    description:
+      'Number input with step buttons (WAI-ARIA spinbutton): no browser spinner, typed text committed on Enter or blur, rounded to step and kept inside min/max, arrow / page / Home / End keys, hold-to-repeat buttons. Works with [(value)], formControl and ngModel. Logic shared with React through @gremorie/headless/number-field. Mirrors React NumberField from @gremorie/rx-forms.',
+    categories: ['forms'],
+    packageRoot: 'packages/ng-forms',
+    sourceFiles: [
+      'src/lib/number-field/number-field.ts',
+      'src/lib/number-field/index.ts',
+    ],
+    targetPrefix: 'src/app/gremorie/number-field',
+    srcStrip: 'src/lib/number-field/',
+    dependencies: ['@angular/core', '@angular/forms', '@gremorie/headless'],
+    registryDependencies: ['ng-utils', 'ng-input-group'],
+  },
+  {
     name: 'ng-input-otp',
     framework: 'ng',
     title: 'Input OTP (Angular)',
@@ -1744,6 +1761,20 @@ export const ITEMS: ItemConfig[] = [
     srcStrip: 'src/lib/input-group/',
     dependencies: ['class-variance-authority'],
     registryDependencies: ['rx-utils', 'rx-button', 'rx-input', 'rx-textarea'],
+  },
+  {
+    name: 'rx-number-field',
+    framework: 'rx',
+    title: 'Number Field (React)',
+    description:
+      'Number input with step buttons (WAI-ARIA spinbutton): no browser spinner, typed text committed on Enter or blur, rounded to step and kept inside min/max, arrow / page / Home / End keys, hold-to-repeat buttons. Logic shared with Angular through @gremorie/headless/number-field.',
+    categories: ['forms'],
+    packageRoot: 'packages/rx-forms',
+    sourceFiles: ['src/lib/number-field/number-field.tsx'],
+    targetPrefix: 'src/components/gremorie/forms/number-field',
+    srcStrip: 'src/lib/number-field/',
+    dependencies: ['@gremorie/headless', 'lucide-react'],
+    registryDependencies: ['rx-utils', 'rx-input-group'],
   },
   {
     name: 'rx-dropdown-menu',
