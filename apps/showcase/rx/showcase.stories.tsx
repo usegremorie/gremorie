@@ -9,6 +9,7 @@ import { ContributionHistory } from './cards/contribution-history';
 import { PayoutThreshold } from './cards/payout-threshold';
 import { ReceivingMethod } from './cards/receiving-method';
 import { MonthlySpending } from './cards/monthly-spending';
+import { TeamTasks } from './cards/team-tasks';
 import { Masonry } from './masonry';
 
 /**
@@ -31,7 +32,10 @@ export const All: StoryObj = {
           <ContributionHistory key="contribution-history" />,
           <MonthlySpending key="monthly-spending" />,
         ],
-        [<PayoutThreshold key="payout-threshold" />],
+        [
+          <PayoutThreshold key="payout-threshold" />,
+          <TeamTasks key="team-tasks" />,
+        ],
         [<Assistant key="assistant" initialView="empty" />],
         [<AccountAccess key="account-access" />],
         [<ReceivingMethod key="receiving-method" />],

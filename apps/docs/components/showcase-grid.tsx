@@ -7,6 +7,7 @@ import { ContributionHistory } from '../../showcase/rx/cards/contribution-histor
 import { MonthlySpending } from '../../showcase/rx/cards/monthly-spending';
 import { PayoutThreshold } from '../../showcase/rx/cards/payout-threshold';
 import { ReceivingMethod } from '../../showcase/rx/cards/receiving-method';
+import { TeamTasks } from '../../showcase/rx/cards/team-tasks';
 
 import { Assistant } from '@/components/preview/blocks/assistant';
 
@@ -20,6 +21,7 @@ export function ShowcaseGrid() {
   const cards = [
     <ContributionHistory key="contribution-history" />,
     <PayoutThreshold key="payout-threshold" />,
+    <TeamTasks key="team-tasks" />,
     <MonthlySpending key="monthly-spending" />,
     <Assistant key="assistant" initialView="empty" />,
     <AccountAccess key="account-access" />,
