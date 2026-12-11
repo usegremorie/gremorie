@@ -1,5 +1,12 @@
 # @gremorie/rx-display
 
+## 0.13.1
+
+### Patch Changes
+
+- 3dad00b: Avatar: initials stay centered at their normal size inside an AvatarGroup. The group no longer restyles the avatars it holds; the next face simply covers the edge of the previous one.
+  - @gremorie/headless@0.13.1
+
 ## 0.13.0
 
 ### Minor Changes
