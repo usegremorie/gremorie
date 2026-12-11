@@ -126,11 +126,6 @@ function AvatarFallback({
       data-color={resolved}
       className={cn(
         'flex size-full items-center justify-center rounded-full text-sm group-data-[size=sm]/avatar:text-xs',
-        // In a group the next face covers the right edge (10px at the default
-        // size, 6px at sm). The initials center in the part that stays
-        // visible; at the default size they also drop to text-xs. lg fits.
-        'in-data-[slot=avatar-group]:group-data-[size=default]/avatar:pe-1.5 in-data-[slot=avatar-group]:group-data-[size=default]/avatar:text-xs',
-        'in-data-[slot=avatar-group]:group-data-[size=sm]/avatar:pe-1.5',
         fallbackColorClass[resolved],
         className,
       )}
