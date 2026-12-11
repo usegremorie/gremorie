@@ -346,3 +346,16 @@ describe('secondary action, muted count', () => {
     );
   });
 });
+
+describe('the group does not restyle its avatars', () => {
+  it('a fallback in the group carries no group-only rule: initials stay centered at their size', () => {
+    const fixture = mount(GroupHost);
+    const fallbacks = (fixture.nativeElement as HTMLElement).querySelectorAll(
+      '[data-slot="avatar-fallback"]',
+    );
+    expect(fallbacks.length).toBeGreaterThan(0);
+    for (const el of Array.from(fallbacks)) {
+      expect(el.className).not.toContain('avatar-group');
+    }
+  });
+});
