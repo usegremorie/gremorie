@@ -1,6 +1,6 @@
 {
   "name": "@gremorie/rx-forms",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "description": "React form primitives for Gremorie - Button, Input, InputGroup, Label, Select, Textarea, ButtonGroup, Calendar, Checkbox, Form, InputOTP, RadioGroup, Slider, ColorPicker, Switch, Toggle, ToggleGroup.",
   "license": "MIT",
   "repository": {
@@ -52,7 +52,7 @@
     "react": "^18 || ^19"
   },
   "dependencies": {
-    "@gremorie/headless": "^0.13.0",
+    "@gremorie/headless": "^0.13.1",
     "class-variance-authority": "^0.7.1",
     "input-otp": "^1.4.2",
     "lucide-react": "^0.547.0",

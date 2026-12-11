@@ -1,6 +1,6 @@
 {
   "name": "@gremorie/rx-data",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "description": "React data viz primitives for Gremorie - recharts-based charts (area, line, bar, scatter, pie, radar, radial) on the chart primitive.",
   "license": "MIT",
   "repository": {
