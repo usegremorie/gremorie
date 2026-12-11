@@ -1,5 +1,11 @@
 # gremorie
 
+## 0.13.1
+
+### Patch Changes
+
+- @gremorie/cli@0.13.1
+
 ## 0.13.0
 
 ### Patch Changes
