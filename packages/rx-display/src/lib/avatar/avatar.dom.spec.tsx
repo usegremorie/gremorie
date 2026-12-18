@@ -129,6 +129,18 @@ describe('AvatarFallback color', () => {
     expect(fallbacks()[0].dataset.color).toBe('neutral');
   });
 
+  it('an icon next to the letters with no seed stays neutral', () => {
+    render(
+      <Avatar>
+        <AvatarFallback>
+          <svg aria-hidden="true" />
+          AB
+        </AvatarFallback>
+      </Avatar>,
+    );
+    expect(fallbacks()[0].dataset.color).toBe('neutral');
+  });
+
   it('className still wins over the color classes', () => {
     render(
       <Avatar>
