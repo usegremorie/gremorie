@@ -142,6 +142,9 @@ class ImageClassHost {}
     <gr-avatar id="icon">
       <gr-avatar-fallback><svg aria-hidden="true"></svg></gr-avatar-fallback>
     </gr-avatar>
+    <gr-avatar id="icon-text">
+      <gr-avatar-fallback><svg aria-hidden="true"></svg>AB</gr-avatar-fallback>
+    </gr-avatar>
     <gr-avatar id="classed">
       <gr-avatar-fallback seed="Maya Chen" class="bg-primary"
         >MC</gr-avatar-fallback
@@ -200,6 +203,13 @@ describe('AvatarFallback color', () => {
   it('an icon fallback with no seed stays neutral', async () => {
     const fixture = await render();
     expect(span(fixture.nativeElement, 'icon').dataset['color']).toBe(
+      'neutral',
+    );
+  });
+
+  it('an icon next to the letters with no seed stays neutral, like React', async () => {
+    const fixture = await render();
+    expect(span(fixture.nativeElement, 'icon-text').dataset['color']).toBe(
       'neutral',
     );
   });
