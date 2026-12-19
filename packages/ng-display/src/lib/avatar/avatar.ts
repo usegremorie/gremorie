@@ -210,7 +210,9 @@ export class AvatarFallback {
   readonly class = input<string>();
 
   /** The projected text (the content is not an input), kept current by a
-   *  MutationObserver rather than a read after every render of the app. */
+   *  MutationObserver rather than a read after every render of the app.
+   *  Only plain text counts: with an element inside (an icon next to the
+   *  letters) it stays empty, like React, so the fallback is neutral. */
   private readonly text = signal('');
 
   protected readonly resolved = computed(() =>
@@ -228,7 +230,11 @@ export class AvatarFallback {
   constructor() {
     afterNextRender(() => {
       const el = this.host.nativeElement;
-      const read = () => this.text.set(el.textContent?.trim() ?? '');
+      const read = () => {
+        const slot = el.querySelector('[data-slot="avatar-fallback"]');
+        const plain = slot !== null && slot.children.length === 0;
+        this.text.set(plain ? (slot.textContent?.trim() ?? '') : '');
+      };
       read();
       const observer = new MutationObserver(read);
       observer.observe(el, {
