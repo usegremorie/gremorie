@@ -11,6 +11,8 @@ import { input } from './input.contract';
 import { inputGroup } from './input-group.contract';
 import { inputOtp } from './input-otp.contract';
 import { numberField } from './number-field.contract';
+import { question } from './question.contract';
+import { questionFlow } from './question-flow.contract';
 import { label } from './label.contract';
 import { radioGroup } from './radio-group.contract';
 import { select } from './select.contract';
@@ -36,6 +38,8 @@ export const FORMS_CONTRACTS = [
   buttonGroup,
   inputOtp,
   numberField,
+  question,
+  questionFlow,
   inputGroup,
   calendar,
   datePicker,
