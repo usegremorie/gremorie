@@ -871,6 +871,34 @@ export const ITEMS: ItemConfig[] = [
     registryDependencies: ['ng-utils', 'ng-input-group'],
   },
   {
+    name: 'ng-question',
+    framework: 'ng',
+    title: 'Question (Angular)',
+    description:
+      'A question with options, a recommended pick, letter shortcuts and a free-text "Other" answer, for a model asking the person (human in the loop) and for surveys. Single choice on the brain radio group, multiple choice on gr-checkbox with min/max, submitOnSelect, receipt. gr-question-flow runs several steps one at a time with branching and progress, survey style. Logic shared with React through @gremorie/headless/question. Mirrors React Question and QuestionFlow from @gremorie/rx-forms.',
+    categories: ['forms'],
+    packageRoot: 'packages/ng-forms',
+    sourceFiles: [
+      'src/lib/question/question.ts',
+      'src/lib/question/question-flow.ts',
+      'src/lib/question/index.ts',
+    ],
+    targetPrefix: 'src/app/gremorie/question',
+    srcStrip: 'src/lib/question/',
+    dependencies: [
+      '@angular/core',
+      '@angular/common',
+      '@gremorie/headless',
+      '@spartan-ng/brain',
+    ],
+    registryDependencies: [
+      'ng-utils',
+      'ng-button',
+      'ng-checkbox',
+      'ng-radio-group',
+    ],
+  },
+  {
     name: 'ng-input-otp',
     framework: 'ng',
     title: 'Input OTP (Angular)',
@@ -1807,6 +1835,28 @@ export const ITEMS: ItemConfig[] = [
     srcStrip: 'src/lib/number-field/',
     dependencies: ['@gremorie/headless', 'lucide-react'],
     registryDependencies: ['rx-utils', 'rx-input-group'],
+  },
+  {
+    name: 'rx-question',
+    framework: 'rx',
+    title: 'Question (React)',
+    description:
+      'A question with options, a recommended pick, letter shortcuts and a free-text "Other" answer, for a model asking the person (human in the loop) and for surveys. Single choice on RadioGroup, multiple choice on Checkbox with min/max, submitOnSelect, receipt. QuestionFlow runs several steps one at a time with branching and progress, survey style. Logic shared with Angular through @gremorie/headless/question.',
+    categories: ['forms'],
+    packageRoot: 'packages/rx-forms',
+    sourceFiles: [
+      'src/lib/question/question.tsx',
+      'src/lib/question/question-flow.tsx',
+    ],
+    targetPrefix: 'src/components/gremorie/forms/question',
+    srcStrip: 'src/lib/question/',
+    dependencies: ['@gremorie/headless', 'lucide-react'],
+    registryDependencies: [
+      'rx-utils',
+      'rx-button',
+      'rx-checkbox',
+      'rx-radio-group',
+    ],
   },
   {
     name: 'rx-dropdown-menu',

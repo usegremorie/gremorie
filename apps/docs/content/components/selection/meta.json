@@ -1,13 +1,15 @@
 {
   "title": "Selection",
   "icon": "ListChecks",
-  "description": "Choice controls - checkbox, radio group, select, switch, slider, color picker.",
+  "description": "Choice controls - checkbox, radio group, select, switch, slider, color picker, question.",
   "pages": [
     "checkbox",
     "radio-group",
     "select",
     "switch",
     "slider",
-    "color-picker"
+    "color-picker",
+    "question",
+    "question-flow"
   ]
 }

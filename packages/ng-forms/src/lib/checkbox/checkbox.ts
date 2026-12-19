@@ -75,6 +75,8 @@ export type CheckedState = boolean | 'indeterminate';
       [disabled]="disabled()"
       [required]="required()"
       [aria-label]="ariaLabel() || null"
+      [aria-labelledby]="ariaLabelledby() || null"
+      [aria-describedby]="ariaDescribedby() || null"
       [forceInvalid]="ariaInvalid()"
     >
       @if (showIndicator()) {
@@ -122,6 +124,10 @@ export class Checkbox {
   readonly name = input<string>('');
   /** Accessible label when no visible label exists. Mirrors React `aria-label`. */
   readonly ariaLabel = input<string>('');
+  /** Id of the element that names the control. Mirrors React `aria-labelledby`. */
+  readonly ariaLabelledby = input<string>('');
+  /** Id of the element that describes the control. Mirrors React `aria-describedby`. */
+  readonly ariaDescribedby = input<string>('');
   /** Switches to destructive error styling. Mirrors React `aria-invalid`. */
   readonly ariaInvalid = input<boolean>(false);
   /** Extra classes merged via `cn`. Mirrors React `className`. */
