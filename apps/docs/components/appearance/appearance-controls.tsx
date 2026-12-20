@@ -12,15 +12,40 @@ import {
   ColorPickerFormatSelect,
   ColorPickerSaveTrigger,
   ColorPickerSavedColors,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Switch,
   type ColorPickerValueChangeDetails,
 } from '@gremorie/rx-forms';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@gremorie/rx-overlays';
-import { BlendIcon, LayersIcon, MoonIcon, SunIcon } from 'lucide-react';
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerTitle,
+  DrawerTrigger,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@gremorie/rx-overlays';
+import {
+  BlendIcon,
+  ChevronsUpDownIcon,
+  RotateCcwIcon,
+  SunMoonIcon,
+  SwatchBookIcon,
+  XIcon,
+} from 'lucide-react';
 import { useTheme } from 'next-themes';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
 import { copyFor } from './copy';
-import { ResponsiveMenu } from './responsive-menu';
 import { TranslucencyIllustration } from './translucency-illustration';
 
 import {
@@ -34,6 +59,11 @@ import {
   type Accent,
   type Appearance,
 } from '@/lib/appearance';
+
+const THEMES = ['light', 'dark', 'system'] as const;
+type ThemeChoice = (typeof THEMES)[number];
+const isThemeChoice = (v: unknown): v is ThemeChoice =>
+  THEMES.includes(v as ThemeChoice);
 
 /** Swatch fill: the accent's 500 primitive; neutral is half foreground, half page. */
 const swatch = (a: Accent) =>
@@ -55,46 +85,30 @@ function primitiveColor(a: Accent): string {
   return parseColor(value) ? value : fallback;
 }
 
-function IconButton({
-  label,
-  pressed,
-  onClick,
-  children,
-}: {
-  label: string;
-  pressed?: boolean;
-  onClick: () => void;
-  children: ReactNode;
-}) {
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <Button
-          aria-label={label}
-          aria-pressed={pressed}
-          className="aria-pressed:bg-accent"
-          onClick={onClick}
-          size="icon-sm"
-          variant="ghost"
-        >
-          {children}
-        </Button>
-      </TooltipTrigger>
-      <TooltipContent>{label}</TooltipContent>
-    </Tooltip>
-  );
-}
+/** One setting row under the translucency cards: icon, name, value. */
+const PILL =
+  'flex h-11 w-full min-w-0 items-center gap-2.5 rounded-xl bg-muted px-3 text-left text-sm transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring has-disabled:hover:bg-muted';
 
 /**
- * The site's appearance controls: accent colour, translucency, tonal and
- * light/dark, as icon buttons with tooltips. Menus open as popovers on desktop
- * and as bottom drawers on a phone. Must sit inside a TooltipProvider.
+ * The site's appearance controls. One button in the top bar opens a panel
+ * docked at the bottom of the page, on desktop and on a phone alike:
+ *
+ *   panel (non-modal bottom drawer: the page stays visible and live above it)
+ *   ├─ translucency   three cards with a scene each (solid · subtle · immersive)
+ *   ├─ settings       pills: colour (picker in a popover) · tonal · mode
+ *   └─ reset          back to the defaults, keeping the saved colours
+ *
+ * The page is not dimmed and a click on it does not close the panel, so the
+ * visitor can scroll and look while choosing. The top-bar button, the close
+ * button, Escape and a drag down close it. Must sit inside a TooltipProvider.
  */
 export function AppearanceControls({ lang }: { lang: string }) {
   const t = copyFor(lang);
-  const { resolvedTheme, setTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const [state, setState] = useState<Appearance>(DEFAULT_APPEARANCE);
   const [mounted, setMounted] = useState(false);
+  const [open, setOpen] = useState(false);
+  const tonalId = useId();
 
   // The pre-paint script already applied the saved choice to <html>. After
   // hydration the controls read it back and apply it again, in case React
@@ -136,147 +150,294 @@ export function AppearanceControls({ lang }: { lang: string }) {
     update({ accent: 'custom', seed }, save);
   };
 
-  // The server cannot know the theme: the first render is always the light
-  // one, so the markup hydrates; the real theme shows once mounted.
-  const dark = mounted && resolvedTheme === 'dark';
-  const themeLabel = dark ? t.themeLight : t.themeDark;
+  // The server cannot know the theme: the first render shows no mode, so the
+  // markup hydrates; the real one shows once mounted.
+  const themeChoice: ThemeChoice | undefined =
+    mounted && isThemeChoice(theme) ? theme : undefined;
+
+  const neutral = state.accent === 'neutral';
+  const colorName =
+    state.accent === 'custom' ? t.custom : t.colors[state.accent];
+  const colorFill =
+    state.accent === 'custom' ? state.seed : swatch(state.accent);
+  const isDefault =
+    state.accent === DEFAULT_APPEARANCE.accent &&
+    state.translucency === DEFAULT_APPEARANCE.translucency &&
+    !state.tonal &&
+    (themeChoice === undefined || themeChoice === 'system');
+
+  const reset = () => {
+    // Saved colours are the visitor's own palette: a reset keeps them.
+    update({ ...DEFAULT_APPEARANCE, saved: stateRef.current.saved });
+    setTheme('system');
+  };
 
   return (
-    <div className="flex items-center gap-0.5" data-slot="appearance-controls">
-      <ResponsiveMenu
-        description={t.accentHint}
-        icon={
-          <span
-            aria-hidden="true"
-            className="size-3.5 rounded-full ring-1 ring-border"
-            style={{
-              background:
-                state.accent === 'custom' ? state.seed : swatch(state.accent),
-            }}
-          />
-        }
-        label={t.accent}
-        popoverClassName="w-100"
-        title={t.accent}
+    <Drawer modal={false} onOpenChange={setOpen} open={open}>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <DrawerTrigger asChild>
+            <Button
+              aria-label={t.appearance}
+              data-slot="appearance-trigger"
+              size="icon-sm"
+              variant="ghost"
+            >
+              <SwatchBookIcon aria-hidden="true" />
+            </Button>
+          </DrawerTrigger>
+        </TooltipTrigger>
+        <TooltipContent>{t.appearance}</TooltipContent>
+      </Tooltip>
+
+      <DrawerContent
+        className="bg-popover-surface text-popover-foreground shadow-lg data-[vaul-drawer-direction=bottom]:rounded-t-2xl"
+        data-slot="appearance-panel"
       >
-        <ColorPicker
-          inline
-          space="oklch"
-          value={pickerValue}
-          defaultFormat="hex"
-          onValueChange={(d) => pick(d, false)}
-          onValueChangeEnd={(d) => pick(d, true)}
-          savedColors={state.saved}
-          onSavedColorsChange={(saved) => update({ saved })}
-          channelLabels={t.channels}
-        >
-          {/* Every part but the colour map: the accent keeps its lightness,
-              so hue and intensity are the two choices left. */}
-          <ColorPickerContent className="w-full">
-            <div className="flex items-center gap-3">
-              <ColorPickerEyeDropperTrigger
-                aria-label={t.eyeDropper}
-                className="-ml-2"
-                variant="ghost"
-              />
-              <div className="grid flex-1 gap-3">
-                <ColorPickerChannelSlider aria-label={t.hue} channel="hue" />
-                <ColorPickerChannelSlider
-                  aria-label={t.chroma}
-                  channel="chroma"
-                />
-              </div>
-            </div>
-            <div className="flex gap-2">
-              <ColorPickerFormatSelect aria-label={t.format} />
-              <ColorPickerChannelFields alpha={false} />
-            </div>
-            {/* DS colours, saved colours and the save button flow as one row. */}
+        <DrawerTitle className="sr-only">{t.appearance}</DrawerTitle>
+        <DrawerDescription className="sr-only">
+          {t.appearanceHint}
+        </DrawerDescription>
+        <DrawerClose asChild>
+          <Button
+            aria-label={t.close}
+            className="absolute top-3 right-3"
+            size="icon-sm"
+            variant="ghost"
+          >
+            <XIcon aria-hidden="true" />
+          </Button>
+        </DrawerClose>
+
+        <div className="mx-auto grid w-full max-w-4xl gap-5 px-4 pt-5 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:px-6">
+          {/* Translucency: the main choice, as cards with a scene each. */}
+          <div className="grid gap-2">
             <div
-              className="flex flex-wrap gap-2"
-              data-slot="appearance-swatches"
+              aria-label={t.translucency}
+              className="grid grid-cols-3 gap-2 sm:mx-auto sm:flex sm:gap-4"
+              data-slot="appearance-translucency"
+              role="radiogroup"
             >
-              <div aria-label={t.accent} className="contents" role="radiogroup">
-                {ACCENTS.map((a) => (
-                  <button
-                    aria-checked={state.accent === a}
-                    aria-label={t.colors[a]}
-                    className="size-7 rounded-full ring-1 ring-border ring-inset outline-offset-2 transition-[outline-color] focus-visible:outline-2 focus-visible:outline-ring aria-checked:outline-2 aria-checked:outline-foreground"
-                    key={a}
-                    onClick={() => update({ accent: a, seed: '' })}
-                    role="radio"
-                    style={{ background: swatch(a) }}
-                    title={t.colors[a]}
-                    type="button"
-                  />
-                ))}
-              </div>
-              <ColorPickerSavedColors
-                aria-label={t.savedColors}
-                className="contents"
-              >
-                <ColorPickerSaveTrigger aria-label={t.saveColor} />
-              </ColorPickerSavedColors>
+              {TRANSLUCENCIES.map((mode) => (
+                <button
+                  aria-checked={state.translucency === mode}
+                  className="group/mode grid justify-items-center gap-1.5 rounded-xl p-1 outline-none"
+                  key={mode}
+                  onClick={() => update({ translucency: mode })}
+                  role="radio"
+                  type="button"
+                >
+                  <span className="block w-full rounded-[0.6rem] outline-offset-2 transition-[outline-color] group-focus-visible/mode:outline-2 group-focus-visible/mode:outline-ring group-aria-checked/mode:outline-2 group-aria-checked/mode:outline-foreground sm:w-32">
+                    <TranslucencyIllustration
+                      className="aspect-[88/60] h-auto w-full"
+                      mode={mode}
+                    />
+                  </span>
+                  <span className="text-muted-foreground text-xs transition-colors group-hover/mode:text-foreground group-aria-checked/mode:font-medium group-aria-checked/mode:text-foreground">
+                    {t.modes[mode].name}
+                  </span>
+                </button>
+              ))}
             </div>
-          </ColorPickerContent>
-        </ColorPicker>
-      </ResponsiveMenu>
-
-      <ResponsiveMenu
-        description={t.translucencyHint}
-        icon={<LayersIcon aria-hidden="true" />}
-        label={t.translucency}
-        popoverClassName="w-100"
-        title={t.translucency}
-      >
-        <div
-          aria-label={t.translucency}
-          className="grid gap-0.5"
-          role="radiogroup"
-        >
-          {TRANSLUCENCIES.map((mode) => (
-            <button
-              aria-checked={state.translucency === mode}
-              className={cn(
-                'grid grid-cols-[auto_1fr] items-center gap-3 rounded-lg p-2 text-left transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring aria-checked:bg-accent',
-              )}
-              key={mode}
-              onClick={() => update({ translucency: mode })}
-              role="radio"
-              type="button"
+            <p
+              aria-live="polite"
+              className="text-balance text-center text-muted-foreground text-xs"
             >
-              <TranslucencyIllustration mode={mode} />
-              <span>
-                <span className="block font-medium text-sm">
-                  {t.modes[mode].name}
+              {t.modes[state.translucency].hint}
+            </p>
+          </div>
+
+          {/* Settings: colour, tonal and mode, one pill each. */}
+          <div
+            className="grid gap-2 sm:grid-cols-3"
+            data-slot="appearance-settings"
+          >
+            <Popover>
+              <PopoverTrigger asChild>
+                <button className={PILL} type="button">
+                  <span
+                    aria-hidden="true"
+                    className="size-4 shrink-0 rounded-full ring-1 ring-border"
+                    style={{ background: colorFill }}
+                  />
+                  <span className="font-medium">{t.color}</span>
+                  <span className="ml-auto truncate text-muted-foreground">
+                    {colorName}
+                  </span>
+                  <ChevronsUpDownIcon
+                    aria-hidden="true"
+                    className="size-4 shrink-0 text-muted-foreground"
+                  />
+                </button>
+              </PopoverTrigger>
+              <PopoverContent
+                align="start"
+                className="w-[min(25rem,calc(100vw-2rem))] p-3"
+                side="top"
+              >
+                <p className="font-medium text-sm">{t.accent}</p>
+                <p className="mb-3 text-muted-foreground text-xs">
+                  {t.accentHint}
+                </p>
+                <ColorPicker
+                  inline
+                  space="oklch"
+                  value={pickerValue}
+                  defaultFormat="hex"
+                  onValueChange={(d) => pick(d, false)}
+                  onValueChangeEnd={(d) => pick(d, true)}
+                  savedColors={state.saved}
+                  onSavedColorsChange={(saved) => update({ saved })}
+                  channelLabels={t.channels}
+                >
+                  {/* Every part but the colour map: the accent keeps its
+                      lightness, so hue and intensity are the two choices left.
+                      The DS colours come first, the most common pick. */}
+                  <ColorPickerContent className="w-full">
+                    <div
+                      className="flex flex-wrap gap-2"
+                      data-slot="appearance-swatches"
+                    >
+                      <div
+                        aria-label={t.accent}
+                        className="contents"
+                        role="radiogroup"
+                      >
+                        {ACCENTS.map((a) => (
+                          <button
+                            aria-checked={state.accent === a}
+                            aria-label={t.colors[a]}
+                            className="size-7 rounded-full ring-1 ring-border ring-inset outline-offset-2 transition-[outline-color] focus-visible:outline-2 focus-visible:outline-ring aria-checked:outline-2 aria-checked:outline-foreground"
+                            key={a}
+                            onClick={() => update({ accent: a, seed: '' })}
+                            role="radio"
+                            style={{ background: swatch(a) }}
+                            title={t.colors[a]}
+                            type="button"
+                          />
+                        ))}
+                      </div>
+                      <ColorPickerSavedColors
+                        aria-label={t.savedColors}
+                        className="contents"
+                      >
+                        <ColorPickerSaveTrigger aria-label={t.saveColor} />
+                      </ColorPickerSavedColors>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <ColorPickerEyeDropperTrigger
+                        aria-label={t.eyeDropper}
+                        className="-ml-2"
+                        variant="ghost"
+                      />
+                      <div className="grid flex-1 gap-3">
+                        <ColorPickerChannelSlider
+                          aria-label={t.hue}
+                          channel="hue"
+                        />
+                        <ColorPickerChannelSlider
+                          aria-label={t.chroma}
+                          channel="chroma"
+                        />
+                      </div>
+                    </div>
+                    <div className="flex gap-2">
+                      <ColorPickerFormatSelect aria-label={t.format} />
+                      <ColorPickerChannelFields alpha={false} />
+                    </div>
+                  </ColorPickerContent>
+                </ColorPicker>
+              </PopoverContent>
+            </Popover>
+
+            {/* Tonal only tints the grays toward a colour: with the neutral
+                accent there is none, so the switch is off and says why. */}
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <label
+                  className={cn(
+                    PILL,
+                    'cursor-pointer has-disabled:cursor-default',
+                  )}
+                  htmlFor={tonalId}
+                >
+                  <BlendIcon
+                    aria-hidden="true"
+                    className="size-4 shrink-0 text-muted-foreground"
+                  />
+                  <span className="font-medium">{t.tonal}</span>
+                  <span className="sr-only" id={`${tonalId}-hint`}>
+                    {neutral ? `${t.tonalNeedsColor}. ` : ''}
+                    {t.tonalHint}
+                  </span>
+                  {neutral && (
+                    <span
+                      aria-hidden="true"
+                      className="ml-auto truncate text-muted-foreground"
+                    >
+                      {t.tonalNeedsColor}
+                    </span>
+                  )}
+                  <Switch
+                    aria-describedby={`${tonalId}-hint`}
+                    checked={state.tonal && !neutral}
+                    className={neutral ? undefined : 'ml-auto'}
+                    disabled={neutral}
+                    id={tonalId}
+                    onCheckedChange={(tonal) => update({ tonal })}
+                  />
+                </label>
+              </TooltipTrigger>
+              <TooltipContent>{t.tonalHint}</TooltipContent>
+            </Tooltip>
+
+            <Select
+              onValueChange={(v) => isThemeChoice(v) && setTheme(v)}
+              value={themeChoice ?? ''}
+            >
+              <SelectTrigger
+                aria-label={t.mode}
+                className={cn(
+                  PILL,
+                  'border-0 bg-muted hover:bg-accent data-[size=default]:h-11 [&>svg:last-child]:hidden',
+                )}
+              >
+                <SunMoonIcon
+                  aria-hidden="true"
+                  className="text-muted-foreground"
+                />
+                <span className="font-medium">{t.mode}</span>
+                <span className="ml-auto truncate text-muted-foreground">
+                  <SelectValue />
                 </span>
-                <span className="block text-muted-foreground text-xs">
-                  {t.modes[mode].hint}
-                </span>
-              </span>
-            </button>
-          ))}
+                <ChevronsUpDownIcon
+                  aria-hidden="true"
+                  className="text-muted-foreground"
+                />
+              </SelectTrigger>
+              <SelectContent position="popper" side="top">
+                {THEMES.map((v) => (
+                  <SelectItem key={v} value={v}>
+                    {t.themes[v]}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="flex justify-center">
+            <Button
+              disabled={isDefault}
+              onClick={reset}
+              size="sm"
+              variant="ghost"
+            >
+              <RotateCcwIcon aria-hidden="true" />
+              {t.reset}
+            </Button>
+          </div>
         </div>
-      </ResponsiveMenu>
-
-      <IconButton
-        label={state.tonal ? t.tonalOn : t.tonal}
-        onClick={() => update({ tonal: !state.tonal })}
-        pressed={state.tonal}
-      >
-        <BlendIcon aria-hidden="true" />
-      </IconButton>
-
-      <IconButton
-        label={themeLabel}
-        onClick={() => setTheme(dark ? 'light' : 'dark')}
-      >
-        {dark ? (
-          <SunIcon aria-hidden="true" />
-        ) : (
-          <MoonIcon aria-hidden="true" />
-        )}
-      </IconButton>
-    </div>
+      </DrawerContent>
+    </Drawer>
   );
 }
