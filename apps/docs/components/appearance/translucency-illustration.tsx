@@ -1,3 +1,5 @@
+import { cn } from '@gremorie/rx-core';
+
 import type { Translucency } from '@/lib/appearance';
 
 /**
@@ -7,7 +9,13 @@ import type { Translucency } from '@/lib/appearance';
  * takes the colour and the card and the menu turn to glass.
  * Only tokens: it follows light, dark and the accent colour.
  */
-export function TranslucencyIllustration({ mode }: { mode: Translucency }) {
+export function TranslucencyIllustration({
+  mode,
+  className,
+}: {
+  mode: Translucency;
+  className?: string;
+}) {
   const id = `ill-${mode}`;
   const immersive = mode === 'immersive';
   const seed = 'var(--seed, var(--muted-foreground))';
@@ -64,7 +72,10 @@ export function TranslucencyIllustration({ mode }: { mode: Translucency }) {
   return (
     <svg
       aria-hidden="true"
-      className="h-15 w-22 shrink-0 rounded-lg ring-1 ring-border"
+      className={cn(
+        'shrink-0 rounded-lg ring-1 ring-border',
+        className ?? 'h-15 w-22',
+      )}
       viewBox="0 0 88 60"
     >
       <defs>
