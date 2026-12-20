@@ -40,6 +40,9 @@ describe('AppearanceControls', () => {
       document.documentElement.removeAttribute(a);
     }
     document.documentElement.style.removeProperty('--seed');
+    // jsdom has no pointer capture; vaul calls it on a press in the drawer.
+    Element.prototype.setPointerCapture = () => undefined;
+    Element.prototype.releasePointerCapture = () => undefined;
     // jsdom has no canvas.
     HTMLCanvasElement.prototype.getContext = () => null;
     host = document.createElement('div');
@@ -107,6 +110,22 @@ describe('AppearanceControls', () => {
       expect(document.querySelector('[data-slot="drawer-overlay"]')).toBeNull();
       act(() => button('Close')!.click());
     }
+  });
+
+  it('closes on a click outside the panel, not on one inside it', () => {
+    render();
+    openPanel();
+    const panel = () =>
+      document.querySelector('[data-slot="appearance-panel"]');
+    const click = (el: Element) =>
+      act(() => {
+        el.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }));
+        el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      });
+    click(translucencyRadios()[0]!);
+    expect(panel()).not.toBeNull();
+    click(host);
+    expect(panel()).toBeNull();
   });
 
   it('shows the translucency options as cards with a scene each', () => {
