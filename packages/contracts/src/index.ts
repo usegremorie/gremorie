@@ -16,6 +16,7 @@ import { UTILITIES_CONTRACTS } from './contracts/utilities';
 export * from './types';
 export * from './generators/props-table';
 export * from './generators/workbench';
+export * from './generators/usage';
 export { chartArtifact };
 export * from './contracts/data/charts.contract';
 
