@@ -140,7 +140,7 @@ export type FeaturedIconColor = NonNullable<
   host: {
     'data-slot': 'featured-icon',
     '[attr.data-color]': 'color()',
-    '[attr.data-theme]': 'theme()',
+    '[attr.data-variant]': 'theme()',
     '[class]': 'mergedClass()',
   },
 })
