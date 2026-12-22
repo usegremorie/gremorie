@@ -33,9 +33,7 @@ export function GET() {
   lines.push(
     '     //    (app/layout.tsx or src/main.tsx). It ships tokens + all',
   );
-  lines.push(
-    '     //    component styles — no Tailwind/@theme/@source needed.',
-  );
+  lines.push('     //    component styles; the components need no Tailwind.');
   lines.push('     import "@gremorie/react/styles.css";');
   lines.push(
     '     // 2. Import components (Next.js App Router: file needs "use client").',
@@ -43,6 +41,14 @@ export function GET() {
   lines.push(
     '     import { Button, Card, CardHeader, CardTitle, Message } from "@gremorie/react";',
   );
+  lines.push('     ```');
+  lines.push(
+    '     Writing your own Tailwind classes (`md:hidden`, `lg:grid-cols-3`)? `styles.css` has only the classes the components use, so yours would do nothing. Install Tailwind v4 and `@gremorie/tokens`, and use this in your global stylesheet INSTEAD of `styles.css`:',
+  );
+  lines.push('     ```css');
+  lines.push("     @import 'tailwindcss';");
+  lines.push("     @import '@gremorie/tokens/theme.css';");
+  lines.push("     @source '../node_modules/@gremorie';");
   lines.push('     ```');
   lines.push('   - Angular, complete edition: `npm i @gremorie/angular`');
   lines.push('     ```ts');

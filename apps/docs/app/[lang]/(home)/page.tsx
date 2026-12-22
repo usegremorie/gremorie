@@ -10,6 +10,7 @@ import { FinalCta } from '@/components/landing/final-cta';
 import { Footer } from '@/components/landing/footer';
 import { Hero } from '@/components/landing/hero';
 import { ProofStrip } from '@/components/landing/proof-strip';
+import { PrototypeSection } from '@/components/landing/prototype-section';
 // Hidden, not deleted: see the render list below.
 // import { ThemePlayground } from '@/components/landing/theme-playground';
 import { i18n } from '@/lib/i18n';
@@ -32,11 +33,12 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '@/lib/site';
  *   4. Parity proof (React | Angular tabs over the same Button)
  *   5. Features grid (own the code, parity, tokens, AI-native)
  *   6. Components showcase (8 categories with counts)
- *   7. Blocks gallery (5 production blocks) - currently hidden
- *   8. Artifacts spotlight (real ChartArtifact + its code)
- *   9. Theme playground (token sliders) - currently hidden
- *  10. Final CTA
- *  11. Footer (3 columns: brand / resources / community + legal)
+ *   7. Prototype (designer steps + the starting prompt)
+ *   8. Blocks gallery (5 production blocks) - currently hidden
+ *   9. Artifacts spotlight (real ChartArtifact + its code)
+ *  10. Theme playground (token sliders) - currently hidden
+ *  11. Final CTA
+ *  12. Footer (3 columns: brand / resources / community + legal)
  */
 export const metadata: Metadata = {
   title: SITE_TITLE,
@@ -71,6 +73,7 @@ export default async function LandingPage({
         <ProofStrip />
         <FeaturesGrid />
         <ComponentsShowcase lang={lang} />
+        <PrototypeSection lang={lang} />
         {/* Blocks gallery: hidden on Kal's call, 2026-09-22. The section and
             its component are untouched - uncomment this line and the import
             above to bring it back. */}
