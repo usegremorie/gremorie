@@ -137,7 +137,7 @@ export const Workbench: Story = {
   }),
 };
 
-/** Labels in Portuguese, as the Centelha panel uses it. */
+/** Labels in Portuguese. */
 export const Localized: Story = {
   args: {
     words: WORDS,
