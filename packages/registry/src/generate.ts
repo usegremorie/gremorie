@@ -5,7 +5,7 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, posix } from 'node:path';
 
 import kleur from 'kleur';
 
@@ -69,9 +69,11 @@ export async function generate(
   console.log(kleur.green('+'), kleur.dim('schema/registry-item.json'));
 
   // 2. Per-item JSONs.
+  const built = ITEMS.map((item) => ({ item, json: buildItem(cwd, item) }));
+  assertRelativeImportsResolve(built.map(({ json }) => json));
+
   const indexEntries: RegistryIndexEntry[] = [];
-  for (const item of ITEMS) {
-    const json = buildItem(cwd, item);
+  for (const { item, json } of built) {
     const target = join(outDir, item.framework, `${item.name}.json`);
     writeFile(target, JSON.stringify(json, null, 2));
     console.log(
@@ -207,6 +209,63 @@ function withDetectedGremorieDeps(
     if (!merged.includes(pkg)) merged.push(pkg);
   }
   return merged;
+}
+
+const RELATIVE_IMPORT_RE =
+  /\b(?:from|import)\s*\(?\s*['"](\.{1,2}\/[^'"]+)['"]/g;
+
+/**
+ * An item is copied into the consumer project together with its
+ * registryDependencies and nothing else, so every relative import must land on
+ * a file in that set. Fails the generate step otherwise: the consumer would get
+ * code that does not compile.
+ */
+export function assertRelativeImportsResolve(items: RegistryItem[]): void {
+  const byName = new Map(items.map((item) => [item.name, item]));
+  const problems: string[] = [];
+
+  for (const item of items) {
+    const installed = new Set<string>();
+    const visited = new Set<string>();
+    const queue = [item.name];
+    while (queue.length > 0) {
+      const name = queue.pop() as string;
+      if (visited.has(name)) continue;
+      visited.add(name);
+      const current = byName.get(name);
+      if (!current) {
+        problems.push(`${item.name}: unknown registry dependency "${name}"`);
+        continue;
+      }
+      for (const file of current.files) installed.add(file.target ?? file.path);
+      queue.push(...current.registryDependencies);
+    }
+
+    for (const file of item.files) {
+      if (file.type === 'registry:style') continue;
+      const target = file.target ?? file.path;
+      for (const match of file.content.matchAll(RELATIVE_IMPORT_RE)) {
+        const base = posix.join(posix.dirname(target), match[1]);
+        const candidates = [
+          base,
+          `${base}.ts`,
+          `${base}.tsx`,
+          `${base}/index.ts`,
+          `${base}/index.tsx`,
+          base.replace(/\.js$/, '.ts'),
+        ];
+        if (!candidates.some((path) => installed.has(path))) {
+          problems.push(`${item.name}: ${target} imports "${match[1]}"`);
+        }
+      }
+    }
+  }
+
+  if (problems.length > 0) {
+    throw new Error(
+      `Registry items with imports that would not resolve once installed:\n  ${problems.join('\n  ')}`,
+    );
+  }
 }
 
 function inferFileType(path: string): RegistryFileType {

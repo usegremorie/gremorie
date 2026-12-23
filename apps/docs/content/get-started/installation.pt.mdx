@@ -67,8 +67,8 @@ export class Example {}
 As duas edições lidam com estilização de forma diferente no caminho npm:
 
 - **React** entrega uma stylesheet **pré-compilada** com os design tokens _e_
-  os estilos de cada componente em um único arquivo. Importe uma vez e você **não** precisa
-  de Tailwind, de um import `@theme`, nem de qualquer config `@source`.
+  os estilos de cada componente em um único arquivo. Importe uma vez e os componentes
+  ficam estilizados sem Tailwind no seu projeto.
 - **Angular** emite classes utilitárias do Tailwind e não entrega **nenhum CSS
   compilado**, então o caminho npm requer **Tailwind CSS v4** no seu projeto. Você
   importa o theme dos tokens e aponta o Tailwind para os pacotes `@gremorie` em
@@ -93,6 +93,31 @@ import '@gremorie/react/styles.css';
 ```
 
 </Tabs>
+
+#### Escrevendo o seu próprio layout em React
+
+A stylesheet do React traz só as classes que os componentes do Gremorie usam. Ela
+basta quando você estiliza o seu markup de outra forma. Se você escreve **as suas
+próprias classes do Tailwind** (`md:hidden`, `lg:grid-cols-3`, `hover:bg-card`), as
+que nenhum componente usa não estão nesse arquivo e não fazem nada, sem nenhum erro.
+
+Nesse caso, deixe o Tailwind do seu projeto compilar tudo. Instale os tokens:
+
+```bash
+npm i @gremorie/tokens
+```
+
+Depois use estas linhas **no lugar de** `@gremorie/react/styles.css`:
+
+```css
+/* app/globals.css (Next.js) or src/index.css (Vite) */
+@import 'tailwindcss';
+@import '@gremorie/tokens/theme.css';
+
+/* Tailwind skips node_modules by default; this line makes it scan the
+   Gremorie packages. The path is relative to this file. */
+@source '../node_modules/@gremorie';
+```
 
 <Callout type="info">
   **Next.js App Router:** os componentes do Gremorie são interativos (eles usam
@@ -128,7 +153,8 @@ projeto sob demanda — cada um vira um arquivo que você pode editar livremente
 - **Node.js 20+** para o runtime da CLI
 - **Tailwind CSS v4** — necessário para o fluxo copy-paste/registry (o source que você
   possui é compilado pelo seu Tailwind), e para o caminho npm do Angular. O caminho npm do React
-  entrega CSS pré-compilado e **não** requer Tailwind.
+  entrega CSS pré-compilado e só precisa de Tailwind se você escrever as suas próprias
+  classes do Tailwind.
 - Um projeto **Angular 21+** ou um projeto **React 19** (Next.js, Vite, Remix)
 
 <Callout type="info">
@@ -198,7 +224,7 @@ deve carregar antes de qualquer outra coisa.
 ```css tab="React"
 /* app/globals.css */
 @import 'tailwindcss';
-@import '@gremorie/rx-core/styles/globals.css';
+@import '@gremorie/tokens/theme.css';
 ```
 
 </Tabs>
