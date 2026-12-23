@@ -14,6 +14,7 @@ import type { MDXComponents } from 'mdx/types';
 import { AngularSetup } from '@/components/angular-setup';
 import { BlockCard } from '@/components/blocks-gallery/block-card';
 import { ComponentPreview } from '@/components/component-preview';
+import { Playground } from '@/components/playground/playground';
 import { ArtifactPreview } from '@/components/preview/artifacts';
 import { BlockPreview } from '@/components/preview/blocks';
 import { PropsTable } from '@/components/props-table';
@@ -50,6 +51,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     BlockCard,
     BlockPreview,
     ComponentPreview,
+    Playground,
     PropsTable,
     ...components,
   };

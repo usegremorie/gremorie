@@ -1,5 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { ArrowRight, Loader2, Mail, Plus, Trash2 } from 'lucide-react';
+import type { ComponentProps } from 'react';
+import {
+  ArrowRight,
+  Download,
+  Loader2,
+  Mail,
+  Plus,
+  Trash2,
+} from 'lucide-react';
 
 import { Button } from './button';
 
@@ -81,14 +89,30 @@ type Story = StoryObj<typeof meta>;
  * Workbench preset: renders the IDENTICAL use case as the Angular `Workbench`
  * story in `ng-forms`. Keep both datasets in sync.
  */
-export const Workbench: Story = {
+export const Workbench: StoryObj<
+  ComponentProps<typeof Button> & { label: string; icon: boolean }
+> = {
   parameters: { layout: 'padded' },
+  // Demo controls from the contract (`label`, `icon`): the content, not props.
+  // Size "icon" renders the icon alone, named by the label.
   args: {
-    children: 'Button',
+    label: 'Button',
+    icon: false,
     variant: 'default',
     size: 'default',
     disabled: false,
   },
+  render: ({ label, icon, ...args }) =>
+    args.size === 'icon' ? (
+      <Button aria-label={label} {...args}>
+        <Download />
+      </Button>
+    ) : (
+      <Button {...args}>
+        {icon && <Download />}
+        {label}
+      </Button>
+    ),
 };
 
 /** The default primary button. */

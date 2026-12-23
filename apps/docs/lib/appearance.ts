@@ -128,7 +128,16 @@ export function readAppearance(storage?: Storage): Appearance {
   }
 }
 
+/**
+ * Fired on window after a choice is saved, so every control that shows the
+ * appearance (the top-bar panel, a component playground) stays in step.
+ */
+export const APPEARANCE_EVENT = 'gr-appearance-change';
+
 export function writeAppearance(a: Appearance, storage?: Storage): void {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent(APPEARANCE_EVENT, { detail: a }));
+  }
   try {
     (storage ?? window.localStorage).setItem(APPEARANCE_KEY, JSON.stringify(a));
   } catch {

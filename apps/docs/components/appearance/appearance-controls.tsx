@@ -50,6 +50,7 @@ import { TranslucencyIllustration } from './translucency-illustration';
 
 import {
   ACCENTS,
+  APPEARANCE_EVENT,
   DEFAULT_APPEARANCE,
   TRANSLUCENCIES,
   applyAppearance,
@@ -150,6 +151,18 @@ export function AppearanceControls({ lang }: { lang: string }) {
 
   const stateRef = useRef(state);
   stateRef.current = state;
+
+  // A choice saved elsewhere (a component playground) shows here too.
+  useEffect(() => {
+    const onChange = (e: Event) => {
+      const next = (e as CustomEvent<Appearance>).detail;
+      stateRef.current = next;
+      setState(next);
+    };
+    window.addEventListener(APPEARANCE_EVENT, onChange);
+    return () => window.removeEventListener(APPEARANCE_EVENT, onChange);
+  }, []);
+
   const update = (patch: Partial<Appearance>, save = true) => {
     const next = { ...stateRef.current, ...patch };
     stateRef.current = next;
