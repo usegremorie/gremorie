@@ -103,7 +103,7 @@ export const Workbench: Story = {
   render: (args) => <Controlled {...args} />,
 };
 
-/** Labels in Portuguese, as the Centelha panel uses it. */
+/** Labels in Portuguese. */
 export const Localized: Story = {
   args: {
     words: WORDS,
