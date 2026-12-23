@@ -45,9 +45,16 @@ type Story = StoryObj<Button>;
  * Workbench preset: renders the IDENTICAL use case as the React `Workbench`
  * story in `rx-forms`. Keep both datasets in sync.
  */
-export const Workbench: Story = {
+// Lucide "download" glyph, inline (ng-forms has no icon dependency).
+const DOWNLOAD_ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>`;
+
+export const Workbench: StoryObj<Button & { label: string; icon: boolean }> = {
   parameters: { layout: 'padded' },
+  // Demo controls from the contract (`label`, `icon`): the content, not props.
+  // Size "icon" renders the icon alone, named by the label.
   args: {
+    label: 'Button',
+    icon: false,
     variant: 'default',
     size: 'default',
     disabled: false,
@@ -55,9 +62,18 @@ export const Workbench: Story = {
   render: (args) => ({
     props: args,
     template: `
-      <ai-button [variant]="variant" [size]="size" [disabled]="disabled">
-        Button
-      </ai-button>
+      @if (size === 'icon') {
+        <ai-button [variant]="variant" size="icon" [disabled]="disabled" [ariaLabel]="label">
+          ${DOWNLOAD_ICON}
+        </ai-button>
+      } @else {
+        <ai-button [variant]="variant" [size]="size" [disabled]="disabled">
+          @if (icon) {
+            ${DOWNLOAD_ICON}
+          }
+          {{ label }}
+        </ai-button>
+      }
     `,
   }),
 };

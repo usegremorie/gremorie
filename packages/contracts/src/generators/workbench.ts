@@ -147,15 +147,19 @@ export interface WorkbenchOptions {
   ngRegistryItems?: Set<string>;
 }
 
+/** The React/Angular npm bundle packages a doc category ships in. */
+export function packagesFor(category: string): { rx: string; ng: string } {
+  return (
+    NPM_PKG[category] ?? { rx: '@gremorie/rx-core', ng: '@gremorie/ng-core' }
+  );
+}
+
 function buildCommands(
   name: string,
   category: string,
   options?: WorkbenchOptions,
 ): { rx: FrameworkCommands; ng: FrameworkCommands } {
-  const pkg = NPM_PKG[category] ?? {
-    rx: '@gremorie/rx-core',
-    ng: '@gremorie/ng-core',
-  };
+  const pkg = packagesFor(category);
   // Blocks are distributed differently from primitives: React blocks are a
   // registry `block-<name>` (copy-paste); Angular blocks ship inside the package
   // (no per-block registry), consumed as the element from the bundle.
