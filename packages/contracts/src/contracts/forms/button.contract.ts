@@ -84,5 +84,19 @@ export const button = defineContract({
     size: 'default',
     disabled: false,
   },
+  demo: [
+    {
+      name: 'label',
+      type: 'string',
+      default: 'Button',
+      desc: 'Composition demo: the button text (the aria-label when size is "icon").',
+    },
+    {
+      name: 'icon',
+      type: 'boolean',
+      default: false,
+      desc: 'Composition demo toggle: a leading icon before the label (the only content when size is "icon").',
+    },
+  ],
   figma: { nodeId: null },
 });

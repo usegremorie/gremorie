@@ -1,0 +1,125 @@
+---
+title: Prototipar com IA
+description: Crie um protótipo que funciona, com os componentes reais do Gremorie, descrevendo a tela para o Claude. Mude o que quiser e entregue para o desenvolvimento.
+---
+
+import { PrototypePrompt } from '@/components/prototype-prompt';
+
+Descreva uma tela e receba um protótipo que funciona, feito com os mesmos
+componentes que os desenvolvedores instalam. O Gremorie cobre qualquer interface
+de produto: formulários, tabelas, configurações, gráficos, navegação e as peças
+de chat e assistente.
+
+Você precisa de uma conta no Claude. Não há nada para instalar e não precisa de Git.
+
+## Faça o seu primeiro protótipo
+
+<Steps>
+
+<Step>
+
+### Copie o design system
+
+Abra o [Gremorie Design System no Claude](https://claude.ai/artifact/XNJA7dSep9ix6rmeinuy7k)
+e copie para a sua conta. Ele traz os componentes, os tokens, as regras de texto e
+de acessibilidade e as instruções que o Claude segue.
+
+A sua cópia não se atualiza sozinha. Quando começar um projeto novo, faça uma cópia
+nova para ter os componentes atuais.
+
+</Step>
+
+<Step>
+
+### Cole o prompt
+
+Comece uma conversa nova no Claude e cole isto. A tela descrita é um exemplo:
+troque aquele parágrafo pela sua.
+
+<PrototypePrompt lang="pt" />
+
+</Step>
+
+<Step>
+
+### Continue pedindo
+
+O protótipo abre ao lado da conversa. Peça mudanças com as suas palavras, uma ou
+duas por vez, e confira cada uma antes da próxima.
+
+</Step>
+
+</Steps>
+
+## Escreva um pedido melhor
+
+| Diga                        | Exemplo                                                                    |
+| --------------------------- | -------------------------------------------------------------------------- |
+| Quem usa, e para quê        | "Uma pessoa do suporte que responde 40 chamados por dia"                   |
+| O que está na tela          | "Uma lista à esquerda, o chamado aberto no meio"                           |
+| O que a pessoa faz          | "Edita o rascunho e depois envia"                                          |
+| Conteúdo real               | Cole nomes, títulos e números reais. Os longos revelam problemas de layout |
+| O que acontece quando falha | "Mostre o que a pessoa vê quando a mensagem não é enviada"                 |
+
+Outros prompts para testar:
+
+- "Crie uma página de configurações de notificações, agrupadas por canal. As mudanças salvam na hora."
+- "Crie um dashboard de vendas com a receita por mês, as cinco maiores contas e um filtro de data que muda os dois."
+- "Crie um cadastro em três passos. Mostre os erros ao lado de cada campo."
+
+## Mude o que quiser
+
+O protótipo é o lugar de testar, inclusive ideias que o design system não tem.
+Peça:
+
+- "Coloque um sol e uma lua dentro do Switch."
+- "Faça este card dobrar como uma folha de papel."
+- "Esqueça a tabela. Mostre os mesmos dados em um mapa."
+
+O Claude usa um componente que já resolve, ajusta o componente real ou cria uma
+peça nova, nesta ordem. **A mudança vale só no seu protótipo.** Ela nunca edita o
+design system, e nenhum outro protótipo a recebe.
+
+## Pergunte quais peças uma tela usa
+
+A qualquer momento, sobre qualquer tela, pergunte:
+
+```text
+Quais peças esta tela usa?
+```
+
+O Claude responde com uma tabela lida do protótipo como ele está agora: cada peça,
+onde ela está, se é original, modificada ou nova, e o link da documentação. O
+protótipo em si não leva etiquetas nem botões de inspeção.
+
+## Entregue para o desenvolvimento
+
+Mande três coisas para os desenvolvedores:
+
+1. **O link do protótipo.** Ele é privado até você compartilhar, então compartilhe
+   antes.
+2. **A tabela de peças.** Cada peça original é um componente que eles podem
+   instalar hoje, em [React ou Angular](/get-started/installation). Os links levam
+   às props e ao código.
+3. **O que você mudou.** Peças modificadas e novas são propostas. Decidam juntos se
+   cada uma vira uma variação, um componente novo ou fica só como ideia.
+
+O protótipo mostra a decisão. Ele não é o código de produção: os desenvolvedores
+constroem a tela no produto com os mesmos componentes.
+
+## Limites
+
+- **O protótipo roda na edição React.** Os nomes, as partes e a aparência dos
+  componentes são os mesmos em Angular, então a tabela de peças serve
+  para as duas.
+- **Só o tema Default está incluído**, no claro e no escuro. Os
+  [temas de marca](/tokens/theming) ainda não estão na versão do Claude.
+- **ChatGPT, Gemini e Figma**: as versões estão planejadas e ainda não existem.
+
+## A seguir
+
+- [For designers](/get-started/for-designers): como os seus estilos do Figma viram
+  tokens.
+- [Componentes](/components): cada componente com um exemplo ao vivo.
+- [Corpus](/corpus): os padrões de interface e as regras de texto por trás do
+  sistema.

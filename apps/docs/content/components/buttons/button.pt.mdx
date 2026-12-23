@@ -3,7 +3,6 @@ title: Button
 description: Alvo de clique primário com seis variants visuais, oito presets de tamanho (incluindo icon-only), e um escape hatch `asChild` para renderização polimórfica.
 ---
 
-import { ButtonPreview } from '@/components/preview/forms/button';
 import { ButtonSizesPreview } from '@/components/preview/forms/button-sizes';
 import { ButtonIconPreview } from '@/components/preview/forms/button-icon';
 import { ButtonIconOnlyPreview } from '@/components/preview/forms/button-icon-only';
@@ -18,9 +17,9 @@ Quando a ação precisa renderizar como um link, item de lista, ou qualquer host
 
 ## Preview
 
-<ComponentPreview name="forms/button">
-  <ButtonPreview />
-</ComponentPreview>
+Mude as props, o conteúdo e o modo e a cor de destaque do site: o preview e o código React e Angular acompanham.
+
+<Playground name="button" locale="pt" />
 
 ## Anatomia
 
@@ -106,12 +105,9 @@ export class ExampleComponent {
 
 ### `<Button>`
 
-| Prop       | Type                                                                                 | Default     | Description                                                                                                          |
-| ---------- | ------------------------------------------------------------------------------------ | ----------- | -------------------------------------------------------------------------------------------------------------------- |
-| `variant`  | `"default" \| "destructive" \| "outline" \| "secondary" \| "ghost" \| "link"`        | `"default"` | Tratamento visual.                                                                                                   |
-| `size`     | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"` | `"default"` | Preset de footprint. Tamanhos de icon são quadrados (`size-*`) sem padding horizontal.                               |
-| `asChild`  | `boolean`                                                                            | `false`     | Quando `true`, renderiza via Radix `Slot.Root`; o primeiro filho recebe todos os estilos, props e eventos do button. |
-| `disabled` | `boolean`                                                                            | `false`     | Atributo HTML padrão. Adiciona `pointer-events-none` e `opacity-50`.                                                 |
+<PropsTable for="button" />
+
+A edição React aceita mais quatro tamanhos, `xs`, `icon-xs`, `icon-sm` e `icon-lg`, que ainda não existem na edição Angular. No Angular, `className` é o input `class` e `asChild` é projeção de conteúdo.
 
 Estende todos os `React.ComponentProps<"button">`. Encaminha um `data-slot="button"`, `data-variant` e `data-size` para composição downstream (ex. `ButtonGroup`, `InputGroup`).
 

@@ -548,7 +548,8 @@
         "forms"
       ],
       "registryDependencies": [
-        "ng-utils"
+        "ng-utils",
+        "ng-select"
       ]
     },
     {
@@ -1596,7 +1597,8 @@
       ],
       "registryDependencies": [
         "rx-utils",
-        "rx-button"
+        "rx-button",
+        "rx-select"
       ]
     },
     {

@@ -1,17 +1,26 @@
+import type { Accent, Translucency } from '@/lib/appearance';
 import type { ChannelLabels } from '@gremorie/headless/color-picker';
 
-import type { Accent, Translucency } from '@/lib/appearance';
-
 type Copy = {
+  /** The single top-bar button and the panel's accessible name. */
+  appearance: string;
+  appearanceHint: string;
+  close: string;
+  /** Short name of the Cor pill; `accent` stays the long name. */
+  color: string;
+  custom: string;
   accent: string;
   accentHint: string;
   translucency: string;
   translucencyHint: string;
   modes: Record<Translucency, { name: string; hint: string }>;
   tonal: string;
-  tonalOn: string;
-  themeDark: string;
-  themeLight: string;
+  tonalHint: string;
+  /** Why tonal is off while the accent is neutral. */
+  tonalNeedsColor: string;
+  mode: string;
+  themes: Record<'light' | 'dark' | 'system', string>;
+  reset: string;
   menu: string;
   colors: Record<Accent, string>;
   hue: string;
@@ -25,6 +34,11 @@ type Copy = {
 };
 
 const en: Copy = {
+  appearance: 'Appearance',
+  appearanceHint: 'Color, translucency and mode of the site.',
+  close: 'Close',
+  color: 'Color',
+  custom: 'Custom',
   accent: 'Accent color',
   accentHint: 'Changes primary buttons, switches and focus.',
   translucency: 'Translucency',
@@ -44,9 +58,11 @@ const en: Copy = {
     },
   },
   tonal: 'Tonal',
-  tonalOn: 'Tonal on',
-  themeDark: 'Dark theme',
-  themeLight: 'Light theme',
+  tonalHint: 'Grays take a hint of the accent color.',
+  tonalNeedsColor: 'Needs a color',
+  mode: 'Mode',
+  themes: { light: 'Light', dark: 'Dark', system: 'System' },
+  reset: 'Restore defaults',
   menu: 'Menu',
   colors: {
     neutral: 'Neutral',
@@ -78,6 +94,11 @@ const en: Copy = {
 };
 
 const pt: Copy = {
+  appearance: 'Aparência',
+  appearanceHint: 'Cor, translucidez e modo do site.',
+  close: 'Fechar',
+  color: 'Cor',
+  custom: 'Personalizada',
   accent: 'Cor de destaque',
   accentHint: 'Muda a cor dos botões principais, do switch ligado e do foco.',
   translucency: 'Translucidez',
@@ -94,9 +115,11 @@ const pt: Copy = {
     },
   },
   tonal: 'Tonal',
-  tonalOn: 'Tonal ligado',
-  themeDark: 'Tema escuro',
-  themeLight: 'Tema claro',
+  tonalHint: 'Os cinzas ganham um leve tom da cor de destaque.',
+  tonalNeedsColor: 'Precisa de uma cor',
+  mode: 'Modo',
+  themes: { light: 'Claro', dark: 'Escuro', system: 'Sistema' },
+  reset: 'Restaurar padrão',
   menu: 'Menu',
   colors: {
     neutral: 'Neutro',
