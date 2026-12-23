@@ -1,0 +1,105 @@
+---
+title: Option labels
+description: 'As palavras que se repetem em um grupo de opções sobem para o label do grupo. Cada opção de um select, menu, radio ou checkbox mostra só o que a diferencia.'
+related: rx-select, rx-radio-group, rx-checkbox, rx-dropdown-menu, rx-toggle-group, rx-field
+tags: [ux-writing, labels, microcopy, select, menu, radio, checkbox, filters]
+---
+
+## TL;DR
+
+Quando todas as opções de um grupo repetem as mesmas palavras, passe essas palavras para o label do grupo e deixe em cada opção só o que a diferencia. "Show results: Original, Adjusted, Final" ganha de "Show original results, Show adjusted results, Show final results". Se o valor escolhido aparece sem o label e fica ambíguo, traga o contexto de volta ali.
+
+## A regra
+
+1. **Palavras em comum vão para o label do grupo.** Esse label pode ser o do campo, o trigger do menu, o nome do submenu ou a legenda de um grupo de radio ou checkbox.
+2. **Vale também para o fim da opção.** Em "Frequency", escreva "Daily", não "Daily frequency".
+3. **Mantenha as opções paralelas.** Mesma forma gramatical e tamanho parecido. "By goal" ao lado de "By owner", não ao lado de "Owners".
+4. **Ponha primeiro a palavra que distingue.** O que sobrar da opção deve começar pela palavra que a separa das outras.
+5. **O valor fechado precisa fazer sentido sozinho.** Com o menu fechado, a pessoa vê uma opção sem as outras. Se o label não está visível ao lado, devolva o contexto ao valor: "Adjusted" na lista, "Adjusted results" quando fechado.
+
+## Por que
+
+As pessoas comparam opções passando o olho pela lista de cima para baixo, e leem principalmente o começo de cada uma. O Nielsen Norman Group observou que os usuários costumam ver cerca de duas palavras de cada item de lista. Quando essas duas palavras são iguais em todas as linhas, é preciso passar por elas toda vez até achar a diferença.
+
+O label do grupo é lido uma vez e vale para todas as opções. Repeti-lo aumenta o texto sem acrescentar informação.
+
+O valor fechado é outra situação de leitura. Na lista aberta, o label e as opções vizinhas dão o contexto. Em um filtro fechado pode não haver nada em volta, e um texto que era claro na lista pode deixar de ser.
+
+## Como aplicar
+
+### Faça: passe as palavras em comum para o label
+
+```tsx
+<Label htmlFor="results">Show results</Label>
+<Select>
+  <SelectTrigger id="results">
+    <SelectValue placeholder="Choose a version" />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectItem value="original">Original</SelectItem>
+    <SelectItem value="adjusted">Adjusted</SelectItem>
+    <SelectItem value="final">Final</SelectItem>
+  </SelectContent>
+</Select>
+```
+
+O label continua visível, então "Adjusted" segue claro com o select fechado.
+
+### Não faça: repetir o mesmo começo em todas as opções
+
+```tsx
+<SelectItem value="original">Show original results</SelectItem>
+<SelectItem value="adjusted">Show adjusted results</SelectItem>
+<SelectItem value="final">Show final results</SelectItem>
+```
+
+Só uma palavra muda por linha, e ela está no meio.
+
+### Faça: devolva o contexto em um filtro fechado
+
+```tsx
+const RESULTS = {
+  original: { option: 'Original', closed: 'Original results' },
+  adjusted: { option: 'Adjusted', closed: 'Adjusted results' },
+};
+
+<Select value={value} onValueChange={setValue}>
+  <SelectTrigger aria-label="Show results">
+    <SelectValue>{RESULTS[value].closed}</SelectValue>
+  </SelectTrigger>
+  <SelectContent>
+    <SelectItem value="original">{RESULTS.original.option}</SelectItem>
+    <SelectItem value="adjusted">{RESULTS.adjusted.option}</SelectItem>
+  </SelectContent>
+</Select>;
+```
+
+Este filtro fica em uma toolbar sem label visível, então o valor fechado leva o substantivo.
+
+### Faça: deixe o verbo no nome do menu
+
+| Menu   | Faça                 | Não faça                                  |
+| ------ | -------------------- | ----------------------------------------- |
+| Insert | Text, Table, Picture | Insert text, Insert table, Insert picture |
+| Group  | By goal, By owner    | Group by goal, Group by owner             |
+
+### Ligue o label ao grupo no código
+
+Quando as palavras em comum ficam só no label, as opções dependem dele. Quem usa leitor de tela também precisa ouvi-lo. Use um `Label` com `htmlFor` no select, um `fieldset` com `legend` em grupos de radio ou checkbox, e um `aria-label` quando não há label visível.
+
+## Contra-casos
+
+- **Nenhum label por perto.** Se nem um label visível nem um trigger dá o contexto, mantenha as palavras em comum nas opções.
+- **Só algumas opções repetem as palavras.** Coloque essas em um subgrupo com label próprio ou deixe como estão. Não passe para o label algo que não vale para todas as opções.
+- **A opção perde o sentido.** "Insert row above" não pode virar "Above" sem um submenu que diga "Insert row".
+- **As palavras fazem parte de um nome.** Nomes de produto, nomes de plano e termos legais ficam inteiros, mesmo quando começam igual.
+- **Buttons isolados.** Um button é lido sozinho, então mantém o verbo e o objeto. Veja [Button labels](/corpus/ux-writing/button-labels).
+- **Tradução.** Gênero, número e ordem das palavras podem fazer a opção encurtada discordar do label. Confira o grupo em cada idioma, não só no original.
+
+## Fontes
+
+- Microsoft, guia de UX do Windows: [Radio buttons](https://learn.microsoft.com/en-us/windows/win32/uxguide/ctrl-radio-buttons) e [Check boxes](https://learn.microsoft.com/en-us/windows/win32/uxguide/ctrl-check-boxes), sobre passar o texto inicial em comum para o label do grupo e sobre opções paralelas. Escrito para o Windows 7 e não mais atualizado.
+- Microsoft, guia de UX do Windows: [Menus](https://learn.microsoft.com/en-us/windows/win32/uxguide/cmd-menus), sobre não repetir o nome do menu nos itens.
+- VTEX Shoreline: [Select best practices](https://shoreline.vtex.com/components/select/best-practices), sobre palavras redundantes nas opções.
+- Nielsen Norman Group: [First 2 Words: A Signal for the Scanning Eye](https://www.nngroup.com/articles/first-2-words-a-signal-for-scanning/). O estudo é sobre links; aplicá-lo a opções é leitura nossa.
+- A regra do valor fechado vem da prática de produto. Não encontramos um guia publicado que a descreva.
