@@ -27,8 +27,8 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { AppearanceControls } from '@/components/appearance/appearance-controls';
 import { copyFor } from '@/components/appearance/copy';
 import { GithubMark } from '@/components/github-mark';
-import { MobileNav } from '@/components/mobile-nav';
 import { GremorieSymbol } from '@/components/gremorie-symbol';
+import { MobileNav } from '@/components/mobile-nav';
 
 /**
  * Site top bar:
@@ -37,8 +37,8 @@ import { GremorieSymbol } from '@/components/gremorie-symbol';
  *   ├─ logo                     left: the symbol, home link
  *   ├─ nav                      centre: icon + label, 14px / 500 in every state
  *   └─ actions                  right: Fumadocs' search field, GitHub and
- *                               the appearance controls (accent, translucency,
- *                               tonal, theme) as DS ghost icon buttons; the
+ *                               the appearance button, which opens the
+ *                               appearance panel at the bottom; the
  *                               search is a field from 1440px and an icon
  *                               below; below lg the nav moves into a bottom
  *                               drawer here

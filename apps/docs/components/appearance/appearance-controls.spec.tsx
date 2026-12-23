@@ -40,6 +40,9 @@ describe('AppearanceControls', () => {
       document.documentElement.removeAttribute(a);
     }
     document.documentElement.style.removeProperty('--seed');
+    // jsdom has no pointer capture; vaul calls it on a press in the drawer.
+    Element.prototype.setPointerCapture = () => undefined;
+    Element.prototype.releasePointerCapture = () => undefined;
     // jsdom has no canvas.
     HTMLCanvasElement.prototype.getContext = () => null;
     host = document.createElement('div');
@@ -61,76 +64,123 @@ describe('AppearanceControls', () => {
       ),
     );
 
-  it('renders four icon buttons named for screen readers, no visible label', () => {
+  const openPanel = () => act(() => button('Appearance')!.click());
+  const openColor = () => {
+    openPanel();
+    act(() => pill('Color')!.click());
+  };
+  const pill = (name: string) =>
+    [
+      ...document.querySelectorAll<HTMLElement>(
+        '[data-slot="appearance-settings"] > button, [data-slot="appearance-settings"] > label',
+      ),
+    ].find((el) => el.textContent?.includes(name));
+  const translucencyRadios = () =>
+    document.querySelectorAll<HTMLButtonElement>(
+      '[data-slot="appearance-translucency"] [role="radio"]',
+    );
+
+  it('puts one icon button in the top bar, named for screen readers', () => {
     render();
-    for (const label of [
-      'Accent color',
-      'Translucency',
-      'Tonal',
-      'Dark theme',
-    ]) {
-      const b = button(label);
-      expect(b, label).not.toBeNull();
-      expect(b!.textContent?.trim()).toBe('');
-    }
+    const b = button('Appearance');
+    expect(b).not.toBeNull();
+    expect(b!.textContent?.trim()).toBe('');
+    // The old separate buttons are gone.
+    for (const label of ['Accent color', 'Translucency', 'Tonal'])
+      expect(button(label), label).toBeNull();
   });
 
   it('speaks Portuguese on the pt site', () => {
     render('pt');
-    for (const label of [
-      'Cor de destaque',
-      'Translucidez',
-      'Tonal',
-      'Tema escuro',
-    ]) {
-      expect(button(label), label).not.toBeNull();
+    act(() => button('Aparência')!.click());
+    expect(button('Fechar')).not.toBeNull();
+    expect(pill('Cor')).toBeDefined();
+    expect(pill('Modo')).toBeDefined();
+  });
+
+  it('opens a bottom panel that leaves the page undimmed, on desktop and phone', () => {
+    for (const phone of [false, true]) {
+      mobile = phone;
+      mockMedia();
+      render();
+      openPanel();
+      const panel = document.querySelector('[data-slot="appearance-panel"]');
+      expect(panel, `phone=${phone}`).not.toBeNull();
+      expect(panel!.getAttribute('data-vaul-drawer-direction')).toBe('bottom');
+      expect(document.querySelector('[data-slot="drawer-overlay"]')).toBeNull();
+      act(() => button('Close')!.click());
     }
   });
 
-  it('lists the DS colours in one row with the saved colours, under the sliders', () => {
+  it('closes on a click outside the panel, not on one inside it', () => {
     render();
-    act(() => button('Accent color')!.click());
-    const presets = document.querySelector('[role="radiogroup"]')!;
+    openPanel();
+    const panel = () =>
+      document.querySelector('[data-slot="appearance-panel"]');
+    const click = (el: Element) =>
+      act(() => {
+        el.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }));
+        el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      });
+    click(translucencyRadios()[0]!);
+    expect(panel()).not.toBeNull();
+    click(host);
+    expect(panel()).toBeNull();
+  });
+
+  it('shows the translucency options as cards with a scene each', () => {
+    render();
+    openPanel();
+    const options = translucencyRadios();
+    expect(options).toHaveLength(3);
+    for (const o of options) expect(o.querySelector('svg')).not.toBeNull();
+    act(() => options[2]!.click());
+    expect(document.documentElement.getAttribute('data-translucency')).toBe(
+      'immersive',
+    );
+    expect(options[2]!.getAttribute('aria-checked')).toBe('true');
+  });
+
+  it('lists the DS colours first, with the saved colours, above the sliders', () => {
+    render();
+    openColor();
+    const presets = document.querySelector(
+      '[data-slot="appearance-swatches"] [role="radiogroup"]',
+    )!;
     const saved = document.querySelector(
       '[data-slot="color-picker-saved-colors"]',
     )!;
-    const hex = document.querySelector('input[aria-label="Hex color"]')!;
+    const hue = document.querySelector('[role="slider"][aria-label="Hue"]')!;
     expect(presets.parentElement).toBe(saved.parentElement);
     expect(
-      hex.compareDocumentPosition(presets) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-    expect(
-      presets.compareDocumentPosition(saved) & Node.DOCUMENT_POSITION_FOLLOWING,
+      presets.compareDocumentPosition(hue) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
   });
 
   it('offers the picker fields and format, with no colour map', () => {
     render();
-    act(() => button('Accent color')!.click());
+    openColor();
     expect(
       document.querySelector('[data-slot="color-picker-channel-fields"]'),
     ).not.toBeNull();
     expect(
       document.querySelector('[data-slot="color-picker-format-select"]'),
     ).not.toBeNull();
-    // No 2D map: no area, wheel or palette grid.
     for (const slot of ['area', 'wheel', 'grid'])
       expect(
         document.querySelector(`[data-slot="color-picker-${slot}"]`),
         slot,
       ).toBeNull();
-    // Accent colours carry no alpha.
     expect(
       document.querySelector('[role="slider"][aria-label="Alpha"]'),
     ).toBeNull();
-    expect(document.querySelector('input[aria-label="Alpha"]')).toBeNull();
   });
 
-  it('picks an accent from a radio group and saves it', () => {
+  it('picks an accent from a radio group, saves it and names it on the pill', () => {
     render();
-    act(() => button('Accent color')!.click());
+    openColor();
     const radios = document.querySelectorAll(
-      '[role="radiogroup"] [role="radio"]',
+      '[data-slot="appearance-swatches"] [role="radio"]',
     );
     expect(radios).toHaveLength(8);
     const violet = document.querySelector<HTMLButtonElement>(
@@ -143,17 +193,15 @@ describe('AppearanceControls', () => {
       accent: string;
     };
     expect(saved.accent).toBe('violet');
+    expect(pill('Color')!.textContent).toContain('Violet');
   });
 
-  it('picks a custom colour with the hue and chroma sliders', () => {
+  it('picks a custom colour with the hue slider', () => {
     render();
-    act(() => button('Accent color')!.click());
+    openColor();
     const hue = document.querySelector<HTMLElement>(
       '[role="slider"][aria-label="Hue"]',
     )!;
-    expect(
-      document.querySelector('[role="slider"][aria-label="Intensity"]'),
-    ).not.toBeNull();
     act(() => {
       hue.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'End', bubbles: true }),
@@ -164,78 +212,64 @@ describe('AppearanceControls', () => {
     expect(root.style.getPropertyValue('--seed')).toMatch(
       /^oklch\(0\.64 [\d.]+ 359\)$/,
     );
-    const saved = JSON.parse(localStorage.getItem(APPEARANCE_KEY)!) as {
-      accent: string;
-      seed: string;
-    };
-    expect(saved.accent).toBe('custom');
-    expect(saved.seed).toBe(root.style.getPropertyValue('--seed'));
+    expect(pill('Color')!.textContent).toContain('Custom');
   });
 
-  it('keeps saved colours and goes back to a DS colour', () => {
+  it('keeps tonal off and says why while the accent is neutral', () => {
     render();
-    act(() => button('Accent color')!.click());
-    const hue = document.querySelector<HTMLElement>(
-      '[role="slider"][aria-label="Hue"]',
+    openPanel();
+    const tonal = pill('Tonal')!;
+    const sw = tonal.querySelector<HTMLButtonElement>('[role="switch"]')!;
+    expect(sw.disabled).toBe(true);
+    expect(tonal.textContent).toContain('Needs a color');
+  });
+
+  it('turns tonal on once there is a colour', () => {
+    localStorage.setItem(
+      APPEARANCE_KEY,
+      JSON.stringify({
+        accent: 'blue',
+        seed: '',
+        translucency: 'subtle',
+        tonal: false,
+        saved: [],
+      }),
+    );
+    render();
+    openPanel();
+    const sw =
+      pill('Tonal')!.querySelector<HTMLButtonElement>('[role="switch"]')!;
+    expect(sw.disabled).toBe(false);
+    act(() => sw.click());
+    expect(sw.getAttribute('aria-checked')).toBe('true');
+    expect(document.documentElement.getAttribute('data-tonal')).toBe('on');
+  });
+
+  it('restores the defaults and keeps the saved colours', () => {
+    localStorage.setItem(
+      APPEARANCE_KEY,
+      JSON.stringify({
+        accent: 'blue',
+        seed: '',
+        translucency: 'solid',
+        tonal: true,
+        saved: ['#ff0000'],
+      }),
+    );
+    render();
+    openPanel();
+    const reset = [...document.querySelectorAll('button')].find(
+      (b) => b.textContent?.trim() === 'Restore defaults',
     )!;
-    act(() => {
-      hue.dispatchEvent(
-        new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
-      );
-    });
-    act(() => button('Save color')!.click());
+    expect(reset.disabled).toBe(false);
+    act(() => reset.click());
+    const root = document.documentElement;
+    expect(root.getAttribute('data-accent')).toBeNull();
+    expect(root.getAttribute('data-translucency')).toBeNull();
+    expect(root.getAttribute('data-tonal')).toBeNull();
     const stored = JSON.parse(localStorage.getItem(APPEARANCE_KEY)!) as {
       saved: string[];
     };
-    expect(stored.saved).toHaveLength(1);
-    act(() =>
-      document
-        .querySelector<HTMLButtonElement>('[role="radio"][aria-label="Teal"]')!
-        .click(),
-    );
-    expect(document.documentElement.getAttribute('data-accent')).toBe('teal');
-    expect(document.documentElement.style.getPropertyValue('--seed')).toBe('');
-  });
-
-  it('shows an illustration for each translucency option', () => {
-    render();
-    act(() => button('Translucency')!.click());
-    const options = document.querySelectorAll(
-      '[role="radiogroup"] [role="radio"]',
-    );
-    expect(options).toHaveLength(3);
-    for (const o of options) expect(o.querySelector('svg')).not.toBeNull();
-    act(() => (options[2] as HTMLButtonElement).click());
-    expect(document.documentElement.getAttribute('data-translucency')).toBe(
-      'immersive',
-    );
-  });
-
-  it('toggles tonal as a pressed button', () => {
-    render();
-    const tonal = button('Tonal')!;
-    expect(tonal.getAttribute('aria-pressed')).toBe('false');
-    act(() => tonal.click());
-    expect(button('Tonal on')!.getAttribute('aria-pressed')).toBe('true');
-  });
-
-  it('opens a popover on desktop', () => {
-    render();
-    act(() => button('Translucency')!.click());
-    expect(
-      document.querySelector('[data-slot="popover-content"]'),
-    ).not.toBeNull();
-    expect(document.querySelector('[data-slot="drawer-content"]')).toBeNull();
-  });
-
-  it('opens a bottom drawer on a phone', () => {
-    mobile = true;
-    mockMedia();
-    render();
-    act(() => button('Translucency')!.click());
-    expect(
-      document.querySelector('[data-slot="drawer-content"]'),
-    ).not.toBeNull();
-    expect(document.querySelector('[data-slot="popover-content"]')).toBeNull();
+    expect(stored.saved).toEqual(['#ff0000']);
   });
 });

@@ -17,7 +17,8 @@
   ],
   "devDependencies": [],
   "registryDependencies": [
-    "ng-utils"
+    "ng-utils",
+    "ng-select"
   ],
   "files": [
     {

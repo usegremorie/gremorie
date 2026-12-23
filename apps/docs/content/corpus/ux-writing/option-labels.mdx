@@ -1,0 +1,105 @@
+---
+title: Option labels
+description: 'Words repeated across a group of options move up to the group label. Each option in a select, menu, radio or checkbox group keeps only what sets it apart.'
+related: rx-select, rx-radio-group, rx-checkbox, rx-dropdown-menu, rx-toggle-group, rx-field
+tags: [ux-writing, labels, microcopy, select, menu, radio, checkbox, filters]
+---
+
+## TL;DR
+
+When every option in a group repeats the same words, move those words to the group label and leave each option with only what sets it apart. "Show results: Original, Adjusted, Final" beats "Show original results, Show adjusted results, Show final results". If the chosen value is shown without the label and becomes ambiguous, bring the context back there.
+
+## The rule
+
+1. **Shared words go to the group label.** The label can be the field label, the menu trigger, the submenu name, or the legend of a radio or checkbox group.
+2. **It applies to the end of the option too.** Under "Frequency", write "Daily", not "Daily frequency".
+3. **Keep the options parallel.** Same grammatical form and similar length. "By goal" next to "By owner", not next to "Owners".
+4. **Put the distinguishing word first.** Whatever is left of the option should open with the word that tells it apart.
+5. **The closed value must make sense on its own.** Once the menu closes, the reader sees one option without the others. If the label is not visible next to it, restore the missing context in the value: "Adjusted" in the list, "Adjusted results" when closed.
+
+## Why
+
+People compare options by scanning down the list, and they mostly read how each one starts. Nielsen Norman Group found that users typically see about two words of a list item. When those two words are the same on every line, the reader has to go past them each time to find the difference.
+
+The group label is read once and applies to every option. Repeating it adds length without adding information.
+
+The closed value is a different reading situation. In the open list, the label and the sibling options give the context. In a closed filter, there may be nothing around it, so a label that was clear in the list can stop being clear.
+
+## How to apply
+
+### Do: move the shared words to the label
+
+```tsx
+<Label htmlFor="results">Show results</Label>
+<Select>
+  <SelectTrigger id="results">
+    <SelectValue placeholder="Choose a version" />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectItem value="original">Original</SelectItem>
+    <SelectItem value="adjusted">Adjusted</SelectItem>
+    <SelectItem value="final">Final</SelectItem>
+  </SelectContent>
+</Select>
+```
+
+The label stays visible, so "Adjusted" is still clear when the select is closed.
+
+### Don't: repeat the same start on every option
+
+```tsx
+<SelectItem value="original">Show original results</SelectItem>
+<SelectItem value="adjusted">Show adjusted results</SelectItem>
+<SelectItem value="final">Show final results</SelectItem>
+```
+
+Only one word changes per line, and it sits in the middle.
+
+### Do: restore the context in a closed filter
+
+```tsx
+const RESULTS = {
+  original: { option: 'Original', closed: 'Original results' },
+  adjusted: { option: 'Adjusted', closed: 'Adjusted results' },
+};
+
+<Select value={value} onValueChange={setValue}>
+  <SelectTrigger aria-label="Show results">
+    <SelectValue>{RESULTS[value].closed}</SelectValue>
+  </SelectTrigger>
+  <SelectContent>
+    <SelectItem value="original">{RESULTS.original.option}</SelectItem>
+    <SelectItem value="adjusted">{RESULTS.adjusted.option}</SelectItem>
+  </SelectContent>
+</Select>;
+```
+
+This filter sits in a toolbar with no visible label, so the closed value carries the noun.
+
+### Do: let the menu name carry the verb
+
+| Menu   | Do                   | Don't                                     |
+| ------ | -------------------- | ----------------------------------------- |
+| Insert | Text, Table, Picture | Insert text, Insert table, Insert picture |
+| Group  | By goal, By owner    | Group by goal, Group by owner             |
+
+### Tie the label to the group in code
+
+Once the shared words live only in the label, the options depend on it. Someone using a screen reader needs to hear it as well. Use a `Label` with `htmlFor` on a select, a `fieldset` with a `legend` on a radio or checkbox group, and an `aria-label` when there is no visible label.
+
+## Counter-cases
+
+- **No label anywhere.** If neither a visible label nor a trigger gives the context, keep the shared words in the options.
+- **Only some options share the words.** Put those in a labelled subgroup, or leave them as they are. Do not raise to the label something that is not true for every option.
+- **The option loses its meaning.** "Insert row above" cannot become "Above" unless a submenu says "Insert row".
+- **The words belong to a name.** Product names, plan names and legal terms stay whole, even when they start the same way.
+- **Standalone buttons.** A button is read on its own, so it keeps the verb and the object. See [Button labels](/corpus/ux-writing/button-labels).
+- **Translation.** Gender, number and word order can make a shortened option disagree with its label. Check the group in each language, not only in the source.
+
+## Sources
+
+- Microsoft, Windows UX guide: [Radio buttons](https://learn.microsoft.com/en-us/windows/win32/uxguide/ctrl-radio-buttons) and [Check boxes](https://learn.microsoft.com/en-us/windows/win32/uxguide/ctrl-check-boxes), on moving shared introductory text to the group label and on parallel phrasing. Written for Windows 7 and no longer updated.
+- Microsoft, Windows UX guide: [Menus](https://learn.microsoft.com/en-us/windows/win32/uxguide/cmd-menus), on not repeating the menu name in its items.
+- VTEX Shoreline: [Select best practices](https://shoreline.vtex.com/components/select/best-practices), on redundant words in options.
+- Nielsen Norman Group: [First 2 Words: A Signal for the Scanning Eye](https://www.nngroup.com/articles/first-2-words-a-signal-for-scanning/). The study is about links; applying it to options is our reading.
+- The closed value rule comes from product practice. We found no published guideline that states it.

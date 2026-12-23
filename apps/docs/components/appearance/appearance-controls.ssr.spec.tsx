@@ -6,7 +6,11 @@ import { describe, expect, it, vi } from 'vitest';
 // server never knows it: the first render must not depend on it, or hydration
 // fails and React redraws <html>, dropping the appearance attributes.
 vi.mock('next-themes', () => ({
-  useTheme: () => ({ resolvedTheme: 'dark', setTheme: () => undefined }),
+  useTheme: () => ({
+    theme: 'dark',
+    resolvedTheme: 'dark',
+    setTheme: () => undefined,
+  }),
 }));
 
 import { AppearanceControls } from './appearance-controls';
@@ -18,7 +22,8 @@ describe('AppearanceControls first render', () => {
         <AppearanceControls lang="en" />
       </TooltipProvider>,
     );
-    expect(html).toContain('aria-label="Dark theme"');
-    expect(html).not.toContain('aria-label="Light theme"');
+    expect(html).toContain('aria-label="Appearance"');
+    // The panel is closed on the server: no mode is rendered at all.
+    expect(html).not.toContain('Dark');
   });
 });

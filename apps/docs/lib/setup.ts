@@ -4,7 +4,9 @@
  * The two editions are asymmetric and the asymmetry is the whole point:
  *
  * - **React** ships a pre-compiled stylesheet (tokens + every component's
- *   styles). One import and you are done — no Tailwind in the consumer project.
+ *   styles). One import styles the components with no Tailwind in the consumer
+ *   project. It holds only the classes the components use, so a consumer who
+ *   writes their own Tailwind classes uses `ownLayout` instead.
  * - **Angular** emits Tailwind utility classes and ships no compiled CSS, so
  *   the consumer needs Tailwind v4 *and* an `@source` line pointing at the
  *   `@gremorie` packages. Tailwind v4 skips `node_modules` by default, so
@@ -38,6 +40,8 @@ export interface EditionSetup {
   summary: string;
   /** Extra requirements worth stating outright (empty for React). */
   requirements: readonly string[];
+  /** Replaces `code` when the consumer writes their own Tailwind classes. */
+  ownLayout?: { summary: string; file: string; lang: string; code: string };
 }
 
 export const SETUP: Record<Edition, EditionSetup> = {
@@ -45,12 +49,23 @@ export const SETUP: Record<Edition, EditionSetup> = {
     label: 'React',
     file: 'app/layout.tsx (Next.js) or src/main.tsx (Vite)',
     lang: 'tsx',
-    code: `// Once, in your app entry. Ships tokens + every component's styles,
-// so you do NOT need Tailwind, @theme or @source in your project.
+    code: `// Once, in your app entry. Ships tokens + every component's styles.
+// The components need no Tailwind in your project.
 import '@gremorie/react/styles.css';`,
     summary:
-      'React ships a pre-compiled stylesheet — import it once in your app entry and no Tailwind setup is required.',
+      'React ships a pre-compiled stylesheet — import it once in your app entry and the components need no Tailwind setup.',
     requirements: [],
+    ownLayout: {
+      summary:
+        'Writing your own Tailwind classes (md:hidden, lg:grid-cols-3)? The pre-compiled stylesheet has only the classes the components use, so yours would do nothing. Install Tailwind CSS v4 and @gremorie/tokens, and use this INSTEAD of @gremorie/react/styles.css:',
+      file: 'app/globals.css (Next.js) or src/index.css (Vite)',
+      lang: 'css',
+      code: `@import 'tailwindcss';
+@import '@gremorie/tokens/theme.css';
+
+/* Tailwind v4 skips node_modules by default. Path relative to this file. */
+@source '../node_modules/@gremorie';`,
+    },
   },
   ng: {
     label: 'Angular',
@@ -88,6 +103,18 @@ export function setupAsText(edition: Edition): string {
   if (s.requirements.length > 0) {
     lines.push('', 'Requirements:');
     for (const r of s.requirements) lines.push(`- ${r}`);
+  }
+  if (s.ownLayout) {
+    lines.push(
+      '',
+      s.ownLayout.summary,
+      '',
+      `File: ${s.ownLayout.file}`,
+      '',
+      '```' + s.ownLayout.lang,
+      s.ownLayout.code,
+      '```',
+    );
   }
   return lines.join('\n');
 }
