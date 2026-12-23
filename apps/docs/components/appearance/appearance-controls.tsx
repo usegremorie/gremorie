@@ -99,9 +99,10 @@ const PILL =
  *   ├─ settings       pills: colour (picker in a popover) · tonal · mode
  *   └─ reset          back to the defaults, keeping the saved colours
  *
- * The page is not dimmed and a click on it does not close the panel, so the
- * visitor can scroll and look while choosing. The top-bar button, the close
- * button, Escape and a drag down close it. Must sit inside a TooltipProvider.
+ * The page is not dimmed and stays scrollable, so the visitor can look while
+ * choosing. A click outside the panel closes it, as do the top-bar button, the
+ * close button, Escape and a drag down. A scroll or drag on the page is not a
+ * click, so it leaves the panel open. Must sit inside a TooltipProvider.
  */
 export function AppearanceControls({ lang }: { lang: string }) {
   const t = copyFor(lang);
@@ -110,6 +111,33 @@ export function AppearanceControls({ lang }: { lang: string }) {
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
   const tonalId = useId();
+
+  // vaul keeps a non-modal drawer open on outside presses, so the outside
+  // click is handled here. A click counts only when the press also started
+  // outside: picking an option in the colour popover or the mode select
+  // unmounts it before the click lands, and that must not close the panel.
+  useEffect(() => {
+    if (!open) return;
+    const inside = (target: EventTarget | null) =>
+      target instanceof Element &&
+      target.closest(
+        '[data-slot="appearance-panel"], [data-slot="appearance-trigger"], [data-radix-popper-content-wrapper]',
+      ) !== null;
+    let pressedOutside = false;
+    const onPointerDown = (e: PointerEvent) => {
+      pressedOutside = !inside(e.target);
+    };
+    const onClick = (e: MouseEvent) => {
+      if (pressedOutside && !inside(e.target)) setOpen(false);
+      pressedOutside = false;
+    };
+    document.addEventListener('pointerdown', onPointerDown, true);
+    document.addEventListener('click', onClick, true);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown, true);
+      document.removeEventListener('click', onClick, true);
+    };
+  }, [open]);
 
   // The pre-paint script already applied the saved choice to <html>. After
   // hydration the controls read it back and apply it again, in case React

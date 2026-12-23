@@ -24,6 +24,12 @@
   ],
   "files": [
     {
+      "path": "src/lib/overlay-positions.ts",
+      "content": "import type { ConnectedPosition } from '@angular/cdk/overlay';\n\n/**\n * Where a menu or listbox opens relative to its trigger: below and aligned to\n * the trigger's start, flipping above when it does not fit. Rendered in the\n * CDK overlay (outside the component), like the React edition's Radix portal,\n * so an overflow-hidden ancestor (the Assistant card) never clips it.\n */\nexport const MENU_BELOW_START: ConnectedPosition[] = [\n  {\n    originX: 'start',\n    originY: 'bottom',\n    overlayX: 'start',\n    overlayY: 'top',\n    offsetY: 4,\n  },\n  {\n    originX: 'start',\n    originY: 'top',\n    overlayX: 'start',\n    overlayY: 'bottom',\n    offsetY: -4,\n  },\n];\n\n/** As MENU_BELOW_START, aligned to the trigger's end (menus at the right edge). */\nexport const MENU_BELOW_END: ConnectedPosition[] = [\n  {\n    originX: 'end',\n    originY: 'bottom',\n    overlayX: 'end',\n    overlayY: 'top',\n    offsetY: 4,\n  },\n  {\n    originX: 'end',\n    originY: 'top',\n    overlayX: 'end',\n    overlayY: 'bottom',\n    offsetY: -4,\n  },\n];\n",
+      "type": "registry:component",
+      "target": "src/app/gremorie/ai/overlay-positions.ts"
+    },
+    {
       "path": "src/lib/prompt-input/prompt-input.types.ts",
       "content": "import type { AttachmentData } from '../attachments/attachment.types';\n\nexport type PromptInputState = 'ready' | 'submitted' | 'streaming' | 'error';\n\nexport type PromptInputSize = 'sm' | 'md' | 'lg';\n\nexport type PromptInputVariant = 'default' | 'ghost' | 'bordered';\n\nexport interface PromptInputSubmitEvent {\n  value: string;\n  attachments: readonly AttachmentData[];\n  preventDefault: () => void;\n}\n\nexport interface PromptInputAttachmentError {\n  file: File;\n  reason: 'invalid-mime' | 'too-large' | 'max-count';\n  message: string;\n}\n\nexport interface PromptInputModelOption {\n  id: string;\n  label: string;\n  description?: string;\n  badge?: string;\n  disabled?: boolean;\n}\n",
       "type": "registry:lib",
