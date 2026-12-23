@@ -1,0 +1,121 @@
+---
+title: Prototype with AI
+description: Build a working prototype with the real Gremorie components by describing the screen to Claude, change anything you want, and hand it to development.
+---
+
+import { PrototypePrompt } from '@/components/prototype-prompt';
+
+Describe a screen and get a prototype that works, built with the same
+components your developers install. Gremorie covers any product UI: forms,
+tables, settings, charts, navigation, and the chat and assistant pieces.
+
+You need a Claude account. There is nothing to install and no Git.
+
+## Make your first prototype
+
+<Steps>
+
+<Step>
+
+### Copy the design system
+
+Open the [Gremorie Design System on Claude](https://claude.ai/artifact/XNJA7dSep9ix6rmeinuy7k)
+and copy it to your account. It carries the components, the tokens, the writing
+and accessibility rules, and the instructions Claude follows.
+
+Your copy does not update by itself. When you start a new project, make a new
+copy to get the current components.
+
+</Step>
+
+<Step>
+
+### Paste the prompt
+
+Start a new conversation in Claude and paste this. The screen in it is an
+example: replace that paragraph with yours.
+
+<PrototypePrompt />
+
+</Step>
+
+<Step>
+
+### Keep asking
+
+The prototype opens next to the conversation. Ask for changes in plain words,
+one or two at a time, and check each one before the next.
+
+</Step>
+
+</Steps>
+
+## Write a better request
+
+| Say                        | Example                                                                |
+| -------------------------- | ---------------------------------------------------------------------- |
+| Who uses it, and for what  | "A support agent answering 40 tickets a day"                           |
+| What is on the screen      | "A list on the left, the open ticket in the middle"                    |
+| What the person does       | "Edits the draft, then sends it"                                       |
+| Real content               | Paste real names, titles and numbers. Long ones reveal layout problems |
+| What happens when it fails | "Show what the person sees when the message does not send"             |
+
+More prompts to try:
+
+- "Create a settings page for notifications, grouped by channel. Changes save immediately."
+- "Create a sales dashboard with revenue by month, the top five accounts, and a date filter that changes both."
+- "Create a sign-up flow in three steps. Show the errors next to each field."
+
+## Change anything
+
+A prototype is the place to try things, including ideas the design system does
+not have. Ask for them:
+
+- "Put a sun and a moon inside the Switch."
+- "Make this card fold like a sheet of paper."
+- "Forget the table. Show the same data as a map."
+
+Claude uses a component that already does it, adjusts the real one, or creates a
+new piece, in that order. **The change lives only in your prototype.** It never
+edits the design system, and no other prototype sees it.
+
+## Ask which pieces a screen uses
+
+At any point, about any screen, ask:
+
+```text
+Which pieces does this screen use?
+```
+
+Claude answers with a table read from the prototype as it is now: each piece,
+where it is, whether it is original, modified or new, and a link to its
+documentation. The prototype itself carries no labels or inspection buttons.
+
+## Hand it to development
+
+Send your developers three things:
+
+1. **The prototype link.** It is private until you share it, so share it first.
+2. **The table of pieces.** Each original piece is a component they can install
+   today, in [React or Angular](/get-started/installation). The links go to the
+   props and the code.
+3. **What you changed.** Modified and new pieces are proposals. Decide together
+   whether each one becomes a variation, a new component, or stays an idea.
+
+The prototype shows the decision. It is not the production code: developers
+build the screen in the product with the same components.
+
+## Limits
+
+- **The prototype runs on the React edition.** Component names, parts and looks
+  are the same in Angular, so the table of pieces serves both.
+- **Only the Default theme is included**, in light and dark. The
+  [brand themes](/tokens/theming) are not in the Claude version yet.
+- **ChatGPT, Gemini and Figma** versions are planned and not available yet.
+
+## Next
+
+- [For designers](/get-started/for-designers): how your Figma styles map to the
+  tokens.
+- [Components](/components): every component with a live example.
+- [Corpus](/corpus): the interface patterns and writing rules behind the system.
