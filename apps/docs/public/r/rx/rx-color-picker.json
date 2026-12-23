@@ -17,7 +17,8 @@
   "devDependencies": [],
   "registryDependencies": [
     "rx-utils",
-    "rx-button"
+    "rx-button",
+    "rx-select"
   ],
   "files": [
     {

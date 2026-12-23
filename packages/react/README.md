@@ -12,17 +12,26 @@ Full documentation lives at [gremorie.com](https://gremorie.com).
 npm i @gremorie/react
 ```
 
-Requires React 18 or 19 and Tailwind CSS v4 in the host project.
+Requires React 18 or 19.
 
 ## Styles
 
-Import the pre compiled token stylesheet once, at your app entry. It ships the
-design tokens (colors, radius, light and dark themes) as plain CSS variables,
-so you do not need to wire Tailwind `@theme` yourself.
+Import the pre compiled stylesheet once, at your app entry. It ships the design
+tokens (colors, radius, light and dark themes) and every component's styles, so
+the components work without Tailwind in your project.
+
+```tsx
+import '@gremorie/react/styles.css';
+```
+
+That file has only the classes the components use. To write your own Tailwind
+classes (`md:hidden`, `lg:grid-cols-3`), install Tailwind CSS v4 and
+`@gremorie/tokens`, and use this in your global stylesheet instead:
 
 ```css
 @import 'tailwindcss';
-@import '@gremorie/react/styles.css';
+@import '@gremorie/tokens/theme.css';
+@source '../node_modules/@gremorie';
 ```
 
 ## Usage

@@ -118,7 +118,7 @@ function FeaturedIcon({
     <span
       data-slot="featured-icon"
       data-color={color ?? 'primary'}
-      data-theme={theme ?? 'light'}
+      data-variant={theme ?? 'light'}
       className={cn(
         featuredIconVariants({ size, shape, theme, color }),
         className,
