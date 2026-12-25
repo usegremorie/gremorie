@@ -44,7 +44,7 @@ export function SettingsForm() {
         <CardContent className="flex flex-col gap-4">
           <div className="flex items-center gap-4">
             <Avatar className="size-16">
-              <AvatarFallback>KN</AvatarFallback>
+              <AvatarFallback>MT</AvatarFallback>
             </Avatar>
             <Button variant="outline" size="sm">
               Change avatar
@@ -53,14 +53,14 @@ export function SettingsForm() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-2">
               <Label htmlFor="settings-name">Name</Label>
-              <Input id="settings-name" defaultValue="Kira Nerys" />
+              <Input id="settings-name" defaultValue="Maya Torres" />
             </div>
             <div className="flex flex-col gap-2">
               <Label htmlFor="settings-email">Email</Label>
               <Input
                 id="settings-email"
                 type="email"
-                defaultValue="kira@gremorie.com"
+                defaultValue="maya@gremorie.com"
               />
             </div>
           </div>
