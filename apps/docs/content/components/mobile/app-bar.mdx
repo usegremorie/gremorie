@@ -1,0 +1,190 @@
+---
+title: App Bar
+description: 'The top of a phone screen: its title, the way back and its actions. An optional large title shrinks as the content scrolls.'
+---
+
+import { AppBarPreview } from '@/components/preview/mobile/app-bar';
+import { AppBarBackPreview } from '@/components/preview/mobile/app-bar-back';
+
+## Overview
+
+`AppBar` tells people where they are, takes them back and holds the actions of the screen. With `large`, the title starts big and shrinks once the content scrolls, giving the space back to the content.
+
+Use `large` on the top-level screens, and a back button on the inner ones. To move between the main sections of the app use the [Tab Bar](/components/mobile/tab-bar); for the one main action use the [Fab](/components/mobile/fab).
+
+## Preview
+
+Scroll the screen to see the title shrink.
+
+<ComponentPreview name="mobile/app-bar">
+  <AppBarPreview />
+</ComponentPreview>
+
+## Anatomy
+
+```text
+AppBar                header, sticky to the top, safe-area aware
+├─ AppBarBack         optional: back to the previous screen
+├─ AppBarStart        optional: a logo, an avatar, a menu button
+├─ AppBarTitle        the screen's name, its h1
+└─ AppBarActions      optional: one to three actions
+```
+
+## Installation
+
+<Tabs items={['npm', 'pnpm', 'yarn', 'bun']}>
+  <Tab value="npm">
+
+```bash
+npx gremorie@latest add rx-app-bar
+```
+
+</Tab>
+  <Tab value="pnpm">
+
+```bash
+pnpm dlx gremorie@latest add rx-app-bar
+```
+
+</Tab>
+  <Tab value="yarn">
+
+```bash
+yarn dlx gremorie@latest add rx-app-bar
+```
+
+</Tab>
+  <Tab value="bun">
+
+```bash
+bunx --bun gremorie@latest add rx-app-bar
+```
+
+</Tab>
+</Tabs>
+
+## Usage
+
+<Tabs items={['React', 'Angular']}>
+<Tab value="React">
+
+```tsx
+import {
+  AppBar,
+  AppBarActions,
+  AppBarBack,
+  AppBarTitle,
+} from '@gremorie/rx-navigation';
+import { Button } from '@gremorie/rx-forms';
+import { SearchIcon } from 'lucide-react';
+import Link from 'next/link';
+
+export function FolderBar({ name }: { name: string }) {
+  return (
+    <AppBar large>
+      <AppBarBack label="Back to folders" asChild>
+        <Link href="/folders" />
+      </AppBarBack>
+      <AppBarTitle>{name}</AppBarTitle>
+      <AppBarActions>
+        <Button aria-label="Search" size="icon-lg" variant="ghost">
+          <SearchIcon />
+        </Button>
+      </AppBarActions>
+    </AppBar>
+  );
+}
+```
+
+</Tab>
+<Tab value="Angular">
+
+```html
+<gr-app-bar large>
+  <a gr-app-bar-back label="Back to folders" routerLink="/folders"></a>
+  <gr-app-bar-title>{{ name }}</gr-app-bar-title>
+  <gr-app-bar-actions>
+    <ai-button ariaLabel="Search" size="icon" variant="ghost">
+      <svg><!-- search icon --></svg>
+    </ai-button>
+  </gr-app-bar-actions>
+</gr-app-bar>
+```
+
+```bash
+npx gremorie@latest add ng-app-bar
+```
+
+<AngularSetup />
+
+The back button is an attribute on a native `<a>` or `<button>`, so there is no `asChild`; it draws its own chevron.
+
+</Tab>
+</Tabs>
+
+## API
+
+### `<AppBar>`
+
+| Prop         | Type      | Default | Description                                                   |
+| ------------ | --------- | ------- | ------------------------------------------------------------- |
+| `large`      | `boolean` | `false` | Start with a large title that shrinks as the content scrolls. |
+| `collapseAt` | `number`  | `24`    | Scroll offset, in pixels, past which the large title shrinks. |
+| `expandAt`   | `number`  | `8`     | Scroll offset, in pixels, under which it grows back.          |
+
+### `<AppBarBack>`
+
+| Prop      | Type      | Default  | Description                                                    |
+| --------- | --------- | -------- | -------------------------------------------------------------- |
+| `label`   | `string`  | `"Back"` | The accessible name. Say where it goes when you can.           |
+| `asChild` | `boolean` | `false`  | Renders the child element (a router link) instead of a button. |
+
+### `<AppBarTitle>`
+
+| Prop | Type                            | Default | Description                                    |
+| ---- | ------------------------------- | ------- | ---------------------------------------------- |
+| `as` | `"h1" \| "h2" \| "h3" \| "div"` | `"h1"`  | The element to render. Keep one `h1` per page. |
+
+`AppBarStart` and `AppBarActions` take the props of a `div`.
+
+## Variations
+
+### Sizes
+
+| Bar                  | At the top            | After scrolling       |
+| -------------------- | --------------------- | --------------------- |
+| `large`              | 68px tall, 28px title | 56px tall, 18px title |
+| `large`, with a back | 68px tall, 20px title | 56px tall, 18px title |
+| default              | 56px tall, 18px title | the same              |
+
+### With a back button
+
+<ComponentPreview name="mobile/app-bar-back">
+  <AppBarBackPreview />
+</ComponentPreview>
+
+The title makes room for the back button, and a long one is cut with an ellipsis. The actions keep their size.
+
+### Icons only
+
+For a screen that speaks for itself, such as a photo, hide the title with `className="sr-only"` (Angular: `class="sr-only"`) instead of leaving it out. The page keeps its `h1` and the actions stay at the end of the bar.
+
+## Placement
+
+- Make it the first child of the page, or of the area that scrolls. It sticks to the top of the closest scrolling ancestor and follows its scroll. An ancestor with `overflow: hidden` stops it from sticking.
+- The bar always reserves its full height and only the painted surface shrinks, so the content never jumps.
+- It pads itself with the phone's safe areas. Add `viewport-fit=cover` to the viewport meta for the insets to apply.
+- The line under the bar shows only once the content has scrolled.
+
+## Accessibility
+
+- The root is a `<header>` and the title is the `h1` of the page. If the page already has one, pass `as="h2"` or `as="div"`.
+- The back button has a 44px touch target and a name, "Back" by default.
+- With `prefers-reduced-motion` the title changes size without the transition; with `prefers-reduced-transparency` the bar is solid.
+- Give icon-only actions an accessible name.
+
+## Related
+
+- [Tab Bar](/components/mobile/tab-bar) - the main sections of the app, at the bottom.
+- [Fab](/components/mobile/fab) - the one main action of the screen.
+- [Breadcrumb](/components/navigation/breadcrumb) - the path to a page on wide screens.

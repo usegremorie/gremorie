@@ -1,8 +1,10 @@
 {
   "title": "Mobile",
   "icon": "Smartphone",
-  "description": "Feito para o celular: barra de abas, drawers e sheets.",
+  "description": "Feito para o celular: barra do topo, botão flutuante, barra de abas, drawers e sheets.",
   "pages": [
+    "app-bar",
+    "fab",
     "tab-bar",
     "[Drawer](/en/components/overlays/drawer)",
     "[Sheet](/en/components/overlays/sheet)"

@@ -928,6 +928,20 @@ export const ITEMS: ItemConfig[] = [
     registryDependencies: ['ng-utils'],
   },
   {
+    name: 'ng-fab',
+    framework: 'ng',
+    title: 'Fab (Angular)',
+    description:
+      'Floating action button for phone screens - the one main action, a 64px circle fixed to the bottom corner, safe-area aware, or static as the action of a TabBar. Busy and disabled states, works as a menu trigger (button[gr-fab], a[gr-fab]). Mirrors React Fab from @gremorie/rx-forms.',
+    categories: ['forms'],
+    packageRoot: 'packages/ng-forms',
+    sourceFiles: ['src/lib/fab/fab.ts', 'src/lib/fab/index.ts'],
+    targetPrefix: 'src/app/gremorie/fab',
+    srcStrip: 'src/lib/fab/',
+    dependencies: ['@angular/core', 'class-variance-authority'],
+    registryDependencies: ['ng-utils'],
+  },
+  {
     name: 'ng-field',
     framework: 'ng',
     title: 'Field (Angular)',
@@ -1245,6 +1259,20 @@ export const ITEMS: ItemConfig[] = [
   // Angular: navigation
   // ---------------------------------------------------------------------------
   {
+    name: 'ng-app-bar',
+    framework: 'ng',
+    title: 'App Bar (Angular)',
+    description:
+      'Top bar for phone screens - AppBar, AppBarBack, AppBarStart, AppBarTitle, AppBarActions. Optional large title that shrinks as the content scrolls, without moving the content. Safe-area aware. Mirrors React AppBar from @gremorie/rx-navigation.',
+    categories: ['navigation'],
+    packageRoot: 'packages/ng-navigation',
+    sourceFiles: ['src/lib/app-bar/app-bar.ts', 'src/lib/app-bar/index.ts'],
+    targetPrefix: 'src/app/gremorie/app-bar',
+    srcStrip: 'src/lib/app-bar/',
+    dependencies: ['@angular/core', '@angular/common'],
+    registryDependencies: ['ng-utils'],
+  },
+  {
     name: 'ng-breadcrumb',
     framework: 'ng',
     title: 'Breadcrumb (Angular)',
@@ -1332,7 +1360,7 @@ export const ITEMS: ItemConfig[] = [
     framework: 'ng',
     title: 'Tab Bar (Angular)',
     description:
-      'Bottom tab bar for phone screens - TabBar, TabBarItem (gr-tab-bar, gr-tab-bar-item, a[gr-tab-bar-item]). Three looks on one API: material, ios and floating. Badges, hide on scroll, safe-area aware. Mirrors React TabBar from @gremorie/rx-navigation.',
+      'Bottom tab bar for phone screens - TabBar, TabBarItem (gr-tab-bar, gr-tab-bar-item, a[gr-tab-bar-item]). Three looks on one API: material, ios and floating. An optional main action beside the bar (grTabBarAction). Badges, hide on scroll, safe-area aware. Mirrors React TabBar from @gremorie/rx-navigation.',
     categories: ['navigation'],
     packageRoot: 'packages/ng-navigation',
     sourceFiles: ['src/lib/tab-bar/tab-bar.ts', 'src/lib/tab-bar/index.ts'],
@@ -1761,6 +1789,20 @@ export const ITEMS: ItemConfig[] = [
     targetPrefix: 'src/components/gremorie/forms/input',
     srcStrip: 'src/lib/input/',
     dependencies: [],
+    registryDependencies: ['rx-utils'],
+  },
+  {
+    name: 'rx-fab',
+    framework: 'rx',
+    title: 'Fab (React)',
+    description:
+      'Floating action button for phone screens - the one main action, a 64px circle fixed to the bottom corner, safe-area aware, or static as the action of a TabBar. Busy and disabled states, works as a menu trigger, asChild for router links.',
+    categories: ['forms'],
+    packageRoot: 'packages/rx-forms',
+    sourceFiles: ['src/lib/fab/fab.tsx'],
+    targetPrefix: 'src/components/gremorie/forms/fab',
+    srcStrip: 'src/lib/fab/',
+    dependencies: ['radix-ui', 'class-variance-authority', 'lucide-react'],
     registryDependencies: ['rx-utils'],
   },
   {
@@ -2349,6 +2391,20 @@ export const ITEMS: ItemConfig[] = [
   // React (rx-*): navigation primitives
   // ---------------------------------------------------------------------------
   {
+    name: 'rx-app-bar',
+    framework: 'rx',
+    title: 'App Bar (React)',
+    description:
+      'Top bar for phone screens - AppBar, AppBarBack, AppBarStart, AppBarTitle, AppBarActions. Optional large title that shrinks as the content scrolls, without moving the content. Safe-area aware, asChild for router links.',
+    categories: ['navigation'],
+    packageRoot: 'packages/rx-navigation',
+    sourceFiles: ['src/lib/app-bar/app-bar.tsx'],
+    targetPrefix: 'src/components/gremorie/navigation/app-bar',
+    srcStrip: 'src/lib/app-bar/',
+    dependencies: ['radix-ui', 'lucide-react'],
+    registryDependencies: ['rx-utils'],
+  },
+  {
     name: 'rx-breadcrumb',
     framework: 'rx',
     title: 'Breadcrumb (React)',
@@ -2431,7 +2487,7 @@ export const ITEMS: ItemConfig[] = [
     framework: 'rx',
     title: 'Tab Bar (React)',
     description:
-      'Bottom tab bar for phone screens - TabBar, TabBarItem. Three looks on one API: material (full-width bar with a pill indicator), ios (floating translucent capsule) and floating (compact icon-only pill). Badges, hide on scroll, safe-area aware, asChild for router links.',
+      'Bottom tab bar for phone screens - TabBar, TabBarItem. Three looks on one API: material (full-width bar with a pill indicator), ios (floating translucent capsule) and floating (compact icon-only pill). An optional main action (a Fab) beside the bar. Badges, hide on scroll, safe-area aware, asChild for router links.',
     categories: ['navigation'],
     packageRoot: 'packages/rx-navigation',
     sourceFiles: ['src/lib/tab-bar/tab-bar.tsx'],

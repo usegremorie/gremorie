@@ -1,7 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
 
-import { TabBar, TabBarItem } from './tab-bar';
+import { BrnPopoverContent } from '@spartan-ng/brain/popover';
+
+import { Fab } from '@gremorie/ng-forms';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  PopoverTriggerDirective,
+} from '@gremorie/ng-overlays';
+
+import { TabBar, TabBarAction, TabBarItem } from './tab-bar';
 
 /**
  * # Tab Bar
@@ -20,7 +30,21 @@ const meta: Meta<TabBar> = {
   component: TabBar,
   tags: ['autodocs'],
   parameters: { layout: 'centered' },
-  decorators: [moduleMetadata({ imports: [TabBar, TabBarItem] })],
+  decorators: [
+    moduleMetadata({
+      imports: [
+        TabBar,
+        TabBarAction,
+        TabBarItem,
+        Fab,
+        DropdownMenu,
+        DropdownMenuContent,
+        DropdownMenuItem,
+        BrnPopoverContent,
+        PopoverTriggerDirective,
+      ],
+    }),
+  ],
   args: { variant: 'material', labels: 'always' },
   argTypes: {
     variant: {
@@ -53,16 +77,18 @@ const USER = SVG(
   '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
 );
 
+const PLUS = SVG('<path d="M5 12h14"/><path d="M12 5v14"/>');
+
 /** A phone-sized frame so the fixed bar sits inside the story. */
 const phone = (bar: string) => `
   <div class="relative h-[560px] w-[375px] overflow-hidden rounded-[2.5rem] border border-border bg-background">
     <div class="space-y-3 p-6">
-      <div class="h-20 rounded-xl bg-muted"></div>
-      <div class="h-20 rounded-xl bg-muted"></div>
-      <div class="h-20 rounded-xl bg-muted"></div>
-      <div class="h-20 rounded-xl bg-muted"></div>
-      <div class="h-20 rounded-xl bg-muted"></div>
-      <div class="h-20 rounded-xl bg-muted"></div>
+      <div class="h-20 rounded-xl bg-(--chart-1)"></div>
+      <div class="h-20 rounded-xl bg-(--chart-2)"></div>
+      <div class="h-20 rounded-xl bg-(--chart-3)"></div>
+      <div class="h-20 rounded-xl bg-(--chart-4)"></div>
+      <div class="h-20 rounded-xl bg-(--chart-5)"></div>
+      <div class="h-20 rounded-xl bg-(--chart-1)"></div>
     </div>
     ${bar}
   </div>
@@ -104,4 +130,38 @@ export const Floating: Story = { args: { variant: 'floating' }, render: demo };
 export const ActiveLabelOnly: Story = {
   args: { variant: 'material', labels: 'active' },
   render: demo,
+};
+
+/**
+ * Icons only, in any look: each label becomes the accessible name and a
+ * tooltip.
+ */
+export const IconsOnly: Story = {
+  args: { variant: 'ios', labels: 'never' },
+  render: demo,
+};
+
+/** Four destinations and the screen's main action, a Fab that opens a menu. */
+export const WithAction: Story = {
+  args: { variant: 'ios' },
+  render: (args) => ({
+    props: { ...args, tab: 'home' },
+    template: phone(`
+      <gr-tab-bar class="absolute" [variant]="variant" [labels]="labels" [(value)]="tab">
+        <gr-tab-bar-item value="home" label="Home">${HOME}</gr-tab-bar-item>
+        <gr-tab-bar-item value="search" label="Search">${SEARCH}</gr-tab-bar-item>
+        <gr-tab-bar-item value="library" label="Library">${LIBRARY}</gr-tab-bar-item>
+        <gr-tab-bar-item value="inbox" label="Inbox" [badge]="3">${BELL}</gr-tab-bar-item>
+        <gr-dropdown-menu grTabBarAction align="end" sideOffset="8">
+          <button gr-fab grPopoverTrigger label="Create" position="static">${PLUS}</button>
+          <ng-template brnPopoverContent>
+            <gr-dropdown-menu-content>
+              <gr-dropdown-menu-item>New note</gr-dropdown-menu-item>
+              <gr-dropdown-menu-item>New folder</gr-dropdown-menu-item>
+            </gr-dropdown-menu-content>
+          </ng-template>
+        </gr-dropdown-menu>
+      </gr-tab-bar>
+    `),
+  }),
 };

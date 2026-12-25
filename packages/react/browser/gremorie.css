@@ -4,3 +4,13 @@
  */
 @import '../styles/gremorie.css';
 @source "../../rx-artifacts/src/**/*.{ts,tsx}";
+
+/*
+ * The table a chart keeps for screen readers. A prototype often sizes a chart
+ * with a rule for every child of its box, which would stretch this one too and
+ * make the page scroll sideways.
+ */
+[data-slot='chart'] + .sr-only {
+  height: 1px !important;
+  width: 1px !important;
+}

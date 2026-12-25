@@ -67,8 +67,8 @@ export class InputGroup {
 
   protected readonly computedClass = computed(() =>
     cn(
-      'group/input-group border-input bg-field shadow-xs relative flex w-full items-center rounded-sm border outline-none transition-[color,box-shadow]',
-      'h-9 has-[>textarea]:h-auto has-[>gr-input-group-textarea]:h-auto',
+      'group/input-group border-transparent bg-field relative flex w-full items-center rounded-sm border outline-none transition-[color,box-shadow]',
+      'h-8 has-[>textarea]:h-auto has-[>gr-input-group-textarea]:h-auto',
       'has-[>[data-align=inline-start]]:[&>input]:pl-2',
       'has-[>[data-align=inline-end]]:[&>input]:pr-2',
       'has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3',
@@ -80,8 +80,10 @@ export class InputGroup {
       'has-[>[data-align=inline-end]]:[&>gr-input-group-input>input]:pr-2',
       'has-[>[data-align=block-start]]:[&>gr-input-group-input>input]:pb-3',
       'has-[>[data-align=block-end]]:[&>gr-input-group-input>input]:pt-3',
-      'has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-1',
+      'has-[[data-slot=input-group-control]:focus-visible]:border-ring has-[[data-slot=input-group-control]:focus-visible]:ring-3 has-[[data-slot=input-group-control]:focus-visible]:ring-ring/50',
       'has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive',
+      // Disabled state: the whole field fades, as Input does.
+      'has-[[data-slot=input-group-control]:disabled]:opacity-50 data-[disabled=true]:opacity-50',
       this.class(),
     ),
   );
@@ -93,7 +95,7 @@ export type InputGroupAddonAlign =
 // `has-[>button]` cannot see through the `gr-input-group-button` host, so each
 // button rule has a twin keyed on that host.
 const inputGroupAddonVariants = cva(
-  "text-muted-foreground flex h-auto cursor-text select-none items-center justify-center gap-2 py-1.5 text-sm font-medium group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-sm [&>svg:not([class*='size-'])]:size-4",
+  "text-muted-foreground flex h-auto cursor-text select-none items-center justify-center gap-2 py-1.5 text-sm font-medium [&>kbd]:rounded-sm [&>svg:not([class*='size-'])]:size-4",
   {
     variants: {
       align: {
@@ -332,7 +334,7 @@ export class InputGroupInput implements ControlValueAccessor {
       'h-8 w-full min-w-0 rounded-sm border border-transparent bg-field px-3 py-1 text-base transition-[color,box-shadow] outline-none selection:bg-primary selection:text-primary-foreground file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
       'focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50',
       'aria-invalid:border-destructive aria-invalid:ring-destructive/20',
-      'flex-1 rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0',
+      'flex-1 rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0 disabled:opacity-100',
       this.class(),
     ),
   );
@@ -427,7 +429,7 @@ export class InputGroupTextarea {
   protected readonly computedClass = computed(() =>
     cn(
       'field-sizing-content min-h-16 w-full bg-transparent px-3 text-base outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
-      'flex-1 resize-none rounded-none border-0 bg-transparent py-3 shadow-none focus-visible:ring-0',
+      'flex-1 resize-none rounded-none border-0 bg-transparent py-3 shadow-none focus-visible:ring-0 disabled:opacity-100',
       this.class(),
     ),
   );

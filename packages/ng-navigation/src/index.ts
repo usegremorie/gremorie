@@ -1,3 +1,12 @@
+// AppBar
+export {
+  AppBar,
+  AppBarStart,
+  AppBarBack,
+  AppBarTitle,
+  AppBarActions,
+} from './lib/app-bar';
+
 // Breadcrumb
 export {
   Breadcrumb,
@@ -95,6 +104,7 @@ export {
 // TabBar
 export {
   TabBar,
+  TabBarAction,
   TabBarItem,
   tabBarVariants,
   type TabBarLabels,

@@ -110,7 +110,7 @@ export const NAV: NavSection[] = [
         key: 'buttons',
         label: 'Buttons',
         icon: SquareMousePointer,
-        items: ['button', 'button-group', 'toggle', 'toggle-group'],
+        items: ['button', 'button-group', 'fab', 'toggle', 'toggle-group'],
       },
       {
         key: 'text',
@@ -208,11 +208,13 @@ export const NAV: NavSection[] = [
         label: 'Navigation',
         icon: Navigation,
         items: [
+          'app-bar',
           'breadcrumb',
           'menubar',
           'navigation-menu',
           'pagination',
           'sidebar',
+          'tab-bar',
           'tabs',
         ],
       },

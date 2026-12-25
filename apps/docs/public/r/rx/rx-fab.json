@@ -1,0 +1,36 @@
+{
+  "$schema": "https://gremorie.com/schema/registry-item.json",
+  "name": "rx-fab",
+  "type": "registry:block",
+  "framework": "rx",
+  "title": "Fab (React)",
+  "description": "Floating action button for phone screens - the one main action, a 64px circle fixed to the bottom corner, safe-area aware, or static as the action of a TabBar. Busy and disabled states, works as a menu trigger, asChild for router links.",
+  "categories": [
+    "forms"
+  ],
+  "dependencies": [
+    "radix-ui",
+    "class-variance-authority",
+    "lucide-react",
+    "@gremorie/rx-core"
+  ],
+  "devDependencies": [],
+  "registryDependencies": [
+    "rx-utils"
+  ],
+  "files": [
+    {
+      "path": "src/lib/fab/fab.tsx",
+      "content": "'use client';\n\nimport { cva } from 'class-variance-authority';\nimport { Loader2Icon } from 'lucide-react';\nimport { Slot } from 'radix-ui';\nimport * as React from 'react';\n\nimport { cn } from '@gremorie/rx-core';\n\n/**\n * Fab - the floating action button: the one main action of a phone screen, in\n * the bottom corner, within thumb reach.\n *\n *   <Fab label=\"New note\" icon={PlusIcon} />\n *\n * `fixed` (default) docks it to the viewport corner, clear of the safe areas.\n * `static` leaves placement to the parent, e.g. the `action` of a TabBar. To\n * show a fixed one inside a frame, pass `className=\"absolute\"` on a positioned\n * parent.\n *\n * It forwards props and ref, so it works as a menu trigger\n * (`<DropdownMenuTrigger asChild><Fab … /></DropdownMenuTrigger>`) and stays\n * tinted while the menu is open.\n *\n * Busy and disabled still take the tap: it must not fall through to the\n * content under the button.\n */\n\ntype FabPosition = 'fixed' | 'static';\n\nconst fabVariants = cva(\n  'inline-flex size-16 shrink-0 cursor-pointer items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-[background-color,scale] duration-(--duration-fast) ease-standard outline-none select-none not-disabled:not-aria-disabled:hover:bg-primary-hover not-disabled:not-aria-disabled:active:scale-95 focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default disabled:opacity-50 aria-disabled:cursor-default aria-disabled:not-aria-busy:opacity-50 aria-expanded:bg-primary-hover motion-reduce:transition-none motion-reduce:active:scale-100 [&_svg]:pointer-events-none [&_svg]:size-6 [&_svg]:shrink-0',\n  {\n    variants: {\n      position: {\n        fixed:\n          'fixed right-[max(env(safe-area-inset-right),--spacing(4))] bottom-[max(env(safe-area-inset-bottom),--spacing(4))] z-40',\n        static: '',\n      },\n    },\n    defaultVariants: { position: 'fixed' },\n  },\n);\n\ninterface FabProps extends Omit<\n  React.ComponentProps<'button'>,\n  'aria-label' | 'children'\n> {\n  /** What the button does. Its accessible name, since only the icon shows. */\n  label: string;\n  /** Icon component, e.g. a lucide icon. */\n  icon: React.ElementType;\n  /** Docked to the viewport corner, or placed by the parent. */\n  position?: FabPosition;\n  /** The action is running: shows a spinner, keeps focus and ignores presses. */\n  busy?: boolean;\n  /** Disables the button. */\n  disabled?: boolean;\n  /** Render the child element (a router Link) instead of a button. */\n  asChild?: boolean;\n  /** Extra classes merged onto the button. */\n  className?: string;\n  /** The element to render when `asChild`, e.g. `<Link href=\"/new\" />`. */\n  children?: React.ReactNode;\n}\n\nconst PRESS_KEYS = ['Enter', ' ', 'ArrowDown'];\n\nfunction block(event: React.SyntheticEvent) {\n  event.preventDefault();\n  event.stopPropagation();\n}\n\n/** Capture handlers, so a menu trigger wrapping the button is held off too. */\nconst INERT = {\n  'aria-disabled': true,\n  onClickCapture: block,\n  onPointerDownCapture: block,\n  onKeyDownCapture: (event: React.KeyboardEvent) => {\n    if (PRESS_KEYS.includes(event.key)) block(event);\n  },\n};\n\nfunction Fab({\n  className,\n  label,\n  icon: Icon,\n  position = 'fixed',\n  busy = false,\n  disabled = false,\n  asChild = false,\n  children,\n  ...props\n}: FabProps) {\n  const content = busy ? (\n    <Loader2Icon aria-hidden=\"true\" className=\"animate-spin\" />\n  ) : (\n    <Icon aria-hidden=\"true\" />\n  );\n\n  const shared = {\n    ...props,\n    // A native disabled button is inert on its own; a link or a busy button\n    // (which keeps focus) is not.\n    ...(busy || (disabled && asChild) ? INERT : null),\n    'aria-busy': busy || undefined,\n    'aria-label': label,\n    'data-position': position,\n    'data-slot': 'fab',\n    className: cn(fabVariants({ position }), className),\n  };\n\n  if (asChild) {\n    return (\n      <Slot.Root {...shared} {...(disabled ? { tabIndex: -1 } : null)}>\n        {React.isValidElement(children)\n          ? React.cloneElement(children, undefined, content)\n          : children}\n      </Slot.Root>\n    );\n  }\n  return (\n    <button type=\"button\" {...shared} disabled={disabled}>\n      {content}\n    </button>\n  );\n}\n\nexport { Fab, fabVariants };\nexport type { FabProps, FabPosition };\n",
+      "type": "registry:component",
+      "target": "src/components/gremorie/forms/fab/fab.tsx"
+    }
+  ],
+  "cssVars": {},
+  "usage": {
+    "whenToUse": "TBD - document when to use rx-fab.",
+    "whenNotToUse": "TBD - document when to reach for something else.",
+    "bestPractices": [],
+    "antipatterns": []
+  }
+}

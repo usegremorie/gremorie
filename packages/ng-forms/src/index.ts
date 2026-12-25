@@ -5,6 +5,8 @@ export {
   type ButtonSize,
   type ButtonVariant,
 } from './lib/button';
+// Fab
+export { Fab, fabVariants, type FabPosition } from './lib/fab';
 // Input
 export { Input } from './lib/input';
 // Label

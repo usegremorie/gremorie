@@ -40,8 +40,10 @@ export default [
       '@angular-eslint/component-selector': [
         'error',
         {
-          type: 'element',
+          // Attribute components (`a[gr-app-bar-back]`) keep the native element.
+          type: ['element', 'attribute'],
           prefix: [
+            'gr-app-bar',
             'gr-breadcrumb',
             'gr-pagination',
             'gr-tab-bar',

@@ -104,7 +104,7 @@ A edição Angular deste componente hoje é entregue a partir do código-fonte (
 
 ### `<InputGroup>`
 
-O wrapper. Sempre renderiza com `role="group"` e `data-slot="input-group"`. Controla a superfície visual (borda, shadow, focus ring, error ring) com base no estado do controle interno via `:has()`.
+O wrapper. Sempre renderiza com `role="group"` e `data-slot="input-group"`. Controla a superfície visual (preenchimento, borda, focus ring, error ring, opacidade de disabled) com base no estado do controle interno via `:has()`. Tem a mesma altura, borda e estados do `Input`, então os dois se alinham em um formulário.
 
 Estende todos os `React.ComponentProps<"div">`.
 
@@ -232,7 +232,7 @@ A dica de teclado estática fica fora da ordem de tabulação e nunca rouba o fo
 - **Click-through**: clicar em um addon (em qualquer lugar exceto um button aninhado) foca o input interno, combinando com o comportamento nativo de `<label>` que os usuários esperam de ícones de prefixo.
 - **Estado de focus**: o grupo lê `:has([data-slot=input-group-control]:focus-visible)` para que a superfície inteira mostre o focus ring de uma vez.
 - **Estado invalid**: definir `aria-invalid="true"` no controle interno propaga o ring destructive para o grupo inteiro.
-- **Estado disabled**: definir `data-disabled="true"` no grupo esmaece todos os addons via `group-data-[disabled=true]/input-group:opacity-50`.
+- **Estado disabled**: desabilitar o controle interno esmaece o grupo inteiro, incluindo os addons. Definir `data-disabled="true"` no grupo faz o mesmo.
 
 ## Relacionados
 

@@ -104,7 +104,7 @@ The Angular edition of this component ships from source today (see the workbench
 
 ### `<InputGroup>`
 
-The wrapper. Always renders with `role="group"` and `data-slot="input-group"`. Drives the visual surface (border, shadow, focus ring, error ring) based on the inner control's state via `:has()`.
+The wrapper. Always renders with `role="group"` and `data-slot="input-group"`. Drives the visual surface (fill, border, focus ring, error ring, disabled fade) based on the inner control's state via `:has()`. It has the same height, border and states as `Input`, so the two line up in a form.
 
 Extends all `React.ComponentProps<"div">`.
 
@@ -232,7 +232,7 @@ Static keyboard hint stays out of the tab order and never steals focus.
 - **Click-through**: clicking on an addon (anywhere except a nested button) focuses the inner input, matching the native `<label>` behaviour users expect from prefix icons.
 - **Focus state**: the group reads `:has([data-slot=input-group-control]:focus-visible)` so the entire surface shows the focus ring at once.
 - **Invalid state**: setting `aria-invalid="true"` on the inner control propagates the destructive ring to the whole group.
-- **Disabled state**: setting `data-disabled="true"` on the group dims all addons via `group-data-[disabled=true]/input-group:opacity-50`.
+- **Disabled state**: disabling the inner control dims the whole group, addons included. Setting `data-disabled="true"` on the group does the same.
 
 ## Related
 
