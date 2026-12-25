@@ -135,7 +135,8 @@ function NumberField({
       tabIndex={-1}
       aria-label={direction === 1 ? 'Increase' : 'Decrease'}
       disabled={disabled || (direction === 1 ? atMax : atMin)}
-      className={stepButtonClass}
+      // A disabled field already fades as a whole.
+      className={cn(stepButtonClass, disabled && 'disabled:opacity-100')}
       onPointerDown={(e) => {
         e.preventDefault();
         startHold(direction);

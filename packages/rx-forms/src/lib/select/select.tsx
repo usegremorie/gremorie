@@ -87,6 +87,21 @@ function firstTextRect(root: Element): DOMRect | null {
   return null;
 }
 
+/** Radix keeps the item-aligned listbox this far from the window edges. */
+const VIEWPORT_MARGIN = 10;
+
+/** `shift`, cut short where it would carry the box past the window margin. */
+function shiftInside(
+  shift: number,
+  start: number,
+  end: number,
+  windowSize: number,
+): number {
+  return shift > 0
+    ? Math.min(shift, Math.max(0, windowSize - VIEWPORT_MARGIN - end))
+    : Math.max(shift, Math.min(0, VIEWPORT_MARGIN - start));
+}
+
 /**
  * Settles item-aligned placement on measured boxes. Radix places the listbox
  * with integer math (`parseInt` of paddings and borders, `offsetTop`), which
@@ -94,7 +109,9 @@ function firstTextRect(root: Element): DOMRect | null {
  * scaling, browser zoom), leaving the selected item slightly below the
  * trigger. Once Radix has placed it, the listbox is shifted by whatever still
  * separates the selected item's text from the trigger's value text, the same
- * measurement the Angular edition positions with.
+ * measurement the Angular edition positions with. Near a window edge Radix
+ * gives up the alignment to keep every option on screen; the shift stops at
+ * the same margin, so it never undoes that.
  */
 function settleItemAligned(content: HTMLDivElement): () => void {
   const frame = requestAnimationFrame(() => {
@@ -109,8 +126,19 @@ function settleItemAligned(content: HTMLDivElement): () => void {
     const to = firstTextRect(value);
     const from = firstTextRect(item);
     if (to && from) {
-      const dx = to.left - from.left;
-      const dy = to.top - from.top;
+      const box = content.getBoundingClientRect();
+      const dx = shiftInside(
+        to.left - from.left,
+        box.left,
+        box.right,
+        window.innerWidth,
+      );
+      const dy = shiftInside(
+        to.top - from.top,
+        box.top,
+        box.bottom,
+        window.innerHeight,
+      );
       if (Math.abs(dx) > 0.01 || Math.abs(dy) > 0.01) {
         content.style.translate = `${dx}px ${dy}px`;
       }

@@ -54,7 +54,7 @@ import {
  *
  * | Token | Used for |
  * | --- | --- |
- * | `--input` | group border |
+ * | `--field` | group fill, same as `Input` |
  * | `--ring` | focus ring (from inner control) |
  * | `--destructive` | invalid state (from inner control) |
  * | `--muted-foreground` | addon text/icons |

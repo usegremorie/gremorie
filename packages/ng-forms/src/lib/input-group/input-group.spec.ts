@@ -62,6 +62,13 @@ describe('InputGroup', () => {
     expect(addons[1].getAttribute('data-align')).toBe('inline-end');
   });
 
+  it('has the height and border of gr-input', () => {
+    const group = render().querySelector('[data-slot="input-group"]')!;
+    expect(group.classList).toContain('h-8');
+    expect(group.classList).toContain('border-transparent');
+    expect(group.className).not.toContain('shadow-xs');
+  });
+
   it('renders the addon button', () => {
     expect(
       render().querySelector('[data-slot="input-group-button"]'),

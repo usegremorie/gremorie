@@ -798,6 +798,9 @@ export const PromptInput = ({
         <InputGroup
           className={cn(
             '@container/prompt-input overflow-hidden rounded-xl border-transparent bg-card shadow-none ring-1 ring-border',
+            // The composer is a card, not a field: a thin focus ring, and only the
+            // textarea fades when disabled (its buttons stay usable).
+            'has-[[data-slot=input-group-control]:focus-visible]:border-transparent has-[[data-slot=input-group-control]:focus-visible]:ring-1 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:disabled]:opacity-100',
             layout === 'inline' &&
               'h-auto flex-row items-end gap-1 p-2 [&_[data-slot=input-group-control]]:min-h-8 [&_[data-slot=input-group-control]]:px-1.5 [&_[data-slot=input-group-control]]:py-1.5',
           )}
@@ -999,7 +1002,10 @@ export const PromptInputTextarea = ({
 
   return (
     <InputGroupTextarea
-      className={cn('field-sizing-content max-h-48 min-h-16', className)}
+      className={cn(
+        'field-sizing-content max-h-48 min-h-16 disabled:opacity-50',
+        className,
+      )}
       name="message"
       onCompositionEnd={() => setIsComposing(false)}
       onCompositionStart={() => setIsComposing(true)}
