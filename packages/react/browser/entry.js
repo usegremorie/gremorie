@@ -13,6 +13,8 @@ import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 
+import { htmlProps } from './html-props.js';
+
 export * from '../dist/index.js';
 export * from '@gremorie/rx-artifacts';
 
@@ -20,7 +22,9 @@ export * from '@gremorie/rx-artifacts';
 export * as Recharts from 'recharts';
 
 /** JSX without a compiler: html`<${Button} onClick=${save}>Save<//>` */
-export const html = htm.bind(React.createElement);
+export const html = htm.bind((type, props, ...children) =>
+  React.createElement(type, htmlProps(props), ...children),
+);
 
 export { createPortal, createRoot, React };
 
