@@ -36,7 +36,7 @@ import { buttonVariants, cn } from '@gremorie/ng-core';
  * state, and `min` / `max` / `dateDisabled` constraints. It emits the same
  * per-cell state react-day-picker exposes — surfaced here as
  * `data-selected-single` / `data-range-*` / `data-today` / `data-outside` / `data-disabled` host
- * attributes — so the verbatim KDS class strings (which key off those
+ * attributes — so the shared class strings (which key off those
  * attributes) render identically across editions.
  *
  * Single-date selection (`mode="single"`), matching the React default and the

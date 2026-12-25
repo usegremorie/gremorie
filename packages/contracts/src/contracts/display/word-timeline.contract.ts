@@ -6,7 +6,7 @@ import { defineContract } from '../../types';
  * `@gremorie/ng-display` (`gr-word-timeline`), with `[(value)]` two-way binding.
  *
  * Storybook only, on purpose: no page on the docs site, no registry entry, no
- * workbench nav (Kal, 2026-11-13). Both editions live in their Storybooks.
+ * workbench nav (2026-11-13). Both editions live in their Storybooks.
  * Ask before adding docs for it.
  */
 export const wordTimeline = defineContract({

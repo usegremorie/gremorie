@@ -106,7 +106,7 @@ export const Destructive: Story = {
 
 /**
  * Intent conveyed through the leading icon — info, success and warning all use
- * the `default` variant per the KDS guidance.
+ * the `default` variant per the Gremorie guidance.
  */
 export const Intents: Story = {
   render: () => (

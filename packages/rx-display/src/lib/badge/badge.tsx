@@ -8,12 +8,10 @@ import { cn } from '@gremorie/rx-core';
  * Badge - compact label for status, counts and tags.
  *
  * Renders a `<span>` (or any element
- * via `asChild`) styled by `class-variance-authority`. KDS treats
+ * via `asChild`) styled by `class-variance-authority`. Gremorie treats
  * Badge as a static label primitive - interactive selection-style
  * chips belong to `ToggleGroup` (Phase 4).
  *
- * Per ADR-012, this primitive ships under
- * `@kalvner/kds/display/badge` with `cn` imported by relative path.
  * Variants are token-driven (`bg-primary`, `bg-destructive`,
  * `border-border`) so theme changes flow through automatically.
  *

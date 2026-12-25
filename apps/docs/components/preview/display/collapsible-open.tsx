@@ -18,8 +18,8 @@ export function CollapsibleOpenPreview() {
         </Button>
       </CollapsibleTrigger>
       <CollapsibleContent className="mt-2 rounded-md border p-4 text-sm text-muted-foreground">
-        Nog is the chief engineer of the Kalvner crew. Implements code, infra,
-        and ships. Backs up before destructive changes. Never commits secrets.
+        Ana leads the platform team. She works on code and infrastructure,
+        reviews releases, and writes the guides new teammates start from.
       </CollapsibleContent>
     </Collapsible>
   );

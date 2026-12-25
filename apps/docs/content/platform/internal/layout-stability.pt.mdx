@@ -1,11 +1,11 @@
 ---
 title: Layout & stability
-description: Como o KDS pensa sobre estabilidade de layout, Cumulative Layout Shift (CLS), e os padrões que aplicamos para manter as interfaces paradas.
+description: Como o Gremorie pensa sobre estabilidade de layout, Cumulative Layout Shift (CLS), e os padrões que aplicamos para manter as interfaces paradas.
 ---
 
-O KDS trata **estabilidade de layout** como uma preocupação fundamental, em pé de igualdade com acessibilidade e contraste de cor. Layouts que se movem involuntariamente depois do primeiro paint causam cliques errados, quebra do fluxo de leitura e dano desproporcional a usuários com deficiências cognitivas ou magnificadores de tela. Eles também derrubam as pontuações de Core Web Vitals e, por extensão, a visibilidade em busca.
+O Gremorie trata **estabilidade de layout** como uma preocupação fundamental, em pé de igualdade com acessibilidade e contraste de cor. Layouts que se movem involuntariamente depois do primeiro paint causam cliques errados, quebra do fluxo de leitura e dano desproporcional a usuários com deficiências cognitivas ou magnificadores de tela. Eles também derrubam as pontuações de Core Web Vitals e, por extensão, a visibilidade em busca.
 
-Esta página explica o que é layout shift, por que acontece, e os padrões que o KDS usa para preveni-lo em primitives, patterns e os apps que os consomem.
+Esta página explica o que é layout shift, por que acontece, e os padrões que o Gremorie usa para preveni-lo em primitives, patterns e os apps que os consomem.
 
 ## What is Cumulative Layout Shift
 
@@ -46,11 +46,11 @@ Um único banner de 100px injetando no topo de um viewport de 1080px de altura j
 
 5. **Scrollbar aparecendo tarde.** Uma página que cresce além da altura do viewport materializa uma scrollbar vertical de 16px de largura. Sem `scrollbar-gutter: stable`, esses 16px são tomados do layout — cada coluna re-flui horizontalmente no primeiro scroll.
 
-## KDS patterns to prevent shift
+## Gremorie patterns to prevent shift
 
 ### Media primitives reserve space
 
-Todo componente que renderiza content de tamanho variável (`<Avatar>`, `<Image>`, `<Card>` com imagem de capa, charts) declara ou um par explícito de `width`/`height` ou um `aspect-ratio` em CSS. O container de chart (KDS Phase 4) é `aspect-ratio: 16 / 9` por default; `<Avatar>` é quadrado; `<Image>` exige dimensões explícitas e faz lint se faltarem.
+Todo componente que renderiza content de tamanho variável (`<Avatar>`, `<Image>`, `<Card>` com imagem de capa, charts) declara ou um par explícito de `width`/`height` ou um `aspect-ratio` em CSS. O container de chart (Gremorie Phase 4) é `aspect-ratio: 16 / 9` por default; `<Avatar>` é quadrado; `<Image>` exige dimensões explícitas e faz lint se faltarem.
 
 ### Containers reserve space for dynamic children
 
@@ -58,15 +58,15 @@ Componentes que buscam ou fazem stream de content (skeletons, async loaders, res
 
 ### Animations only on transform and opacity
 
-Componentes e patterns do KDS animam exclusivamente via `transform` e `opacity` — ambos rodam no compositor da GPU e não disparam layout. Menus deslizantes usam `translateX`, transições de fade usam `opacity`, animações de escala usam `scale()`. **Não** anime `width`, `height`, `top` ou `left` em componentes shipados; se você precisa de uma transição de largura, use `transform: scaleX()` a partir de um elemento interno fixo.
+Componentes e patterns do Gremorie animam exclusivamente via `transform` e `opacity` — ambos rodam no compositor da GPU e não disparam layout. Menus deslizantes usam `translateX`, transições de fade usam `opacity`, animações de escala usam `scale()`. **Não** anime `width`, `height`, `top` ou `left` em componentes shipados; se você precisa de uma transição de largura, use `transform: scaleX()` a partir de um elemento interno fixo.
 
 ### Viewport-anchored layouts use scrollbar-gutter
 
-O setup `--fd-layout-width: 100vw` que fixa a sidebar do site de docs na borda do viewport depende de `scrollbar-gutter: stable` no `<html>`. Sem ele, a scrollbar aparecendo em páginas longas roubaria 16px da coluna da direita, cortando o TOC e movendo o grid inteiro. Qualquer primitive de layout do KDS que consome 100vw deve incluir a mesma regra companheira.
+O setup `--fd-layout-width: 100vw` que fixa a sidebar do site de docs na borda do viewport depende de `scrollbar-gutter: stable` no `<html>`. Sem ele, a scrollbar aparecendo em páginas longas roubaria 16px da coluna da direita, cortando o TOC e movendo o grid inteiro. Qualquer primitive de layout do Gremorie que consome 100vw deve incluir a mesma regra companheira.
 
 ### Fonts loaded with `next/font` (or equivalent)
 
-O KDS recomenda `next/font` para o app consumidor. Ele aplica `font-display`, `size-adjust` e overrides de métrica automaticamente para que a métrica do fallback combine com a fonte customizada, eliminando shift induzido por troca. Tanto `apps/docs` quanto `apps/portfolio` usam Geist Sans / Geist Mono via `next/font/google`.
+O Gremorie recomenda `next/font` para o app consumidor. Ele aplica `font-display`, `size-adjust` e overrides de métrica automaticamente para que a métrica do fallback combine com a fonte customizada, eliminando shift induzido por troca. Tanto `apps/docs` quanto `apps/portfolio` usam Geist Sans / Geist Mono via `next/font/google`.
 
 ## Measuring CLS
 

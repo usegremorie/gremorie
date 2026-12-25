@@ -131,7 +131,7 @@ Extends all `HTMLAttributes<HTMLDivElement>`.
 
 Themes used internally:
 
-- Light: `github-light-default` (Odo final audit upgrade. The plain `github-light` theme missed AA on operator and punctuation tokens.)
+- Light: `github-light-default` (The plain `github-light` theme missed AA on operator and punctuation tokens.)
 - Dark: `github-dark-default` for symmetric AA contrast.
 
 ### `<CodeBlockCopyButton>`
@@ -191,7 +191,7 @@ Pair with [`Tool`](/components/chatbot/tool). `ToolInput` and `ToolOutput` both 
 ## Accessibility
 
 - **Keyboard**: The copy button is a real `Button`, so it participates in normal Tab order and responds to Enter / Space.
-- **Contrast**: Both `github-light-default` and `github-dark-default` themes clear WCAG AA 4.5:1 on every token. The Odo audit explicitly rejected the older `github-light` theme because operator tokens dropped below the threshold.
+- **Contrast**: Both `github-light-default` and `github-dark-default` themes clear WCAG AA 4.5:1 on every token. The older `github-light` theme was rejected because operator tokens dropped below the threshold.
 - **Reduced motion**: There is no animation on the surface itself. The copy button swaps between two icons without transition.
 - **Screen readers**: The icon-only copy button names itself: its `aria-label` follows the `tooltip` (`"Copy code"` by default) and switches to "Copied" after a copy, so you do not need to add a name. Internally the button is a `ghost` icon `Button`, so the standard a11y rules for icon buttons apply.
 

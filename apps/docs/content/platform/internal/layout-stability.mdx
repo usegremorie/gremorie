@@ -1,11 +1,11 @@
 ---
 title: Layout & stability
-description: How KDS thinks about layout stability, Cumulative Layout Shift (CLS), and the patterns we apply to keep interfaces still.
+description: How Gremorie thinks about layout stability, Cumulative Layout Shift (CLS), and the patterns we apply to keep interfaces still.
 ---
 
-KDS treats **layout stability** as a foundational concern, on equal footing with accessibility and color contrast. Layouts that move involuntarily after first paint cause mis-clicks, broken reading flow, and disproportionate harm to users with cognitive disabilities or screen magnifiers. They also tank Core Web Vitals scores and, by extension, search visibility.
+Gremorie treats **layout stability** as a foundational concern, on equal footing with accessibility and color contrast. Layouts that move involuntarily after first paint cause mis-clicks, broken reading flow, and disproportionate harm to users with cognitive disabilities or screen magnifiers. They also tank Core Web Vitals scores and, by extension, search visibility.
 
-This page explains what layout shift is, why it happens, and the patterns KDS uses to prevent it across primitives, patterns, and the apps that consume them.
+This page explains what layout shift is, why it happens, and the patterns Gremorie uses to prevent it across primitives, patterns, and the apps that consume them.
 
 ## What is Cumulative Layout Shift
 
@@ -46,11 +46,11 @@ A single 100px banner injecting at the top of a 1080px-tall viewport can already
 
 5. **Scrollbar appearing late.** A page that grows past the viewport height materializes a vertical scrollbar 16px wide. Without `scrollbar-gutter: stable`, that 16px is taken from the layout — every column re-flows horizontally on first scroll.
 
-## KDS patterns to prevent shift
+## Gremorie patterns to prevent shift
 
 ### Media primitives reserve space
 
-Every component that renders mixed-size content (`<Avatar>`, `<Image>`, `<Card>` with cover image, charts) declares either an explicit `width`/`height` pair or a CSS `aspect-ratio`. The chart container (KDS Phase 4) is `aspect-ratio: 16 / 9` by default; `<Avatar>` is square; `<Image>` requires explicit dimensions and lints if missing.
+Every component that renders mixed-size content (`<Avatar>`, `<Image>`, `<Card>` with cover image, charts) declares either an explicit `width`/`height` pair or a CSS `aspect-ratio`. The chart container (Gremorie Phase 4) is `aspect-ratio: 16 / 9` by default; `<Avatar>` is square; `<Image>` requires explicit dimensions and lints if missing.
 
 ### Containers reserve space for dynamic children
 
@@ -58,15 +58,15 @@ Components that fetch or stream content (skeletons, async loaders, AI streaming 
 
 ### Animations only on transform and opacity
 
-KDS components and patterns animate exclusively via `transform` and `opacity` — both run on the GPU compositor and don't trigger layout. Sliding menus use `translateX`, fade transitions use `opacity`, scale animations use `scale()`. **Do not** animate `width`, `height`, `top`, or `left` on shipped components; if you need a width transition, use `transform: scaleX()` from a fixed inner element.
+Gremorie components and patterns animate exclusively via `transform` and `opacity` — both run on the GPU compositor and don't trigger layout. Sliding menus use `translateX`, fade transitions use `opacity`, scale animations use `scale()`. **Do not** animate `width`, `height`, `top`, or `left` on shipped components; if you need a width transition, use `transform: scaleX()` from a fixed inner element.
 
 ### Viewport-anchored layouts use scrollbar-gutter
 
-The `--fd-layout-width: 100vw` setup that pins the docs site's sidebar to the viewport edge depends on `scrollbar-gutter: stable` on `<html>`. Without it, the scrollbar appearing on long pages would steal 16px from the right column, clipping the TOC and shifting the entire grid. Any KDS layout primitive that consumes 100vw should include the same companion rule.
+The `--fd-layout-width: 100vw` setup that pins the docs site's sidebar to the viewport edge depends on `scrollbar-gutter: stable` on `<html>`. Without it, the scrollbar appearing on long pages would steal 16px from the right column, clipping the TOC and shifting the entire grid. Any Gremorie layout primitive that consumes 100vw should include the same companion rule.
 
 ### Fonts loaded with `next/font` (or equivalent)
 
-KDS recommends `next/font` for the consumer app. It applies `font-display`, `size-adjust`, and metric overrides automatically so the fallback metric matches the custom font, eliminating swap-induced shift. Both `apps/docs` and `apps/portfolio` use Geist Sans / Geist Mono via `next/font/google`.
+Gremorie recommends `next/font` for the consumer app. It applies `font-display`, `size-adjust`, and metric overrides automatically so the fallback metric matches the custom font, eliminating swap-induced shift. Both `apps/docs` and `apps/portfolio` use Geist Sans / Geist Mono via `next/font/google`.
 
 ## Measuring CLS
 

@@ -29,7 +29,7 @@ import {
 /**
  * # Sidebar
  *
- * The composable app-shell sidebar — the heaviest primitive in the KDS,
+ * The composable app-shell sidebar — the heaviest primitive in the Gremorie,
  * exposing 20+ subcomponents that compose into header / content / footer
  * regions with collapsible state, icon-only mode, a mobile sheet, badge slots,
  * sub-menus, and skeleton loaders.

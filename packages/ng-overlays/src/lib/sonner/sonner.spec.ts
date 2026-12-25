@@ -27,7 +27,7 @@ describe('Sonner', () => {
     expect(host.querySelector('brn-sonner-toaster')).not.toBeNull();
   });
 
-  it('applies the KDS CSS-var bridge to the toaster list once a toast shows', () => {
+  it('applies the Gremorie CSS-var bridge to the toaster list once a toast shows', () => {
     const fixture = render();
     const host = fixture.nativeElement as HTMLElement;
 

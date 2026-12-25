@@ -1,7 +1,0 @@
-{
-  "root": true,
-  "title": "Blocks",
-  "description": "Layout e composições reutilizáveis",
-  "icon": "Boxes",
-  "pages": ["index"]
-}

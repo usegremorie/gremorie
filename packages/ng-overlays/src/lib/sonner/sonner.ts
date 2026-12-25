@@ -20,10 +20,10 @@ import { BrnSonnerToaster, toast } from '@spartan-ng/brain/sonner';
  * persistent in-flow messages use `Alert`; for critical errors that need
  * acknowledgment use `AlertDialog`.
  *
- * KDS tokens: the inner `brn-sonner-toaster` receives the same CSS-var bridge
+ * Gremorie tokens: the inner `brn-sonner-toaster` receives the same CSS-var bridge
  * the React component sets inline — `--normal-bg`, `--normal-text`,
  * `--normal-border`, `--border-radius` — so sonner's internal styles resolve to
- * KDS `--popover` / `--border` / `--radius`.
+ * Gremorie `--popover` / `--border` / `--radius`.
  *
  * Type icons (success / info / warning / error / loading) are projected as
  * `<ng-template>`s into the brain toaster's icon slots — the brain queries them
@@ -39,7 +39,7 @@ import { BrnSonnerToaster, toast } from '@spartan-ng/brain/sonner';
  *   on the brain's resolution rather than re-implementing the `.dark` observer,
  *   so under `theme="system"` the resolved light/dark follows the OS, not the
  *   app's `.dark` class. Pass `theme="light"` / `theme="dark"` explicitly to pin
- *   it to the KDS dark-mode convention.
+ *   it to the Gremorie dark-mode convention.
  * - `theme` defaults to `'system'` here to mirror React's `theme ?? 'system'`
  *   (the brain input itself defaults to `'light'`).
  *
@@ -66,7 +66,7 @@ import { BrnSonnerToaster, toast } from '@spartan-ng/brain/sonner';
   template: `
     <brn-sonner-toaster
       [theme]="theme()"
-      [style]="kdsStyle()"
+      [style]="toasterStyle()"
       class="toaster group"
     >
       <ng-template #successIcon>
@@ -178,12 +178,12 @@ export class Sonner {
   readonly theme = input<'light' | 'dark' | 'system'>('system');
 
   /**
-   * KDS CSS-var bridge fed to the brain toaster's `style` input — the Angular
+   * Gremorie CSS-var bridge fed to the brain toaster's `style` input — the Angular
    * equivalent of the React `style` object. The brain merges these into its own
    * toaster styles, so sonner's internal `--normal-*` / `--border-radius` resolve
-   * to KDS tokens.
+   * to Gremorie tokens.
    */
-  protected readonly kdsStyle = computed<Record<string, string>>(() => ({
+  protected readonly toasterStyle = computed<Record<string, string>>(() => ({
     '--normal-bg': 'var(--popover)',
     '--normal-text': 'var(--popover-foreground)',
     '--normal-border': 'var(--border)',

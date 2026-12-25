@@ -131,7 +131,7 @@ Estende todos os `HTMLAttributes<HTMLDivElement>`.
 
 Temas usados internamente:
 
-- Claro: `github-light-default` (upgrade da auditoria final do Odo. O tema `github-light` simples não passava no AA nos tokens de operador e pontuação.)
+- Claro: `github-light-default` (O tema `github-light` simples não passava no AA nos tokens de operador e pontuação.)
 - Escuro: `github-dark-default` para contraste AA simétrico.
 
 ### `<CodeBlockCopyButton>`
@@ -191,7 +191,7 @@ Combine com [`Tool`](/components/chatbot/tool). `ToolInput` e `ToolOutput` ambos
 ## Acessibilidade
 
 - **Teclado**: O botão de cópia é um `Button` real, então participa da ordem normal de Tab e responde a Enter / Space.
-- **Contraste**: Ambos os temas `github-light-default` e `github-dark-default` passam no WCAG AA 4.5:1 em cada token. A auditoria do Odo rejeitou explicitamente o tema mais antigo `github-light` porque os tokens de operador caíam abaixo do limite.
+- **Contraste**: Ambos os temas `github-light-default` e `github-dark-default` passam no WCAG AA 4.5:1 em cada token. O tema mais antigo `github-light` foi descartado porque os tokens de operador caíam abaixo do limite.
 - **Reduced motion**: Não há animação na superfície em si. O botão de cópia alterna entre dois ícones sem transição.
 - **Leitores de tela**: O botão de cópia, só de ícone, já se nomeia: o `aria-label` segue o `tooltip` (`"Copy code"` por padrão) e troca para "Copied" depois de copiar, então você não precisa adicionar um nome. Internamente o botão é um `Button` de ícone `ghost`, então as regras padrão de a11y para botões de ícone se aplicam.
 
