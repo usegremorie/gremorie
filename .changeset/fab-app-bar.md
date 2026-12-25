@@ -14,4 +14,5 @@ Fab and AppBar for phone screens, in both editions.
 - `TabBar` takes an `action` (Angular: `grTabBarAction`): a Fab beside the bar, outside the `<nav>`. The bar narrows to make room.
 - The `floating` TabBar is now 64px tall (it was 58px), the same as the `ios` one and the Fab. `labels="never"` shows only the icons in any look.
 - `gr-dropdown-menu` takes `align` and `sideOffset`, as `gr-popover` does, so a menu near the edge of the screen can open inside it.
+- Inactive `TabBar` items use `--secondary-foreground` instead of `--muted-foreground`, so their labels keep AA contrast over colourful content.
 - Inside a docked bar (`bg-background-surface`) the accent fill is now translucent, as it already is in menus, so the active tab and hovers no longer look opaque on a translucent bar.

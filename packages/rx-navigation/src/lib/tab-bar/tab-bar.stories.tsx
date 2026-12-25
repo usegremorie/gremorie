@@ -51,6 +51,7 @@ import { TabBar, TabBarItem, type TabBarProps } from './tab-bar';
  * | Token | Used for |
  * | --- | --- |
  * | `--surface-opacity`, `--surface-backdrop` | Translucent bar and capsules |
+ * | `--secondary-foreground` | Inactive items, readable over colourful content |
  * | `--accent` | Active indicator |
  * | `--primary` | Active item in `ios` |
  * | `--destructive` | Badge |
