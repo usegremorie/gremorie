@@ -1,0 +1,150 @@
+---
+title: Question flow
+description: Several questions, one at a time, survey style. Branching, progress and keyboard shortcuts, from plain data a model can write.
+---
+
+import { QuestionFlowPreview } from '@/components/preview/forms/question-flow';
+
+## Overview
+
+`QuestionFlow` runs a short survey, quiz or onboarding one question at a time. Each step is a [Question](/components/selection/question): single choice moves on as soon as an option is picked, multiple choice and text move on with **OK** or **Enter**. A progress bar shows how far along the person is, and **Back** returns to the previous step with its answer kept.
+
+Steps are plain data (`QuestionStep[]`), so a model can write them as a tool call and the flow draws them. A step can branch to another step depending on the answer.
+
+## Preview
+
+<ComponentPreview name="forms/question-flow">
+  <QuestionFlowPreview />
+</ComponentPreview>
+
+## Anatomy
+
+```text
+QuestionFlow                     steps, path walked, answers
+├─ progress                      progressbar + "2 of 5"
+├─ Question (current step)       options or text, "Other"
+│  └─ QuestionActions
+│     ├─ Back                    from the second step on
+│     └─ QuestionSubmit          OK, or Submit on the last step
+└─ summary                       one QuestionReceipt per answer, when done
+```
+
+## Installation
+
+`QuestionFlow` ships with Question:
+
+```bash
+npx gremorie@latest add rx-question
+```
+
+## Usage
+
+<Tabs items={['React', 'Angular']}>
+<Tab value="React">
+```tsx
+import { QuestionFlow, type QuestionStep } from "@gremorie/rx-forms";
+
+const steps: QuestionStep[] = [
+{
+id: "role",
+prompt: "What best describes your role?",
+options: [
+{ value: "dev", label: "Developer" },
+{ value: "design", label: "Designer" },
+],
+next: { design: "tools", default: "feedback" },
+},
+{
+id: "tools",
+prompt: "Where do you design?",
+options: [
+{ value: "figma", label: "Figma", recommended: true },
+{ value: "code", label: "Straight in code" },
+],
+},
+{ id: "feedback", prompt: "Anything else?", required: false },
+];
+
+export function Example() {
+  return <QuestionFlow steps={steps} onComplete={(answers) => save(answers)} />;
+}
+```
+</Tab>
+<Tab value="Angular">
+```bash
+npx gremorie@latest add ng-question
+```
+
+<AngularSetup />
+
+```ts
+import { Component } from '@angular/core';
+import {
+  QuestionFlow,
+  type QuestionAnswers,
+  type QuestionStep,
+} from '@gremorie/ng-forms';
+
+@Component({
+  selector: 'app-example',
+  imports: [QuestionFlow],
+  template: `<gr-question-flow [steps]="steps" (complete)="save($event)" />`,
+})
+export class Example {
+  readonly steps: QuestionStep[] = [/* same as React */];
+  save(answers: QuestionAnswers) {}
+}
+```
+
+</Tab>
+</Tabs>
+
+## Steps
+
+| Field           | Type                                                        | Description                                                                                             |
+| --------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `id`            | `string`                                                    | Unique id; the key of the answer.                                                                       |
+| `prompt`        | `string`                                                    | The question.                                                                                           |
+| `description`   | `string`                                                    | Context under the question.                                                                             |
+| `selectionMode` | `'single' \| 'multiple'`                                    | Default `single`.                                                                                       |
+| `options`       | `{ value, label, description?, recommended?, disabled? }[]` | No options makes a text question.                                                                       |
+| `allowOther`    | `boolean`                                                   | Adds the free-text row.                                                                                 |
+| `placeholder`   | `string`                                                    | Placeholder of the text row or the text question.                                                       |
+| `textVariant`   | `'short' \| 'long'`                                         | Text question in one line or several.                                                                   |
+| `min` / `max`   | `number`                                                    | Multiple choice limits.                                                                                 |
+| `required`      | `boolean`                                                   | `false` lets the person skip the step.                                                                  |
+| `next`          | `string \| Record<string, string>`                          | Next step id, or a map from option value to step id (`default` for the rest). Absent: next in the list. |
+
+## API
+
+### `<QuestionFlow>`
+
+| Prop             | Type                                                   | Default     | Description                               |
+| ---------------- | ------------------------------------------------------ | ----------- | ----------------------------------------- |
+| `steps`          | `QuestionStep[]`                                       | -           | The questions, in order. Required.        |
+| `defaultAnswers` | `Record<string, QuestionResponse>`                     | `{}`        | Answers to start from.                    |
+| `onComplete`     | `(answers) => void`                                    | -           | Every answer, when the last step is sent. |
+| `onAnswer`       | `(stepId, response) => void`                           | -           | Each answer as it comes.                  |
+| `onStepChange`   | `(stepId) => void`                                     | -           | The step on screen.                       |
+| `shortcuts`      | `'letters' \| 'numbers' \| 'none'`                     | `'letters'` | Shortcut keys of the options.             |
+| `showProgress`   | `boolean`                                              | `true`      | Progress bar and "current of total".      |
+| `labels`         | `{ next, finish, back, recommended, other, progress }` | English     | Texts of the controls, to translate.      |
+| `completed`      | `(answers) => ReactNode`                               | receipts    | What to show when done.                   |
+
+In Angular the outputs are `(complete)`, `(answer)` (`{ stepId, response }`) and `(stepChange)`, and `completed` is an `<ng-template #completed let-answers>` placed inside `gr-question-flow`.
+
+## Behavior
+
+- **Branching**: with `next`, the total is an estimate that settles as the person answers.
+- **Back** keeps the answer of the step it returns to.
+- **Optional steps** (`required: false`) show **OK** even when nothing was picked.
+
+## Accessibility
+
+- The progress bar is a `progressbar` with `aria-valuenow` and the "current of total" text.
+- Each step keeps the keyboard of [Question](/components/selection/question#accessibility): arrows move, letters pick, Enter sends.
+
+## Related
+
+- [Question](/components/selection/question) - one question
+- [Form](/components/form) - a long form people fill in at once
