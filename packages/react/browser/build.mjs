@@ -9,7 +9,7 @@
  * still a single copy of it on the page.
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -84,7 +84,10 @@ if (reactCopies.length !== 1) {
 // Styles that the components import on their own (the workflow canvas) come
 // out of the bundle; the tokens and classes come from Tailwind. One file.
 const stylesheet = path.join(outdir, 'gremorie.css');
-const imported = existsSync(stylesheet) ? readFileSync(stylesheet, 'utf8') : '';
+const hasStyles = Object.keys(metafile.outputs).some((file) =>
+  file.endsWith('/gremorie.css'),
+);
+const imported = hasStyles ? readFileSync(stylesheet, 'utf8') : '';
 const compiled = execFileSync(
   'tailwindcss',
   ['-i', path.join(here, 'gremorie.css'), '--minify'],
