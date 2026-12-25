@@ -16,7 +16,7 @@ import * as React from 'react';
 
 import { cn } from '@gremorie/rx-core';
 
-import { Button } from '../button';
+import { Button } from '../button/button';
 import {
   Question,
   QuestionActions,
