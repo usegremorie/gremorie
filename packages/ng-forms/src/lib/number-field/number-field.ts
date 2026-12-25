@@ -90,7 +90,7 @@ const HOLD_RATE = 60;
           type="button"
           tabindex="-1"
           aria-label="Increase"
-          [class]="stepButtonClass"
+          [class]="stepButtonClass()"
           [disabled]="isDisabled() || atMax()"
           (pointerdown)="startHold($event, 1)"
           (pointerup)="stopHold()"
@@ -114,7 +114,7 @@ const HOLD_RATE = 60;
           type="button"
           tabindex="-1"
           aria-label="Decrease"
-          [class]="stepButtonClass"
+          [class]="stepButtonClass()"
           [disabled]="isDisabled() || atMin()"
           (pointerdown)="startHold($event, -1)"
           (pointerup)="stopHold()"
@@ -199,13 +199,17 @@ export class NumberField implements ControlValueAccessor, OnDestroy {
     'h-8 w-full min-w-0 rounded-sm border border-transparent bg-field px-3 py-1 text-base transition-[color,box-shadow] outline-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
     'focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50',
     'aria-invalid:border-destructive aria-invalid:ring-destructive/20',
-    'flex-1 rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0',
+    'flex-1 rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0 disabled:opacity-100',
   );
 
-  protected readonly stepButtonClass = cn(
-    'flex h-1/2 w-6 items-center justify-center text-muted-foreground transition-colors outline-none',
-    'hover:bg-accent hover:text-accent-foreground',
-    'disabled:pointer-events-none disabled:opacity-50 [&>svg]:size-3',
+  protected readonly stepButtonClass = computed(() =>
+    cn(
+      'flex h-1/2 w-6 items-center justify-center text-muted-foreground transition-colors outline-none',
+      'hover:bg-accent hover:text-accent-foreground',
+      'disabled:pointer-events-none disabled:opacity-50 [&>svg]:size-3',
+      // A disabled field already fades as a whole.
+      this.isDisabled() && 'disabled:opacity-100',
+    ),
   );
 
   private onChange: (value: number | null) => void = () => undefined;

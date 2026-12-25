@@ -12,7 +12,7 @@ import { Textarea } from '../textarea';
  * InputGroup - layout primitive that composes an Input or Textarea with
  * inline addons (icons, buttons, kbd hints). Drives focus + invalid +
  * disabled states from the inner control so addons style themselves
- * automatically.
+ * automatically. Height, border, fill and states match `Input`.
  */
 function InputGroup({ className, ...props }: React.ComponentProps<'div'>) {
   return (
@@ -20,8 +20,8 @@ function InputGroup({ className, ...props }: React.ComponentProps<'div'>) {
       data-slot="input-group"
       role="group"
       className={cn(
-        'group/input-group border-input bg-field shadow-xs relative flex w-full items-center rounded-sm border outline-none transition-[color,box-shadow]',
-        'h-9 has-[>textarea]:h-auto',
+        'group/input-group border-transparent bg-field relative flex w-full items-center rounded-sm border outline-none transition-[color,box-shadow]',
+        'h-8 has-[>textarea]:h-auto',
 
         // Variants based on alignment.
         'has-[>[data-align=inline-start]]:[&>input]:pl-2',
@@ -30,10 +30,13 @@ function InputGroup({ className, ...props }: React.ComponentProps<'div'>) {
         'has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3',
 
         // Focus state.
-        'has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-1',
+        'has-[[data-slot=input-group-control]:focus-visible]:border-ring has-[[data-slot=input-group-control]:focus-visible]:ring-3 has-[[data-slot=input-group-control]:focus-visible]:ring-ring/50',
 
         // Error state.
         'has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive',
+
+        // Disabled state: the whole field fades, as Input does.
+        'has-[[data-slot=input-group-control]:disabled]:opacity-50 data-[disabled=true]:opacity-50',
 
         className,
       )}
@@ -43,7 +46,7 @@ function InputGroup({ className, ...props }: React.ComponentProps<'div'>) {
 }
 
 const inputGroupAddonVariants = cva(
-  "text-muted-foreground flex h-auto cursor-text select-none items-center justify-center gap-2 py-1.5 text-sm font-medium group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-sm [&>svg:not([class*='size-'])]:size-4",
+  "text-muted-foreground flex h-auto cursor-text select-none items-center justify-center gap-2 py-1.5 text-sm font-medium [&>kbd]:rounded-sm [&>svg:not([class*='size-'])]:size-4",
   {
     variants: {
       align: {
@@ -141,7 +144,7 @@ function InputGroupInput({
     <Input
       data-slot="input-group-control"
       className={cn(
-        'flex-1 rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0',
+        'flex-1 rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0 disabled:opacity-100',
         className,
       )}
       {...props}
@@ -157,7 +160,7 @@ function InputGroupTextarea({
     <Textarea
       data-slot="input-group-control"
       className={cn(
-        'flex-1 resize-none rounded-none border-0 bg-transparent py-3 shadow-none focus-visible:ring-0',
+        'flex-1 resize-none rounded-none border-0 bg-transparent py-3 shadow-none focus-visible:ring-0 disabled:opacity-100',
         className,
       )}
       {...props}
