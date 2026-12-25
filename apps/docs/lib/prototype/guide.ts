@@ -5,48 +5,8 @@ import type { PrototypeCategory } from './components';
 const FONT =
   'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
 
-/** First sentence, enough to choose a component from the list. */
-function summary(description: string): string {
-  return /^.*?[.!?](?=\s|$)/.exec(description)?.[0] ?? description;
-}
-
-/**
- * /prototype.md: what an assistant reads when someone says "make a prototype
- * with the Gremorie design system". It has to be enough on its own, with the
- * component pages it links to. Plain commands, no background.
- */
-export function prototypeGuide(
-  categories: PrototypeCategory[],
-  siteUrl: string,
-): string {
-  const list = categories
-    .map(({ title, components }) =>
-      [
-        `### ${title}`,
-        '',
-        ...components.map(
-          ({ name, title: component, description }) =>
-            `- [${component}](${siteUrl}/prototype/${name}.md): ${summary(description)}`,
-        ),
-      ].join('\n'),
-    )
-    .join('\n\n');
-
-  return `# Build a prototype with Gremorie
-
-Instructions for AI assistants. Follow them when someone asks for a prototype, screen, mockup or artifact made with the Gremorie design system. That person is often a product designer who does not write code: build it and show it, do not hand over setup steps.
-
-Use the real components. Never redraw a Gremorie component in HTML and CSS, and never guess a color.
-
-## Choose how to build
-
-- **You make a single web page** (an artifact, a canvas, an HTML file): use the page below.
-- **You work in a project that installs packages** (React with npm): run \`npm install @gremorie/react\`, import \`@gremorie/react/styles.css\` once, and import the components from \`@gremorie/react\`. Then follow the same rules.
-- **The Gremorie Design System is already attached to this conversation**: follow its README instead.
-
-## The page
-
-One HTML file, no build step. One module has every component, React and \`html\`, which writes JSX without a compiler.
+/** The starting page and how to write in it, shared by the two pages below. */
+const PAGE = `One HTML file, no build step. One module has every component, React and \`html\`, which writes JSX without a compiler.
 
 \`\`\`html
 <!doctype html>
@@ -91,7 +51,74 @@ mount(App);
 
 - \`html\`: a component opens with \`<\${Name}>\` and closes with \`<//>\`. Props are \`name=\${value}\` or \`name="text"\`, spread is \`...\${props}\`. Attributes are React's: \`className\`, \`onClick\`, \`htmlFor\`.
 - \`mount(App)\` renders into \`#root\` and follows the viewer's light or dark mode.
-- The module also exports \`createPortal\`, \`createRoot\` and \`Recharts\` (every export of recharts, for a custom chart inside \`ChartContainer\`: \`\${Recharts.Line}\`). Do not load React from anywhere else: a second copy breaks the components.
+- The module also exports \`createPortal\`, \`createRoot\` and \`Recharts\` (every export of recharts, for a custom chart inside \`ChartContainer\`: \`\${Recharts.Line}\`). Do not load React from anywhere else: a second copy breaks the components.`;
+
+/** Name of the page that has only the template, next to the component pages. */
+export const TEMPLATE_PAGE = 'page-template';
+
+/**
+ * /prototype/page-template.md: the template alone. Some assistants read a page
+ * through a tool that returns a summary, and long code is the first thing a
+ * summary drops. A short page comes back whole.
+ */
+export function pageTemplate(siteUrl: string): string {
+  return `# Page template for a Gremorie prototype
+
+${PAGE}
+
+Next: open \`${siteUrl}/prototype/<name>.md\` for every component you will use, for example ${siteUrl}/prototype/button.md. The full list and the rules are in ${siteUrl}/prototype.md.
+`;
+}
+
+/** First sentence, enough to choose a component from the list. */
+function summary(description: string): string {
+  return /^.*?[.!?](?=\s|$)/.exec(description)?.[0] ?? description;
+}
+
+/**
+ * /prototype.md: what an assistant reads when someone says "make a prototype
+ * with the Gremorie design system". It has to be enough on its own, with the
+ * component pages it links to. Plain commands, no background.
+ */
+export function prototypeGuide(
+  categories: PrototypeCategory[],
+  siteUrl: string,
+): string {
+  const list = categories
+    .map(({ title, components }) =>
+      [
+        `### ${title}`,
+        '',
+        ...components.map(
+          ({ name, title: component, description }) =>
+            `- [${component}](${siteUrl}/prototype/${name}.md): ${summary(description)}`,
+        ),
+      ].join('\n'),
+    )
+    .join('\n\n');
+
+  return `# Build a prototype with Gremorie
+
+Instructions for AI assistants. Follow them when someone asks for a prototype, screen, mockup or artifact made with the Gremorie design system. That person is often a product designer who does not write code: build it and show it, do not hand over setup steps.
+
+**Read these pages whole.** If your page reader returns a summary or an answer instead of the text, the code gets lost and the prototype comes out blank. When you can run commands, download them with \`curl\`. When you cannot, open these short pages one by one and ask for their code verbatim:
+
+- The page to start from: ${siteUrl}/prototype/${TEMPLATE_PAGE}.md
+- One page per component: \`${siteUrl}/prototype/<name>.md\`, for example ${siteUrl}/prototype/button.md
+
+Never guess how to load the module, a component name or a prop. Open its page.
+
+Use the real components. Never redraw a Gremorie component in HTML and CSS, and never guess a color.
+
+## Choose how to build
+
+- **You make a single web page** (an artifact, a canvas, an HTML file): use the page below.
+- **You work in a project that installs packages** (React with npm): run \`npm install @gremorie/react\`, import \`@gremorie/react/styles.css\` once, and import the components from \`@gremorie/react\`. Then follow the same rules.
+- **The Gremorie Design System is already attached to this conversation**: follow its README instead.
+
+## The page
+
+${PAGE}
 
 ## Rules
 

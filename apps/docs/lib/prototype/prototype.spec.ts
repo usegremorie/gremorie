@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 import { componentText } from './component-text';
 import { prototypeCategories } from './components';
-import { prototypeGuide } from './guide';
+import { pageTemplate, prototypeGuide, TEMPLATE_PAGE } from './guide';
 
 const SITE = 'https://example.test';
 const REPO = path.join(process.cwd(), '../..');
@@ -100,9 +100,19 @@ describe('the guide', () => {
     }
   });
 
-  it('links only to component pages that exist', () => {
-    const names = new Set(components.map((c) => c.name));
-    const all = [guide, ...pages.map((p) => p.text)].join('\n');
+  it('keeps the template page short, whole and equal to the guide', () => {
+    const code = /```html\n[\s\S]*?\n```/.exec(guide)?.[0];
+    expect(code).toContain('mount(App);');
+    expect(pageTemplate(SITE)).toContain(code);
+    expect(pageTemplate(SITE).length).toBeLessThan(3500);
+    expect(components.map((c) => c.name)).not.toContain(TEMPLATE_PAGE);
+  });
+
+  it('links only to pages that exist', () => {
+    const names = new Set([TEMPLATE_PAGE, ...components.map((c) => c.name)]);
+    const all = [guide, pageTemplate(SITE), ...pages.map((p) => p.text)].join(
+      '\n',
+    );
     const broken = [...all.matchAll(/\/prototype\/([\w-]+)\.md/g)]
       .map((m) => m[1] ?? '')
       .filter((name) => !names.has(name));
