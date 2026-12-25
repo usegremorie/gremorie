@@ -21,9 +21,9 @@ import * as React from 'react';
 
 import { cn } from '@gremorie/rx-core';
 
-import { Button } from '../button';
-import { Checkbox } from '../checkbox';
-import { RadioGroup, RadioGroupItem } from '../radio-group';
+import { Button } from '../button/button';
+import { Checkbox } from '../checkbox/checkbox';
+import { RadioGroup, RadioGroupItem } from '../radio-group/radio-group';
 
 export type {
   QuestionResponse,
