@@ -13,11 +13,26 @@
         {
           "projects": ["registry"],
           "target": "generate"
-        }
+        },
+        "browser-file"
       ],
       "options": {
         "cwd": "apps/docs",
         "command": "next build"
+      }
+    },
+    "browser-file": {
+      "executor": "nx:run-commands",
+      "dependsOn": [
+        {
+          "projects": ["react"],
+          "target": "build"
+        }
+      ],
+      "outputs": ["{projectRoot}/public/browser"],
+      "options": {
+        "cwd": "apps/docs",
+        "command": "node scripts/copy-browser-file.mjs"
       }
     },
     "serve": {
@@ -28,7 +43,8 @@
         {
           "projects": ["registry"],
           "target": "generate"
-        }
+        },
+        "browser-file"
       ],
       "options": {
         "cwd": "apps/docs",

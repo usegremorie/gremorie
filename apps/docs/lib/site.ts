@@ -22,3 +22,11 @@ export const SITE_DESCRIPTION =
   'Everything an AI product needs: conversation, artifacts, charts, plus the primitives, tokens and blocks around them. React and Angular, at parity. MIT.';
 
 export const SITE_URL = 'https://www.gremorie.com';
+
+/**
+ * Where this deployment answers. Pages meant for AI assistants carry absolute
+ * URLs (an assistant fetches them one by one, with no page to resolve them
+ * against), so the ones served by dev have to point at dev. Set in
+ * next.config.mjs.
+ */
+export const DEPLOYMENT_URL = process.env.GREMORIE_SITE_URL ?? SITE_URL;

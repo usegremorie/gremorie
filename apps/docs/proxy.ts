@@ -18,7 +18,8 @@ const LOCALE_PREFIX = new RegExp(`^/(${i18n.languages.join('|')})(/|$)`);
  *
  * - i18n: every doc/home request is routed through Fumadocs' locale middleware
  *   (default English stays at `/`, Portuguese under `/pt`, missing translations
- *   fall back to English). Language-agnostic routes (/api, /r, /serwist, /llms.txt,
+ *   fall back to English). Language-agnostic routes (/api, /r, /serwist, /browser,
+ *   /prototype, /llms.txt,
  *   /robots.txt, /sitemap.xml, /manifest.webmanifest) skip i18n and pass
  *   straight through.
  * - Telemetry: one structured JSON log line per high-signal request (the
@@ -41,6 +42,10 @@ function isAgnostic(pathname: string): boolean {
     // The service worker (app/serwist/[path]/route.ts). Prefixing it with
     // /en would move it out from under its Service-Worker-Allowed scope.
     pathname.startsWith('/serwist/') ||
+    // Read by AI assistants (lib/prototype) and loaded by the prototypes.
+    pathname === '/prototype.md' ||
+    pathname.startsWith('/prototype/') ||
+    pathname.startsWith('/browser/') ||
     pathname === '/llms.txt' ||
     pathname === '/llms-full.txt' ||
     pathname === '/robots.txt' ||
@@ -57,6 +62,7 @@ export default function proxy(req: NextRequest, event: NextFetchEvent) {
   if (
     pathname === '/llms.txt' ||
     pathname === '/llms-full.txt' ||
+    pathname.startsWith('/prototype') ||
     pathname.startsWith('/r/') ||
     pathname.startsWith('/api/') ||
     pathname.includes('/get-started')
@@ -64,11 +70,13 @@ export default function proxy(req: NextRequest, event: NextFetchEvent) {
     const kind =
       pathname === '/llms.txt' || pathname === '/llms-full.txt'
         ? 'llms'
-        : pathname.startsWith('/r/')
-          ? 'registry'
-          : pathname.startsWith('/api/')
-            ? 'api'
-            : 'docs';
+        : pathname.startsWith('/prototype')
+          ? 'prototype'
+          : pathname.startsWith('/r/')
+            ? 'registry'
+            : pathname.startsWith('/api/')
+              ? 'api'
+              : 'docs';
     console.log(
       JSON.stringify({
         evt: 'gremorie.telemetry',

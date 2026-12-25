@@ -85,3 +85,6 @@ packages/*/src/**/*.d.ts.map
 # Copied from the repository root while @gremorie/tokens is packed
 packages/tokens/LICENSE
 packages/tokens/NOTICE.md
+
+# Built by packages/react/browser and copied by the docs' browser-file target
+apps/docs/public/browser/

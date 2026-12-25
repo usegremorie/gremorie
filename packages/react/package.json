@@ -25,7 +25,9 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": "./dist/styles.css",
+    "./browser": "./dist/browser/gremorie.js",
+    "./browser.css": "./dist/browser/gremorie.css"
   },
   "files": [
     "dist",
@@ -45,6 +47,10 @@
     "@gremorie/rx-data": ">=0.13.1",
     "@gremorie/rx-ai": ">=0.13.1",
     "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "htm": "^3.1.1"
   },
   "sideEffects": [
     "**/*.css"
