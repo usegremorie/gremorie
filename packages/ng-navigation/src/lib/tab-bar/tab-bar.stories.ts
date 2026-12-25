@@ -143,7 +143,7 @@ export const WithAction: Story = {
         <gr-tab-bar-item value="search" label="Search">${SEARCH}</gr-tab-bar-item>
         <gr-tab-bar-item value="library" label="Library">${LIBRARY}</gr-tab-bar-item>
         <gr-tab-bar-item value="inbox" label="Inbox" [badge]="3">${BELL}</gr-tab-bar-item>
-        <gr-dropdown-menu grTabBarAction>
+        <gr-dropdown-menu grTabBarAction align="end" sideOffset="8">
           <button gr-fab grPopoverTrigger label="Create" position="static">${PLUS}</button>
           <ng-template brnPopoverContent>
             <gr-dropdown-menu-content>

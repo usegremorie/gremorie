@@ -29,7 +29,7 @@ import { cn } from '@gremorie/ng-core';
  * Divergence vs. React: it is an attribute on a native `<button>` or `<a>`, so
  * there is no `asChild`, and the icon is projected content instead of an
  * `icon` prop. As a menu trigger, put `grPopoverTrigger` on the same button,
- * inside `gr-dropdown-menu`.
+ * inside `<gr-dropdown-menu align="end">`.
  *
  * @example
  * ```html
@@ -41,7 +41,7 @@ import { cn } from '@gremorie/ng-core';
 export type FabPosition = 'fixed' | 'static';
 
 export const fabVariants = cva(
-  'inline-flex size-16 shrink-0 cursor-pointer items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg ring-offset-2 ring-offset-background transition-[background-color,scale] duration-(--duration-fast) ease-standard outline-none select-none not-disabled:not-aria-disabled:hover:bg-primary-hover not-disabled:not-aria-disabled:active:scale-95 focus-visible:ring-3 focus-visible:ring-ring disabled:cursor-default disabled:opacity-50 aria-disabled:cursor-default aria-disabled:not-aria-busy:opacity-50 aria-expanded:bg-primary-hover motion-reduce:transition-none motion-reduce:active:scale-100 [&_svg]:pointer-events-none [&_svg]:size-6 [&_svg]:shrink-0',
+  'inline-flex size-16 shrink-0 cursor-pointer items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-[background-color,scale] duration-(--duration-fast) ease-standard outline-none select-none not-disabled:not-aria-disabled:hover:bg-primary-hover not-disabled:not-aria-disabled:active:scale-95 focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default disabled:opacity-50 aria-disabled:cursor-default aria-disabled:not-aria-busy:opacity-50 aria-expanded:bg-primary-hover motion-reduce:transition-none motion-reduce:active:scale-100 [&_svg]:pointer-events-none [&_svg]:size-6 [&_svg]:shrink-0',
   {
     variants: {
       position: {
