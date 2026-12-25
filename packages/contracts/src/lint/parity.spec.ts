@@ -155,6 +155,20 @@ const SOURCE_MAP: Record<
       sym: 'Dropzone',
     },
   },
+  fab: {
+    rx: { file: '../rx-forms/src/lib/fab/fab.tsx', sym: 'FabProps' },
+    ng: { file: '../ng-forms/src/lib/fab/fab.ts', sym: 'Fab' },
+  },
+  'app-bar': {
+    rx: {
+      file: '../rx-navigation/src/lib/app-bar/app-bar.tsx',
+      sym: 'AppBarProps',
+    },
+    ng: {
+      file: '../ng-navigation/src/lib/app-bar/app-bar.ts',
+      sym: 'AppBar',
+    },
+  },
   'media-range-player': {
     rx: {
       file: '../rx-display/src/lib/media-range-player/media-range-player.tsx',

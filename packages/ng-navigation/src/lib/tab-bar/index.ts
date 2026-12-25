@@ -1,5 +1,6 @@
 export {
   TabBar,
+  TabBarAction,
   TabBarItem,
   tabBarVariants,
   type TabBarLabels,

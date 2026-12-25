@@ -46,7 +46,8 @@ import { cn } from '@gremorie/ng-core';
 @Component({
   selector: 'gr-dropdown-menu',
   standalone: true,
-  hostDirectives: [BrnPopover],
+  // Same names as React's `align` / `sideOffset`, bound on the root.
+  hostDirectives: [{ directive: BrnPopover, inputs: ['align', 'sideOffset'] }],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ng-content />`,

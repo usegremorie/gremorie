@@ -1,7 +1,7 @@
 {
   "name": "@gremorie/rx-navigation",
   "version": "0.13.1",
-  "description": "React navigation primitives for Gremorie - Breadcrumb, Menubar, NavigationMenu, Pagination, Sidebar, Tab Bar, Tabs.",
+  "description": "React navigation primitives for Gremorie - App Bar, Breadcrumb, Menubar, NavigationMenu, Pagination, Sidebar, Tab Bar, Tabs.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -12,6 +12,7 @@
     "react",
     "ui",
     "navigation",
+    "app-bar",
     "breadcrumb",
     "menubar",
     "navigation-menu",

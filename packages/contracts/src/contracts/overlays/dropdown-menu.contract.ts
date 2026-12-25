@@ -49,12 +49,14 @@ export const dropdownMenu = defineContract({
       name: 'sideOffset',
       type: 'number',
       default: 4,
+      adapts: { ng: 'sideOffset on the root (from BrnPopover)' },
       desc: 'DropdownMenuContent: gap between trigger and menu.',
     },
     {
       name: 'align',
       type: "'start' | 'center' | 'end'",
       options: ['start', 'center', 'end'],
+      adapts: { ng: 'align on the root (from BrnPopover)' },
       desc: 'DropdownMenuContent: alignment against the trigger.',
     },
     {

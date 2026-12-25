@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
-import { TabBar, TabBarItem } from './tab-bar';
+import { TabBar, TabBarAction, TabBarItem } from './tab-bar';
 
 @Component({
   standalone: true,
@@ -24,6 +24,18 @@ class Host {
   readonly badge = signal<number | boolean>(3);
   readonly tab = signal<string | undefined>('home');
 }
+
+@Component({
+  standalone: true,
+  imports: [TabBar, TabBarAction, TabBarItem],
+  template: `
+    <gr-tab-bar class="absolute" value="home">
+      <gr-tab-bar-item value="home" label="Home"><svg></svg></gr-tab-bar-item>
+      <button grTabBarAction type="button">New</button>
+    </gr-tab-bar>
+  `,
+})
+class ActionHost {}
 
 describe('TabBar', () => {
   function render() {
@@ -83,6 +95,21 @@ describe('TabBar', () => {
     expect(items(root)[1].getAttribute('aria-label')).toBe('Inbox, 3 new');
   });
 
+  it('shows only icons with labels="never" in any variant, and keeps the names', () => {
+    const { fixture, root, host } = render();
+    host.labels.set('never');
+    for (const variant of ['material', 'ios'] as const) {
+      host.variant.set(variant);
+      fixture.detectChanges();
+      expect(root.querySelector('[data-slot="tab-bar-label"]')).toBeNull();
+      expect(items(root).map((el) => el.getAttribute('aria-label'))).toEqual([
+        'Home',
+        'Inbox, 3 new',
+        'Profile',
+      ]);
+    }
+  });
+
   it('shows only the active label with labels="active"', () => {
     const { fixture, root, host } = render();
     host.labels.set('active');
@@ -107,5 +134,18 @@ describe('TabBar', () => {
     host.badge.set(0);
     fixture.detectChanges();
     expect(badge()).toBeNull();
+  });
+
+  it('puts the action outside the nav and after it', () => {
+    const fixture = TestBed.createComponent(ActionHost);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const nav = root.querySelector('nav')!;
+    const action = root.querySelector('[data-slot="tab-bar-action"]')!;
+    expect(action.textContent?.trim()).toBe('New');
+    expect(nav.contains(action)).toBe(false);
+    expect(nav.nextElementSibling).toBe(action);
+    expect(nav.classList.contains('absolute')).toBe(false);
+    expect(nav.parentElement?.classList.contains('absolute')).toBe(true);
   });
 });

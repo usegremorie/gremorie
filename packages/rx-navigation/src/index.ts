@@ -1,3 +1,4 @@
+export * from './lib/app-bar';
 export * from './lib/breadcrumb';
 export * from './lib/menubar';
 export * from './lib/navigation-menu';
