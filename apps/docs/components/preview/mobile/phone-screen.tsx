@@ -10,6 +10,8 @@ export function PhoneScreen({ header }: { header: ReactNode }) {
         aria-label="Example screen"
         className="h-full overflow-y-auto"
         role="region"
+        // Keyboard users need focus on the region to scroll it.
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         tabIndex={0}
       >
         {header}
