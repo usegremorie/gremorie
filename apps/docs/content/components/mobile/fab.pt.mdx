@@ -1,0 +1,153 @@
+---
+title: Fab
+description: 'O botão de ação flutuante: a ação principal de uma tela no celular, no canto inferior, ao alcance do polegar.'
+---
+
+import { FabPreview } from '@/components/preview/mobile/fab';
+import { FabStatesPreview } from '@/components/preview/mobile/fab-states';
+import { TabBarActionPreview } from '@/components/preview/mobile/tab-bar-action';
+
+## Visão geral
+
+`Fab` guarda a ação que leva a pessoa a abrir uma tela: escrever uma nota, criar uma mensagem, ler um código. Ele flutua sobre o conteúdo no canto inferior e continua a um toque de distância enquanto a página rola. Sozinho, fica preso ao canto; ao lado de uma [Tab Bar](/components/mobile/tab-bar), é o `action` da barra.
+
+Use um por tela. Para ações dentro da página, use [Button](/components/buttons/button); para as ações secundárias da tela, use a [App Bar](/components/mobile/app-bar).
+
+## Preview
+
+<ComponentPreview name="mobile/fab">
+  <FabPreview />
+</ComponentPreview>
+
+## Anatomia
+
+```text
+Fab                   button (or link), fixed to the corner, safe-area aware
+└─ icon               a spinner while busy
+```
+
+## Instalação
+
+<Tabs items={['npm', 'pnpm', 'yarn', 'bun']}>
+  <Tab value="npm">
+
+```bash
+npx gremorie@latest add rx-fab
+```
+
+</Tab>
+  <Tab value="pnpm">
+
+```bash
+pnpm dlx gremorie@latest add rx-fab
+```
+
+</Tab>
+  <Tab value="yarn">
+
+```bash
+yarn dlx gremorie@latest add rx-fab
+```
+
+</Tab>
+  <Tab value="bun">
+
+```bash
+bunx --bun gremorie@latest add rx-fab
+```
+
+</Tab>
+</Tabs>
+
+## Uso
+
+<Tabs items={['React', 'Angular']}>
+<Tab value="React">
+
+```tsx
+import { Fab } from '@gremorie/rx-forms';
+import { PlusIcon } from 'lucide-react';
+import Link from 'next/link';
+
+export function NewNote() {
+  return (
+    <Fab label="New note" icon={PlusIcon} asChild>
+      <Link href="/notes/new" />
+    </Fab>
+  );
+}
+```
+
+</Tab>
+<Tab value="Angular">
+
+```html
+<button gr-fab label="New note" (click)="create()">
+  <svg><!-- plus icon --></svg>
+</button>
+
+<a gr-fab label="New note" routerLink="/notes/new">
+  <svg><!-- plus icon --></svg>
+</a>
+```
+
+```bash
+npx gremorie@latest add ng-fab
+```
+
+<AngularSetup />
+
+`gr-fab` é um atributo em um `<button>` ou `<a>` nativo, e o ícone é conteúdo projetado (um `<svg>` inline ou o seu componente de ícone).
+
+</Tab>
+</Tabs>
+
+## API
+
+### `<Fab>`
+
+| Prop       | Tipo                  | Padrão    | Descrição                                                                                           |
+| ---------- | --------------------- | --------- | --------------------------------------------------------------------------------------------------- |
+| `label`    | `string`              | -         | Obrigatório. O que o botão faz. É o nome acessível, já que só o ícone aparece.                      |
+| `icon`     | `ElementType`         | -         | Obrigatório. Componente de ícone, por exemplo do lucide. No Angular, projete como conteúdo.         |
+| `position` | `"fixed" \| "static"` | `"fixed"` | Preso ao canto da tela, ou posicionado pelo elemento pai.                                           |
+| `busy`     | `boolean`             | `false`   | A ação está em andamento: mostra um spinner, mantém o foco e ignora toques.                         |
+| `disabled` | `boolean`             | `false`   | Desabilita o botão.                                                                                 |
+| `asChild`  | `boolean`             | `false`   | Renderiza o elemento filho (um link do roteador) no lugar de um botão. No Angular, use `a[gr-fab]`. |
+
+## Variações
+
+### Ao lado de uma Tab Bar
+
+<ComponentPreview name="mobile/tab-bar-action">
+  <TabBarActionPreview />
+</ComponentPreview>
+
+Passe o botão como `action` da barra, com `position="static"`. Aqui ele também abre um menu: funciona como gatilho de um [Dropdown Menu](/components/overlays/dropdown-menu), mantém o tom de hover enquanto o menu está aberto e recebe o foco de volta quando o menu fecha. No Angular, coloque `grPopoverTrigger` no botão, dentro de `gr-dropdown-menu`.
+
+### Ocupado e desabilitado
+
+<ComponentPreview name="mobile/fab-states">
+  <FabStatesPreview />
+</ComponentPreview>
+
+Use `busy` enquanto a ação acontece e troque o `label` para dizer isso. Nos dois estados o botão ainda recebe o toque, então nada embaixo dele é acionado sem querer.
+
+## Posicionamento
+
+- Fica `fixed` a 16px das bordas direita e inferior, ou mais para dentro quando as áreas seguras do celular pedem. Adicione `viewport-fit=cover` à meta viewport para os recuos valerem.
+- Deixe cerca de `6rem` de espaço embaixo do conteúdo, para a última linha poder rolar para fora do botão.
+- Para mostrar o botão dentro de uma moldura (um preview, um mock-up), dê `position: relative` à moldura e passe `className="absolute"`.
+
+## Acessibilidade
+
+- `label` é obrigatório e vira o nome acessível. Diga o que acontece: "Nova nota", e não "Adicionar".
+- É um botão ou link nativo, com 64px de largura, bem acima dos 44px de área de toque.
+- `busy` define `aria-busy` e `aria-disabled` e mantém o botão focável, então o foco do teclado não se perde durante a ação.
+- Com `prefers-reduced-motion`, o botão não muda de escala ao ser pressionado.
+
+## Relacionados
+
+- [Tab Bar](/components/mobile/tab-bar) - a barra que fica ao lado dele.
+- [Button](/components/buttons/button) - todas as outras ações.
+- [Dropdown Menu](/components/overlays/dropdown-menu) - quando ele abre mais de uma escolha.

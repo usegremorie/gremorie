@@ -4,6 +4,8 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  contentChild,
+  Directive,
   effect,
   ElementRef,
   inject,
@@ -27,7 +29,8 @@ import { cn } from '@gremorie/ng-core';
  * screen. Mirrors React `TabBar` from `@gremorie/rx-navigation`.
  *
  * Anatomy: `gr-tab-bar` (a `<nav>`, fixed to the bottom, safe-area aware)
- * → `gr-tab-bar-item` (one destination: icon, label, optional badge).
+ * → `gr-tab-bar-item` (one destination: icon, label, optional badge)
+ * → `grTabBarAction` (optional: a Fab beside the bar, outside the nav).
  *
  * Three looks, one API:
  * - `material`: full-width bar; the active icon sits on a pill indicator
@@ -54,6 +57,7 @@ import { cn } from '@gremorie/ng-core';
  *
  * Divergence vs. React: Angular has no `onValueChange` callback; `value` is a
  * two-way model (`[(value)]`). There is no `asChild`; use the attribute form.
+ * React's `action` prop is the projected element marked `grTabBarAction`.
  * With the attribute form the tooltip wraps the icon (not the whole control).
  *
  * @example
@@ -94,24 +98,51 @@ const tabBarListVariants = cva('flex items-stretch', {
   },
 });
 
+/** With an action, the bar narrows and shares its row with the button. */
+const tabBarActionLayout: Record<TabBarVariant, string> = {
+  material:
+    'flex items-center gap-3 pr-[max(env(safe-area-inset-right),--spacing(4))]',
+  ios: 'flex items-center justify-center gap-3',
+  floating: 'items-center gap-3',
+};
+
+/**
+ * Marks the screen's main action, shown beside the bar:
+ * `<button gr-fab grTabBarAction position="static" label="New">`. Goes on the
+ * direct child of `gr-tab-bar` (the `gr-dropdown-menu` when the Fab opens one).
+ */
+@Directive({ selector: '[grTabBarAction]', standalone: true })
+export class TabBarAction {}
+
 @Component({
   selector: 'gr-tab-bar',
   standalone: true,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <nav
-      [attr.aria-label]="ariaLabel()"
-      [attr.data-hidden]="hidden()"
-      [attr.data-labels]="resolvedLabels()"
-      data-slot="tab-bar"
-      [attr.data-variant]="variant()"
-      [class]="navClass()"
+    <div
+      [attr.data-slot]="action() ? 'tab-bar-dock' : null"
+      [attr.data-hidden]="action() ? hidden() : null"
+      [class]="dockClass()"
     >
-      <div data-slot="tab-bar-list" [class]="listClass()">
-        <ng-content />
-      </div>
-    </nav>
+      <nav
+        [attr.aria-label]="ariaLabel()"
+        [attr.data-hidden]="hidden()"
+        [attr.data-labels]="resolvedLabels()"
+        data-slot="tab-bar"
+        [attr.data-variant]="variant()"
+        [class]="navClass()"
+      >
+        <div data-slot="tab-bar-list" [class]="listClass()">
+          <ng-content />
+        </div>
+      </nav>
+      @if (action()) {
+        <div data-slot="tab-bar-action" class="pointer-events-auto shrink-0">
+          <ng-content select="[grTabBarAction]" />
+        </div>
+      }
+    </div>
   `,
   host: { class: 'contents' },
 })
@@ -126,22 +157,40 @@ export class TabBar {
   readonly defaultValue = input<string | undefined>(undefined);
   /** Slide the bar away while scrolling down, back on scrolling up. */
   readonly hideOnScroll = input(false, { transform: booleanAttribute });
-  /** Extra classes merged onto the `<nav>`. */
+  /**
+   * Extra classes merged onto the `<nav>`, or onto the element that holds the
+   * bar and the action when there is one.
+   */
   readonly class = input<string>('');
   /** Accessible name of the navigation landmark. */
   readonly ariaLabel = input<string>('Main');
 
   protected readonly hidden = signal(false);
+  protected readonly action = contentChild(TabBarAction);
 
   readonly resolvedLabels = computed<TabBarLabels>(() =>
     this.variant() === 'floating' ? 'never' : this.labels(),
   );
 
+  protected readonly dockClass = computed(() =>
+    this.action()
+      ? cn(
+          tabBarVariants({ variant: this.variant() }),
+          tabBarActionLayout[this.variant()],
+          this.class(),
+        )
+      : 'contents',
+  );
   protected readonly navClass = computed(() =>
-    cn(tabBarVariants({ variant: this.variant() }), this.class()),
+    this.action()
+      ? cn('min-w-0 flex-1', this.variant() !== 'material' && 'max-w-md')
+      : cn(tabBarVariants({ variant: this.variant() }), this.class()),
   );
   protected readonly listClass = computed(() =>
-    tabBarListVariants({ variant: this.variant() }),
+    cn(
+      tabBarListVariants({ variant: this.variant() }),
+      this.action() && this.variant() === 'floating' && 'justify-between',
+    ),
   );
 
   constructor() {
@@ -201,7 +250,7 @@ const tabBarIconVariants = cva(
     variants: {
       variant: {
         material:
-          'h-8 w-16 rounded-full transition-colors group-data-[active=true]/tab-bar-item:bg-accent',
+          'h-8 w-16 max-w-full rounded-full transition-colors group-data-[active=true]/tab-bar-item:bg-accent',
         ios: '',
         floating: '',
       },

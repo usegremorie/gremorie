@@ -5,6 +5,7 @@ import { checkbox } from './checkbox.contract';
 import { colorPicker } from './color-picker.contract';
 import { datePicker } from './date-picker.contract';
 import { dropzone } from './dropzone.contract';
+import { fab } from './fab.contract';
 import { field } from './field.contract';
 import { form } from './form.contract';
 import { input } from './input.contract';
@@ -36,6 +37,7 @@ export const FORMS_CONTRACTS = [
   toggle,
   toggleGroup,
   buttonGroup,
+  fab,
   inputOtp,
   numberField,
   question,

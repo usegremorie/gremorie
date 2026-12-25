@@ -1,0 +1,41 @@
+{
+  "$schema": "https://gremorie.com/schema/registry-item.json",
+  "name": "ng-fab",
+  "type": "registry:block",
+  "framework": "ng",
+  "title": "Fab (Angular)",
+  "description": "Floating action button for phone screens - the one main action, a 64px circle fixed to the bottom corner, safe-area aware, or static as the action of a TabBar. Busy and disabled states, works as a menu trigger (button[gr-fab], a[gr-fab]). Mirrors React Fab from @gremorie/rx-forms.",
+  "categories": [
+    "forms"
+  ],
+  "dependencies": [
+    "@angular/core",
+    "class-variance-authority",
+    "@gremorie/ng-core"
+  ],
+  "devDependencies": [],
+  "registryDependencies": [
+    "ng-utils"
+  ],
+  "files": [
+    {
+      "path": "src/lib/fab/fab.ts",
+      "content": "import {\n  booleanAttribute,\n  ChangeDetectionStrategy,\n  Component,\n  computed,\n  DestroyRef,\n  ElementRef,\n  inject,\n  input,\n  Renderer2,\n  ViewEncapsulation,\n} from '@angular/core';\nimport { cva } from 'class-variance-authority';\nimport { cn } from '@gremorie/ng-core';\n\n/**\n * Fab - the floating action button: the one main action of a phone screen, in\n * the bottom corner, within thumb reach. Mirrors React `Fab` from\n * `@gremorie/rx-forms`.\n *\n * `fixed` (default) docks it to the viewport corner, clear of the safe areas.\n * `static` leaves placement to the parent, e.g. the action of a `gr-tab-bar`.\n * To show a fixed one inside a frame, pass `class=\"absolute\"` on a positioned\n * parent.\n *\n * Busy and disabled still take the tap: it must not fall through to the\n * content under the button.\n *\n * Divergence vs. React: it is an attribute on a native `<button>` or `<a>`, so\n * there is no `asChild`, and the icon is projected content instead of an\n * `icon` prop. As a menu trigger, put `grPopoverTrigger` on the same button,\n * inside `gr-dropdown-menu`.\n *\n * @example\n * ```html\n * <button gr-fab label=\"New note\"><svg …/></button>\n * <a gr-fab label=\"New note\" routerLink=\"/new\"><svg …/></a>\n * ```\n */\n\nexport type FabPosition = 'fixed' | 'static';\n\nexport const fabVariants = cva(\n  'inline-flex size-16 shrink-0 cursor-pointer items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg ring-offset-2 ring-offset-background transition-[background-color,scale] duration-(--duration-fast) ease-standard outline-none select-none not-disabled:not-aria-disabled:hover:bg-primary-hover not-disabled:not-aria-disabled:active:scale-95 focus-visible:ring-3 focus-visible:ring-ring disabled:cursor-default disabled:opacity-50 aria-disabled:cursor-default aria-disabled:not-aria-busy:opacity-50 aria-expanded:bg-primary-hover motion-reduce:transition-none motion-reduce:active:scale-100 [&_svg]:pointer-events-none [&_svg]:size-6 [&_svg]:shrink-0',\n  {\n    variants: {\n      position: {\n        fixed:\n          'fixed right-[max(env(safe-area-inset-right),--spacing(4))] bottom-[max(env(safe-area-inset-bottom),--spacing(4))] z-40',\n        static: '',\n      },\n    },\n    defaultVariants: { position: 'fixed' },\n  },\n);\n\n@Component({\n  selector: 'button[gr-fab], a[gr-fab]',\n  standalone: true,\n  encapsulation: ViewEncapsulation.None,\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `\n    @if (busy()) {\n      <svg\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        stroke=\"currentColor\"\n        stroke-width=\"2\"\n        stroke-linecap=\"round\"\n        stroke-linejoin=\"round\"\n        aria-hidden=\"true\"\n        class=\"animate-spin\"\n      >\n        <path d=\"M21 12a9 9 0 1 1-6.219-8.56\" />\n      </svg>\n    }\n    <span [class]=\"busy() ? 'hidden' : 'contents'\" aria-hidden=\"true\">\n      <ng-content />\n    </span>\n  `,\n  host: {\n    'data-slot': 'fab',\n    '[attr.data-position]': 'position()',\n    '[attr.type]': 'isButton ? \"button\" : null',\n    '[attr.aria-label]': 'label()',\n    '[attr.aria-busy]': 'busy() ? \"true\" : null',\n    '[attr.aria-disabled]': 'inert() ? \"true\" : null',\n    '[attr.disabled]': 'isButton && disabled() ? \"\" : null',\n    '[attr.tabindex]': '!isButton && disabled() ? \"-1\" : null',\n    '[class]': 'hostClass()',\n  },\n})\nexport class Fab {\n  private readonly element =\n    inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;\n  protected readonly isButton = this.element.tagName === 'BUTTON';\n\n  /** What the button does. Its accessible name, since only the icon shows. */\n  readonly label = input.required<string>();\n  /** Docked to the viewport corner, or placed by the parent. */\n  readonly position = input<FabPosition>('fixed');\n  /** The action is running: shows a spinner, keeps focus and ignores presses. */\n  readonly busy = input(false, { transform: booleanAttribute });\n  /** Disables the button. */\n  readonly disabled = input(false, { transform: booleanAttribute });\n  /** Extra classes merged onto the button. */\n  readonly class = input<string>('');\n\n  // A native disabled button is inert on its own; a link or a busy button\n  // (which keeps focus) is not.\n  protected readonly inert = computed(\n    () => this.busy() || (this.disabled() && !this.isButton),\n  );\n  protected readonly hostClass = computed(() =>\n    cn(fabVariants({ position: this.position() }), this.class()),\n  );\n\n  constructor() {\n    // Capture phase, so a menu trigger or (click) on the same button is held\n    // off too.\n    const unlisten = inject(Renderer2).listen(\n      this.element,\n      'click',\n      (event: Event) => {\n        if (!this.inert()) return;\n        event.preventDefault();\n        event.stopImmediatePropagation();\n      },\n      { capture: true },\n    );\n    inject(DestroyRef).onDestroy(unlisten);\n  }\n}\n",
+      "type": "registry:component",
+      "target": "src/app/gremorie/fab/fab.ts"
+    },
+    {
+      "path": "src/lib/fab/index.ts",
+      "content": "export * from './fab';\n",
+      "type": "registry:lib",
+      "target": "src/app/gremorie/fab/index.ts"
+    }
+  ],
+  "cssVars": {},
+  "usage": {
+    "whenToUse": "TBD - document when to use ng-fab.",
+    "whenNotToUse": "TBD - document when to reach for something else.",
+    "bestPractices": [],
+    "antipatterns": []
+  }
+}

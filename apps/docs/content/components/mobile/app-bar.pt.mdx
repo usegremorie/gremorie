@@ -1,0 +1,186 @@
+---
+title: App Bar
+description: 'O topo de uma tela no celular: o título, o voltar e as ações. Um título grande opcional encolhe conforme o conteúdo rola.'
+---
+
+import { AppBarPreview } from '@/components/preview/mobile/app-bar';
+import { AppBarBackPreview } from '@/components/preview/mobile/app-bar-back';
+
+## Visão geral
+
+`AppBar` diz onde a pessoa está, leva de volta e guarda as ações da tela. Com `large`, o título começa grande e encolhe assim que o conteúdo rola, devolvendo o espaço ao conteúdo.
+
+Use `large` nas telas principais e um botão de voltar nas internas. Para trocar entre as seções principais do app, use a [Tab Bar](/components/mobile/tab-bar); para a ação principal, use o [Fab](/components/mobile/fab).
+
+## Preview
+
+Role a tela para ver o título encolher.
+
+<ComponentPreview name="mobile/app-bar">
+  <AppBarPreview />
+</ComponentPreview>
+
+## Anatomia
+
+```text
+AppBar                header, sticky to the top, safe-area aware
+├─ AppBarBack         optional: back to the previous screen
+├─ AppBarStart        optional: a logo, an avatar, a menu button
+├─ AppBarTitle        the screen's name, its h1
+└─ AppBarActions      optional: one to three actions
+```
+
+## Instalação
+
+<Tabs items={['npm', 'pnpm', 'yarn', 'bun']}>
+  <Tab value="npm">
+
+```bash
+npx gremorie@latest add rx-app-bar
+```
+
+</Tab>
+  <Tab value="pnpm">
+
+```bash
+pnpm dlx gremorie@latest add rx-app-bar
+```
+
+</Tab>
+  <Tab value="yarn">
+
+```bash
+yarn dlx gremorie@latest add rx-app-bar
+```
+
+</Tab>
+  <Tab value="bun">
+
+```bash
+bunx --bun gremorie@latest add rx-app-bar
+```
+
+</Tab>
+</Tabs>
+
+## Uso
+
+<Tabs items={['React', 'Angular']}>
+<Tab value="React">
+
+```tsx
+import {
+  AppBar,
+  AppBarActions,
+  AppBarBack,
+  AppBarTitle,
+} from '@gremorie/rx-navigation';
+import { Button } from '@gremorie/rx-forms';
+import { SearchIcon } from 'lucide-react';
+import Link from 'next/link';
+
+export function FolderBar({ name }: { name: string }) {
+  return (
+    <AppBar large>
+      <AppBarBack label="Back to folders" asChild>
+        <Link href="/folders" />
+      </AppBarBack>
+      <AppBarTitle>{name}</AppBarTitle>
+      <AppBarActions>
+        <Button aria-label="Search" size="icon-lg" variant="ghost">
+          <SearchIcon />
+        </Button>
+      </AppBarActions>
+    </AppBar>
+  );
+}
+```
+
+</Tab>
+<Tab value="Angular">
+
+```html
+<gr-app-bar large>
+  <a gr-app-bar-back label="Back to folders" routerLink="/folders"></a>
+  <gr-app-bar-title>{{ name }}</gr-app-bar-title>
+  <gr-app-bar-actions>
+    <ai-button ariaLabel="Search" size="icon" variant="ghost">
+      <svg><!-- search icon --></svg>
+    </ai-button>
+  </gr-app-bar-actions>
+</gr-app-bar>
+```
+
+```bash
+npx gremorie@latest add ng-app-bar
+```
+
+<AngularSetup />
+
+O botão de voltar é um atributo em um `<a>` ou `<button>` nativo, por isso não há `asChild`; ele desenha a própria seta.
+
+</Tab>
+</Tabs>
+
+## API
+
+### `<AppBar>`
+
+| Prop         | Tipo      | Padrão  | Descrição                                                         |
+| ------------ | --------- | ------- | ----------------------------------------------------------------- |
+| `large`      | `boolean` | `false` | Começa com um título grande que encolhe conforme o conteúdo rola. |
+| `collapseAt` | `number`  | `24`    | Rolagem, em pixels, a partir da qual o título grande encolhe.     |
+| `expandAt`   | `number`  | `8`     | Rolagem, em pixels, abaixo da qual ele volta a crescer.           |
+
+### `<AppBarBack>`
+
+| Prop      | Tipo      | Padrão   | Descrição                                                              |
+| --------- | --------- | -------- | ---------------------------------------------------------------------- |
+| `label`   | `string`  | `"Back"` | O nome acessível. Diga para onde ele leva quando puder.                |
+| `asChild` | `boolean` | `false`  | Renderiza o elemento filho (um link do roteador) no lugar de um botão. |
+
+### `<AppBarTitle>`
+
+| Prop | Tipo                            | Padrão | Descrição                                               |
+| ---- | ------------------------------- | ------ | ------------------------------------------------------- |
+| `as` | `"h1" \| "h2" \| "h3" \| "div"` | `"h1"` | O elemento renderizado. Mantenha um só `h1` por página. |
+
+`AppBarStart` e `AppBarActions` aceitam as props de um `div`.
+
+## Variações
+
+### Tamanhos
+
+| Barra               | No topo                        | Depois de rolar                |
+| ------------------- | ------------------------------ | ------------------------------ |
+| `large`             | 68px de altura, título de 28px | 56px de altura, título de 18px |
+| `large`, com voltar | 68px de altura, título de 20px | 56px de altura, título de 18px |
+| padrão              | 56px de altura, título de 18px | igual                          |
+
+### Com botão de voltar
+
+<ComponentPreview name="mobile/app-bar-back">
+  <AppBarBackPreview />
+</ComponentPreview>
+
+O título abre espaço para o botão de voltar, e um título longo é cortado com reticências. As ações mantêm o tamanho.
+
+## Posicionamento
+
+- Coloque a barra como primeiro filho da página ou da área que rola. Ela fica presa ao topo do ancestral com rolagem mais próximo e acompanha a rolagem dele. Um ancestral com `overflow: hidden` impede que ela fique presa.
+- A barra sempre reserva a altura total e só a superfície pintada encolhe, então o conteúdo nunca pula.
+- Ela respeita as áreas seguras do celular. Adicione `viewport-fit=cover` à meta viewport para os recuos valerem.
+- A linha embaixo da barra só aparece depois que o conteúdo rola.
+
+## Acessibilidade
+
+- A raiz é um `<header>` e o título é o `h1` da página. Se a página já tem um, passe `as="h2"` ou `as="div"`.
+- O botão de voltar tem área de toque de 44px e um nome, "Back" por padrão.
+- Com `prefers-reduced-motion`, o título muda de tamanho sem a transição; com `prefers-reduced-transparency`, a barra fica sólida.
+- Dê um nome acessível às ações que só têm ícone.
+
+## Relacionados
+
+- [Tab Bar](/components/mobile/tab-bar) - as seções principais do app, no rodapé.
+- [Fab](/components/mobile/fab) - a ação principal da tela.
+- [Breadcrumb](/components/navigation/breadcrumb) - o caminho até uma página em telas largas.

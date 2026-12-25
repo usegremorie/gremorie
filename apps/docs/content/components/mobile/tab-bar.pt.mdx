@@ -6,6 +6,7 @@ description: 'Os destinos principais de um app no celular, presos ao rodapé da 
 import { TabBarMaterialPreview } from '@/components/preview/mobile/tab-bar-material';
 import { TabBarIosPreview } from '@/components/preview/mobile/tab-bar-ios';
 import { TabBarFloatingPreview } from '@/components/preview/mobile/tab-bar-floating';
+import { TabBarActionPreview } from '@/components/preview/mobile/tab-bar-action';
 
 ## Visão geral
 
@@ -31,7 +32,8 @@ Reach for TabBar for **destinations**. For panels inside one page use [Tabs](/co
 
 ```text
 TabBar                nav, fixed to the bottom, safe-area aware
-└─ TabBarItem         one destination: icon, label, optional badge
+├─ TabBarItem         one destination: icon, label, optional badge
+└─ action             optional: a Fab beside the bar, outside the nav
 ```
 
 ## Instalação
@@ -123,15 +125,16 @@ The icon is projected content (an inline `<svg>` or your icon component). On a l
 
 ### `<TabBar>`
 
-| Prop            | Type                                | Default      | Description                                                            |
-| --------------- | ----------------------------------- | ------------ | ---------------------------------------------------------------------- |
-| `variant`       | `"material" \| "ios" \| "floating"` | `"material"` | The look.                                                              |
-| `labels`        | `"always" \| "active" \| "never"`   | `"always"`   | When item labels show. `floating` always hides them visually.          |
-| `value`         | `string`                            | -            | Controlled active item.                                                |
-| `defaultValue`  | `string`                            | -            | Initially active item (uncontrolled).                                  |
-| `onValueChange` | `(value: string) => void`           | -            | Fires with the item's value when an item is chosen.                    |
-| `hideOnScroll`  | `boolean`                           | `false`      | Slides the bar away while the page scrolls down, back on scrolling up. |
-| `aria-label`    | `string`                            | `"Main"`     | Name of the navigation landmark.                                       |
+| Prop            | Type                                | Default      | Description                                                                                                                                         |
+| --------------- | ----------------------------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `variant`       | `"material" \| "ios" \| "floating"` | `"material"` | The look.                                                                                                                                           |
+| `labels`        | `"always" \| "active" \| "never"`   | `"always"`   | When item labels show. `floating` always hides them visually.                                                                                       |
+| `value`         | `string`                            | -            | Controlled active item.                                                                                                                             |
+| `defaultValue`  | `string`                            | -            | Initially active item (uncontrolled).                                                                                                               |
+| `onValueChange` | `(value: string) => void`           | -            | Fires with the item's value when an item is chosen.                                                                                                 |
+| `hideOnScroll`  | `boolean`                           | `false`      | Slides the bar away while the page scrolls down, back on scrolling up.                                                                              |
+| `action`        | `ReactNode`                         | -            | A ação principal da tela, um [Fab](/components/mobile/fab) estático ao lado da barra. No Angular, marque o elemento projetado com `grTabBarAction`. |
+| `aria-label`    | `string`                            | `"Main"`     | Name of the navigation landmark.                                                                                                                    |
 
 ### `<TabBarItem>`
 
@@ -170,6 +173,14 @@ A translucent capsule that floats above the content, so the page shows through t
 
 The most compact look: a pill of icons. Use it when the icons are unambiguous; each item still has its label as the accessible name and a tooltip.
 
+### Com uma ação principal
+
+<ComponentPreview name="mobile/tab-bar-action">
+  <TabBarActionPreview />
+</ComponentPreview>
+
+`action` coloca a ação principal da tela ao lado da barra, em um [Fab](/components/mobile/fab) com `position="static"`. A barra estreita para abrir espaço, e o botão fica fora do `<nav>`, depois dele na ordem do Tab. Fique em quatro itens, para cada um manter pelo menos 44px de largura em uma tela de 320px. Com uma ação, o `className` vai para o elemento que contém os dois.
+
 ## Posicionamento
 
 - The bar is `fixed` to the viewport and pads itself with `env(safe-area-inset-bottom)`, so it clears the phone's home indicator. Add `viewport-fit=cover` to the viewport meta for the inset to apply.
@@ -187,6 +198,8 @@ The most compact look: a pill of icons. Use it when the icons are unambiguous; e
 
 ## Relacionados
 
+- [Fab](/components/mobile/fab) - a ação principal ao lado da barra.
+- [App Bar](/components/mobile/app-bar) - o topo da tela.
 - [Tabs](/components/navigation/tabs) - panels inside one page.
 - [Sidebar](/components/navigation/sidebar) - app navigation on wider screens.
 - [Drawer](/components/overlays/drawer) - more destinations than a bar can hold.

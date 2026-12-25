@@ -4,9 +4,18 @@ import {
   HomeIcon,
   LibraryIcon,
   SearchIcon,
+  PlusIcon,
   UserIcon,
 } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
+
+import { Fab } from '@gremorie/rx-forms';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@gremorie/rx-overlays';
 
 import { TabBar, TabBarItem, type TabBarProps } from './tab-bar';
 
@@ -22,7 +31,8 @@ import { TabBar, TabBarItem, type TabBarProps } from './tab-bar';
  *
  * ```text
  * TabBar                nav, fixed to the bottom, safe-area aware
- * └─ TabBarItem         one destination: icon, label, optional badge
+ * ├─ TabBarItem         one destination: icon, label, optional badge
+ * └─ action             optional: a Fab beside the bar, outside the nav
  * ```
  *
  * ## Props
@@ -33,6 +43,7 @@ import { TabBar, TabBarItem, type TabBarProps } from './tab-bar';
  * | `labels` | `"always" \| "active" \| "never"` | `"always"` | When labels show; `floating` hides them. |
  * | `value` / `defaultValue` | `string` | — | Active item. |
  * | `onValueChange` | `(value) => void` | — | Item chosen. |
+ * | `action` | `ReactNode` | — | The screen's main action, a static Fab beside the bar. |
  * | `hideOnScroll` | `boolean` | `false` | Slide away while scrolling down. |
  *
  * ## Variables (design tokens)
@@ -122,4 +133,38 @@ export const Floating: Story = {
 export const ActiveLabelOnly: Story = {
   args: { variant: 'material', labels: 'active' },
   render: (args) => <Demo {...args} />,
+};
+
+/** Four destinations and the screen's main action, a Fab that opens a menu. */
+export const WithAction: Story = {
+  args: { variant: 'ios' },
+  render: function WithActionStory(args) {
+    const [tab, setTab] = useState('home');
+    return (
+      <Phone>
+        <TabBar
+          {...args}
+          className="absolute"
+          value={tab}
+          onValueChange={setTab}
+          action={
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Fab label="Create" icon={PlusIcon} position="static" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" side="top" sideOffset={8}>
+                <DropdownMenuItem>New note</DropdownMenuItem>
+                <DropdownMenuItem>New folder</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          }
+        >
+          <TabBarItem value="home" label="Home" icon={HomeIcon} />
+          <TabBarItem value="search" label="Search" icon={SearchIcon} />
+          <TabBarItem value="library" label="Library" icon={LibraryIcon} />
+          <TabBarItem value="inbox" label="Inbox" icon={BellIcon} badge={3} />
+        </TabBar>
+      </Phone>
+    );
+  },
 };

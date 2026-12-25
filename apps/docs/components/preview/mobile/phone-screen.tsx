@@ -1,0 +1,20 @@
+import type { ReactNode } from 'react';
+
+/** A phone-sized scrolling screen: `header` sticks to its top. */
+export function PhoneScreen({ header }: { header: ReactNode }) {
+  return (
+    <div
+      aria-label="Example screen"
+      className="h-[480px] w-full max-w-[375px] overflow-y-auto rounded-[2.5rem] border border-border bg-background"
+      role="region"
+      tabIndex={0}
+    >
+      {header}
+      <div className="space-y-3 px-4 pb-6">
+        {Array.from({ length: 10 }, (_, i) => (
+          <div key={i} className="h-20 rounded-xl bg-muted" />
+        ))}
+      </div>
+    </div>
+  );
+}
