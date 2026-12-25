@@ -7,7 +7,7 @@ import { Calendar } from './calendar';
 /**
  * # Calendar
  *
- * Date picker grid built on `react-day-picker` v10, styled with KDS semantic
+ * Date picker grid built on `react-day-picker` v10, styled with Gremorie semantic
  * tokens. Supports three selection modes via `mode`: `single`, `range` and
  * `multiple`. Use it standalone in spacious layouts, or wrap it in a Popover to
  * build a compact `DatePicker`.

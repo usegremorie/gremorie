@@ -49,7 +49,7 @@ export type BadgeVariant = NonNullable<
  * Badge — compact label for status, counts and tags. Mirrors React
  * `Badge` from `@gremorie/rx-display`.
  *
- * KDS treats Badge as a static label primitive — interactive
+ * Gremorie treats Badge as a static label primitive — interactive
  * selection-style chips belong to `ToggleGroup`. The host element is a
  * `<span>`-equivalent block; use Angular's `routerLink` or wrap with an
  * `<a>` when the badge needs to be a link (the `[a&]:` selectors in the

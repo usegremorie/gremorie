@@ -8,15 +8,13 @@ import { cn } from '@gremorie/rx-core';
  *
  * A persistent message anchored
  * inside page flow - distinct from `Toast` (transient, floating)
- * and `Banner` (page-spanning). KDS recommends conveying
+ * and `Banner` (page-spanning). Gremorie recommends conveying
  * informational, success, and warning intent through a leading
  * icon (`Info`, `CheckCircle2`, `AlertTriangle`, `XCircle` from
  * `lucide-react`) rather than introducing more variants - keeps
  * the visual surface consistent and the API minimal.
  *
- * Per ADR-012, this primitive ships under
- * `@kalvner/kds/feedback/alert` with `cn` imported by relative
- * path. Variants are token-driven (`bg-card`, `text-destructive`).
+ * Variants are token-driven (`bg-card`, `text-destructive`).
  *
  * Use `<AlertTitle>` for the headline and `<AlertDescription>` for
  * the body. The grid layout reserves a column for an SVG sibling -

@@ -101,6 +101,8 @@ export class RadioGroup {
       [attr.data-state]="state()"
       [id]="id() || undefined"
       [aria-label]="ariaLabel() || undefined"
+      [aria-labelledby]="ariaLabelledby() || undefined"
+      [aria-describedby]="ariaDescribedby() || undefined"
     >
       <span
         indicator
@@ -133,6 +135,10 @@ export class RadioGroupItem {
   readonly id = input<string>('');
   /** Accessible label when no visible label exists. Mirrors React `aria-label`. */
   readonly ariaLabel = input<string>('');
+  /** Id of the element that names the option. Mirrors React `aria-labelledby`. */
+  readonly ariaLabelledby = input<string>('');
+  /** Id of the element that describes the option. Mirrors React `aria-describedby`. */
+  readonly ariaDescribedby = input<string>('');
   /** Extra classes merged via `cn`. Mirrors React `className`. */
   readonly class = input<string>('');
 

@@ -58,6 +58,7 @@ export default [
             'gr-date-picker',
             'gr-color-picker',
             'gr-number-field',
+            'gr-question',
             'gr-field',
             'gr-dropzone',
             'gr-form-item',

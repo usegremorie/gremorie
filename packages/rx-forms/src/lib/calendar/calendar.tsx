@@ -22,7 +22,7 @@ import { buttonVariants } from '../button/button';
  *
  * Em v10 do react-day-picker as keys de classNames foram migradas
  * para o enum `UI`; usamos `getDefaultClassNames()` e fazemos merge
- * apenas com tokens semânticos do KDS.
+ * apenas com tokens semânticos do Gremorie.
  */
 function Calendar({
   className,

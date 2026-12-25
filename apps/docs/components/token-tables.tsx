@@ -1,10 +1,10 @@
 /**
  * Server-rendered table primitives for the Tokens documentation.
  *
- * Each table renders the canonical Kalvner token format: a swatch /
+ * Each table renders the canonical token format: a swatch /
  * sample on the left, then monospaced token + utility columns, then
  * computed values, then a use-case description. Styling uses
- * Fumadocs / KDS utility classes and CSS variables — no client JS.
+ * Fumadocs / Gremorie utility classes and CSS variables — no client JS.
  */
 import type { PrimitiveColorStop } from './primitive-color-data';
 import type { ChartScheme } from '@/lib/chart-tokens';

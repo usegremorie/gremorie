@@ -6,7 +6,7 @@ import { defineI18n } from 'fumadocs-core/i18n';
  * **English only, on purpose.** Portuguese is written and on disk - the
  * `*.pt.mdx` pages and the `meta.pt.json` navigation files are all still here,
  * and the nav guard in `content-nav.spec.ts` keeps them honest - but it is not
- * served. Kal's call, 2026-09-30: the site answers in English, there is no
+ * served. Since 2026-09-30 the site answers in English, there is no
  * language control in the UI, and a visitor's browser language is not
  * negotiated.
  *

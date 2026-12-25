@@ -14,12 +14,10 @@ import { Button } from '@gremorie/rx-forms';
  * no close-on-escape by default) and the user **must choose**.
  * Use only for moments where doing nothing would be wrong -
  * destructive confirmations, irreversible actions, account
- * deletion. Tier 2 and Tier 3 of the KDS confirmation stakes
+ * deletion. Tier 2 and Tier 3 of the Gremorie confirmation stakes
  * model live here.
  *
- * Per ADR-012, this primitive ships under
- * `@kalvner/kds/overlays/alert-dialog` with `cn` imported by
- * relative path. `AlertDialogAction` and `AlertDialogCancel`
+ * `AlertDialogAction` and `AlertDialogCancel`
  * delegate styling to the `Button` primitive at `forms/Button`.
  */
 function AlertDialog({

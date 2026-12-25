@@ -70,7 +70,7 @@ export const sonner = defineContract({
     rules: [
       'Mount Toaster exactly once at the app root (e.g. layout); do not place it per-page.',
       'Trigger toasts imperatively with toast()/toast.success()/toast.error()/toast.promise() - there is no per-toast component to render.',
-      'Theme follows the document .dark class in React (MutationObserver); the Angular brain resolves system against OS prefers-color-scheme, so pass an explicit theme to pin to the KDS .dark convention. Status icons are an icons prop object in React vs `<ng-template>` slot projection in Angular.',
+      'Theme follows the document .dark class in React (MutationObserver); the Angular brain resolves system against OS prefers-color-scheme, so pass an explicit theme to pin to the Gremorie .dark convention. Status icons are an icons prop object in React vs `<ng-template>` slot projection in Angular.',
     ],
     example:
       '// app root\n<Toaster position="bottom-right" />\n// anywhere\ntoast.success("Saved");',
