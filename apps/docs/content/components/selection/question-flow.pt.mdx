@@ -1,0 +1,150 @@
+---
+title: Question flow
+description: Várias perguntas, uma por vez, no estilo de pesquisa. Ramificação, progresso e atalhos de teclado, a partir de dados simples que um modelo consegue escrever.
+---
+
+import { QuestionFlowPreview } from '@/components/preview/forms/question-flow';
+
+## Visão geral
+
+`QuestionFlow` conduz uma pesquisa curta, um quiz ou um onboarding, uma pergunta por vez. Cada etapa é um [Question](/components/selection/question): a escolha única avança assim que uma opção é escolhida, a múltipla e o texto avançam com **OK** ou **Enter**. Uma barra de progresso mostra onde a pessoa está, e **Voltar** retorna à etapa anterior mantendo a resposta.
+
+As etapas são dados simples (`QuestionStep[]`), então um modelo pode escrevê-las numa chamada de ferramenta e o fluxo as desenha. Uma etapa pode desviar para outra conforme a resposta.
+
+## Preview
+
+<ComponentPreview name="forms/question-flow">
+  <QuestionFlowPreview />
+</ComponentPreview>
+
+## Anatomia
+
+```text
+QuestionFlow                     steps, path walked, answers
+├─ progress                      progressbar + "2 of 5"
+├─ Question (current step)       options or text, "Other"
+│  └─ QuestionActions
+│     ├─ Back                    from the second step on
+│     └─ QuestionSubmit          OK, or Submit on the last step
+└─ summary                       one QuestionReceipt per answer, when done
+```
+
+## Instalação
+
+`QuestionFlow` vem junto com o Question:
+
+```bash
+npx gremorie@latest add rx-question
+```
+
+## Uso
+
+<Tabs items={['React', 'Angular']}>
+<Tab value="React">
+```tsx
+import { QuestionFlow, type QuestionStep } from "@gremorie/rx-forms";
+
+const steps: QuestionStep[] = [
+{
+id: "role",
+prompt: "What best describes your role?",
+options: [
+{ value: "dev", label: "Developer" },
+{ value: "design", label: "Designer" },
+],
+next: { design: "tools", default: "feedback" },
+},
+{
+id: "tools",
+prompt: "Where do you design?",
+options: [
+{ value: "figma", label: "Figma", recommended: true },
+{ value: "code", label: "Straight in code" },
+],
+},
+{ id: "feedback", prompt: "Anything else?", required: false },
+];
+
+export function Example() {
+  return <QuestionFlow steps={steps} onComplete={(answers) => save(answers)} />;
+}
+```
+</Tab>
+<Tab value="Angular">
+```bash
+npx gremorie@latest add ng-question
+```
+
+<AngularSetup />
+
+```ts
+import { Component } from '@angular/core';
+import {
+  QuestionFlow,
+  type QuestionAnswers,
+  type QuestionStep,
+} from '@gremorie/ng-forms';
+
+@Component({
+  selector: 'app-example',
+  imports: [QuestionFlow],
+  template: `<gr-question-flow [steps]="steps" (complete)="save($event)" />`,
+})
+export class Example {
+  readonly steps: QuestionStep[] = [/* same as React */];
+  save(answers: QuestionAnswers) {}
+}
+```
+
+</Tab>
+</Tabs>
+
+## Etapas
+
+| Campo           | Tipo                                                        | Descrição                                                                                                                 |
+| --------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `id`            | `string`                                                    | Id único; a chave da resposta.                                                                                            |
+| `prompt`        | `string`                                                    | A pergunta.                                                                                                               |
+| `description`   | `string`                                                    | Contexto abaixo da pergunta.                                                                                              |
+| `selectionMode` | `'single' \| 'multiple'`                                    | Padrão `single`.                                                                                                          |
+| `options`       | `{ value, label, description?, recommended?, disabled? }[]` | Sem opções vira pergunta de texto.                                                                                        |
+| `allowOther`    | `boolean`                                                   | Adiciona a linha de texto livre.                                                                                          |
+| `placeholder`   | `string`                                                    | Placeholder da linha de texto ou da pergunta de texto.                                                                    |
+| `textVariant`   | `'short' \| 'long'`                                         | Pergunta de texto em uma linha ou várias.                                                                                 |
+| `min` / `max`   | `number`                                                    | Limites da escolha múltipla.                                                                                              |
+| `required`      | `boolean`                                                   | `false` deixa a pessoa pular a etapa.                                                                                     |
+| `next`          | `string \| Record<string, string>`                          | Id da próxima etapa, ou um mapa de valor da opção para id de etapa (`default` para o resto). Ausente: a próxima da lista. |
+
+## API
+
+### `<QuestionFlow>`
+
+| Prop             | Tipo                                                   | Padrão      | Descrição                                            |
+| ---------------- | ------------------------------------------------------ | ----------- | ---------------------------------------------------- |
+| `steps`          | `QuestionStep[]`                                       | -           | As perguntas, em ordem. Obrigatório.                 |
+| `defaultAnswers` | `Record<string, QuestionResponse>`                     | `{}`        | Respostas para começar.                              |
+| `onComplete`     | `(answers) => void`                                    | -           | Todas as respostas, quando a última etapa é enviada. |
+| `onAnswer`       | `(stepId, response) => void`                           | -           | Cada resposta, quando chega.                         |
+| `onStepChange`   | `(stepId) => void`                                     | -           | A etapa na tela.                                     |
+| `shortcuts`      | `'letters' \| 'numbers' \| 'none'`                     | `'letters'` | Teclas de atalho das opções.                         |
+| `showProgress`   | `boolean`                                              | `true`      | Barra de progresso e "atual de total".               |
+| `labels`         | `{ next, finish, back, recommended, other, progress }` | inglês      | Textos dos controles, para traduzir.                 |
+| `completed`      | `(answers) => ReactNode`                               | recibos     | O que mostrar ao terminar.                           |
+
+No Angular os outputs são `(complete)`, `(answer)` (`{ stepId, response }`) e `(stepChange)`, e `completed` é um `<ng-template #completed let-answers>` dentro do `gr-question-flow`.
+
+## Comportamento
+
+- **Ramificação**: com `next`, o total é uma estimativa que se ajusta conforme a pessoa responde.
+- **Voltar** mantém a resposta da etapa para a qual volta.
+- **Etapas opcionais** (`required: false`) mostram **OK** mesmo sem nada escolhido.
+
+## Acessibilidade
+
+- A barra de progresso é um `progressbar` com `aria-valuenow` e o texto "atual de total".
+- Cada etapa mantém o teclado do [Question](/components/selection/question#acessibilidade): setas movem, letras escolhem, Enter envia.
+
+## Relacionados
+
+- [Question](/components/selection/question) - uma pergunta
+- [Form](/components/form) - um formulário longo preenchido de uma vez
