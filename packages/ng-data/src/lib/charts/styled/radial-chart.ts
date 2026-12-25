@@ -98,27 +98,29 @@ interface LegendItem {
 
       <chart-legend [items]="legendItems()" />
 
-      <table class="sr-only">
-        <caption>
-          {{
-            ariaLabel()
-          }}
-        </caption>
-        <thead>
-          <tr>
-            <th>{{ nameKey() }}</th>
-            <th>{{ dataKey() }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (row of data(); track $index) {
+      <div class="sr-only">
+        <table>
+          <caption>
+            {{
+              ariaLabel()
+            }}
+          </caption>
+          <thead>
             <tr>
-              <td>{{ row[nameKey()] }}</td>
-              <td>{{ row[dataKey()] }}</td>
+              <th>{{ nameKey() }}</th>
+              <th>{{ dataKey() }}</th>
             </tr>
-          }
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            @for (row of data(); track $index) {
+              <tr>
+                <td>{{ row[nameKey()] }}</td>
+                <td>{{ row[dataKey()] }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
     </div>
   `,
 })

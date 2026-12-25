@@ -152,6 +152,16 @@ const aiRedirects = Object.entries(aiCategoryMap).map(([name, category]) => ({
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
+  env: {
+    // Read through lib/site.ts. Resolved here because the home and its client
+    // components need the same value, and Vercel's variables only exist on
+    // the server.
+    GREMORIE_SITE_URL:
+      process.env.GREMORIE_SITE_URL ??
+      (process.env.VERCEL_GIT_COMMIT_REF === 'develop'
+        ? 'https://dev.gremorie.com'
+        : 'https://www.gremorie.com'),
+  },
   turbopack: {
     root: workspaceRoot,
   },

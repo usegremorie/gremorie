@@ -8,24 +8,34 @@ import {
   CardHeader,
   CardTitle,
 } from '@gremorie/rx-display';
-import { Button } from '@gremorie/rx-forms';
+import { Button, ToggleGroup, ToggleGroupItem } from '@gremorie/rx-forms';
 import { Check, Copy } from 'lucide-react';
 import { useState } from 'react';
 
-import { PROTOTYPE_PROMPT, type PromptLanguage } from '@/lib/prototype-prompt';
+import {
+  PROTOTYPE_SCREENS,
+  prototypePrompt,
+  type PromptLanguage,
+} from '@/lib/prototype/prompt';
 
 const LABELS = {
-  en: { title: 'Prompt for Claude', copy: 'Copy prompt', copied: 'Copied' },
+  en: {
+    title: 'Say this to your AI',
+    screens: 'Example screen',
+    copy: 'Copy',
+    copied: 'Copied',
+  },
   pt: {
-    title: 'Prompt para o Claude',
-    copy: 'Copiar prompt',
+    title: 'Diga isto para a sua IA',
+    screens: 'Tela de exemplo',
+    copy: 'Copiar',
     copied: 'Copiado',
   },
 } as const;
 
 /**
- * The starting prompt, whole and wrapped, with one button that copies it.
- * Shared by the home and the "Prototype with AI" page.
+ * The one sentence that starts a prototype, for a chosen example screen, with
+ * a button that copies it. Shared by the home and the "Prototype with AI" page.
  */
 export function PrototypePrompt({
   lang = 'en',
@@ -34,9 +44,12 @@ export function PrototypePrompt({
   lang?: PromptLanguage;
   className?: string;
 }) {
+  const screens = PROTOTYPE_SCREENS[lang];
+  const [selected, setSelected] = useState<string>(screens[0].id);
   const [copied, setCopied] = useState(false);
   const labels = LABELS[lang];
-  const prompt = PROTOTYPE_PROMPT[lang];
+  const { screen } = screens.find(({ id }) => id === selected) ?? screens[0];
+  const prompt = prototypePrompt(lang, screen);
 
   async function copy() {
     try {
@@ -53,7 +66,7 @@ export function PrototypePrompt({
       <CardHeader className="items-center">
         <CardTitle>{labels.title}</CardTitle>
         <CardAction>
-          <Button onClick={copy} variant="secondary">
+          <Button onClick={copy}>
             {copied ? (
               <Check aria-hidden="true" />
             ) : (
@@ -65,10 +78,30 @@ export function PrototypePrompt({
           </Button>
         </CardAction>
       </CardHeader>
-      <CardContent>
-        <p className="whitespace-pre-line text-sm leading-relaxed text-foreground wrap-anywhere">
+      <CardContent className="flex flex-col gap-6">
+        <p className="text-base leading-relaxed text-foreground wrap-anywhere">
           {prompt}
         </p>
+        <ToggleGroup
+          aria-label={labels.screens}
+          className="flex-wrap"
+          onValueChange={(id) => {
+            if (!id) return;
+            setSelected(id);
+            setCopied(false);
+          }}
+          size="sm"
+          spacing={2}
+          type="single"
+          value={selected}
+          variant="outline"
+        >
+          {screens.map(({ id, label }) => (
+            <ToggleGroupItem key={id} value={id}>
+              {label}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
       </CardContent>
     </Card>
   );
