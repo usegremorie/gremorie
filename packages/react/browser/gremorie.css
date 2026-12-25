@@ -1,0 +1,6 @@
+/*
+ * Stylesheet of the browser file: the published stylesheet plus the classes
+ * of the artifacts, which the browser file includes. See entry.js.
+ */
+@import '../styles/gremorie.css';
+@source "../../rx-artifacts/src/**/*.{ts,tsx}";

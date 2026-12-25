@@ -96,7 +96,8 @@ export interface ChartDataTableProps {
 
 /**
  * The `sr-only` table mirroring the chart data — rendered after the chart
- * container, exactly like the Angular edition's template.
+ * container, exactly like the Angular edition's template. The class goes on a
+ * wrapper: a table ignores `width: 1px` and would widen the page.
  */
 export function ChartDataTable({
   caption,
@@ -105,26 +106,28 @@ export function ChartDataTable({
   data,
 }: ChartDataTableProps) {
   return (
-    <table className="sr-only">
-      <caption>{caption}</caption>
-      <thead>
-        <tr>
-          <th>{labelKey}</th>
-          {columns.map((c) => (
-            <th key={c.key}>{c.header}</th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {data.map((row, i) => (
-          <tr key={i}>
-            <td>{row[labelKey]}</td>
+    <div className="sr-only">
+      <table>
+        <caption>{caption}</caption>
+        <thead>
+          <tr>
+            <th>{labelKey}</th>
             {columns.map((c) => (
-              <td key={c.key}>{row[c.key]}</td>
+              <th key={c.key}>{c.header}</th>
             ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {data.map((row, i) => (
+            <tr key={i}>
+              <td>{row[labelKey]}</td>
+              {columns.map((c) => (
+                <td key={c.key}>{row[c.key]}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }

@@ -34,6 +34,32 @@ classes (`md:hidden`, `lg:grid-cols-3`), install Tailwind CSS v4 and
 @source '../node_modules/@gremorie';
 ```
 
+## In a page with no build step
+
+`@gremorie/react/browser` is one ES module with every component, React and
+`html`, which writes JSX without a compiler. It is made for prototypes: a
+product should install the package.
+
+```html
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/@gremorie/react/dist/browser/gremorie.css"
+/>
+<div id="root"></div>
+<script type="module">
+  import {
+    Button,
+    html,
+    mount,
+  } from 'https://cdn.jsdelivr.net/npm/@gremorie/react/dist/browser/gremorie.js';
+
+  mount(() => html`<${Button}>Save<//>`);
+</script>
+```
+
+[gremorie.com/prototype.md](https://www.gremorie.com/prototype.md) teaches an AI
+assistant to build with it.
+
 ## Usage
 
 ```tsx

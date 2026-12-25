@@ -11,4 +11,5 @@ package-lock.json
 **/next-env.d.ts
 apps/docs/public/r/**
 apps/docs/public/schema/**
+apps/docs/public/browser/**
 **/.next/**

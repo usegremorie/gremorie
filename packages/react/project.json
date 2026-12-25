@@ -13,7 +13,8 @@
         "parallel": false,
         "commands": [
           "tsc -p tsconfig.lib.json",
-          "tailwindcss -i styles/gremorie.css -o dist/styles.css --minify"
+          "tailwindcss -i styles/gremorie.css -o dist/styles.css --minify",
+          "node browser/build.mjs"
         ]
       },
       "dependsOn": ["^build"]
