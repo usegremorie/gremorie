@@ -1,4 +1,5 @@
 ---
+'@gremorie/rx-artifacts': patch
 '@gremorie/rx-display': patch
 '@gremorie/rx-feedback': patch
 '@gremorie/rx-forms': patch
