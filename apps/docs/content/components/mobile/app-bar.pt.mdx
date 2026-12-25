@@ -165,6 +165,10 @@ O botão de voltar é um atributo em um `<a>` ou `<button>` nativo, por isso nã
 
 O título abre espaço para o botão de voltar, e um título longo é cortado com reticências. As ações mantêm o tamanho.
 
+### Só ícones
+
+Em uma tela que fala por si, como uma foto, esconda o título com `className="sr-only"` (Angular: `class="sr-only"`) em vez de removê-lo. A página mantém o `h1` e as ações continuam no fim da barra.
+
 ## Posicionamento
 
 - Coloque a barra como primeiro filho da página ou da área que rola. Ela fica presa ao topo do ancestral com rolagem mais próximo e acompanha a rolagem dele. Um ancestral com `overflow: hidden` impede que ela fique presa.

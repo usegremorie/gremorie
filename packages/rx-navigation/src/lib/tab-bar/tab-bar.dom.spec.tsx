@@ -47,6 +47,23 @@ describe('TabBar action', () => {
     expect(nav.parentElement?.className).toContain('absolute');
   });
 
+  it.each(['material', 'ios'] as const)(
+    'shows only icons with labels="never" in %s, and keeps the names',
+    (variant) => {
+      render(
+        <TabBar labels="never" variant={variant} defaultValue="home">
+          <TabBarItem value="home" label="Home" icon={Icon} />
+          <TabBarItem value="inbox" label="Inbox" icon={Icon} badge={3} />
+        </TabBar>,
+      );
+      expect(host.querySelector('[data-slot=tab-bar-label]')).toBeNull();
+      const names = [...host.querySelectorAll('nav button')].map((el) =>
+        el.getAttribute('aria-label'),
+      );
+      expect(names).toEqual(['Home', 'Inbox, 3 new']);
+    },
+  );
+
   it('keeps the nav as the root without an action', () => {
     render(
       <TabBar className="absolute">

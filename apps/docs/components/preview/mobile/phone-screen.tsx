@@ -1,5 +1,14 @@
 import type { ReactNode } from 'react';
 
+/** Coloured content, so the translucent bar has something to show through. */
+const TILES = [
+  'bg-(--chart-1)',
+  'bg-(--chart-2)',
+  'bg-(--chart-3)',
+  'bg-(--chart-4)',
+  'bg-(--chart-5)',
+];
+
 /** A phone-sized scrolling screen: `header` sticks to its top. */
 export function PhoneScreen({ header }: { header: ReactNode }) {
   return (
@@ -17,7 +26,7 @@ export function PhoneScreen({ header }: { header: ReactNode }) {
         {header}
         <div className="space-y-3 px-4 pb-6">
           {Array.from({ length: 10 }, (_, i) => (
-            <div key={i} className="h-20 rounded-xl bg-muted" />
+            <div key={i} className={`h-20 rounded-xl ${TILES[i % 5]}`} />
           ))}
         </div>
       </div>

@@ -6,6 +6,7 @@ description: 'Os destinos principais de um app no celular, presos ao rodapé da 
 import { TabBarMaterialPreview } from '@/components/preview/mobile/tab-bar-material';
 import { TabBarIosPreview } from '@/components/preview/mobile/tab-bar-ios';
 import { TabBarFloatingPreview } from '@/components/preview/mobile/tab-bar-floating';
+import { TabBarIconsPreview } from '@/components/preview/mobile/tab-bar-icons';
 import { TabBarActionPreview } from '@/components/preview/mobile/tab-bar-action';
 
 ## Visão geral
@@ -128,7 +129,7 @@ The icon is projected content (an inline `<svg>` or your icon component). On a l
 | Prop            | Type                                | Default      | Description                                                                                                                                         |
 | --------------- | ----------------------------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `variant`       | `"material" \| "ios" \| "floating"` | `"material"` | The look.                                                                                                                                           |
-| `labels`        | `"always" \| "active" \| "never"`   | `"always"`   | When item labels show. `floating` always hides them visually.                                                                                       |
+| `labels`        | `"always" \| "active" \| "never"`   | `"always"`   | Quando os rótulos aparecem. `never` mostra só os ícones, como o `floating` sempre faz.                                                              |
 | `value`         | `string`                            | -            | Controlled active item.                                                                                                                             |
 | `defaultValue`  | `string`                            | -            | Initially active item (uncontrolled).                                                                                                               |
 | `onValueChange` | `(value: string) => void`           | -            | Fires with the item's value when an item is chosen.                                                                                                 |
@@ -173,13 +174,21 @@ A translucent capsule that floats above the content, so the page shows through t
 
 The most compact look: a pill of icons. Use it when the icons are unambiguous; each item still has its label as the accessible name and a tooltip.
 
+### Só ícones
+
+<ComponentPreview name="mobile/tab-bar-icons">
+  <TabBarIconsPreview />
+</ComponentPreview>
+
+`labels="never"` mostra só os ícones, em qualquer visual. Cada rótulo continua como nome acessível e tooltip, então continue escrevendo o rótulo. Use com ícones que as pessoas já conhecem.
+
 ### Com uma ação principal
 
 <ComponentPreview name="mobile/tab-bar-action">
   <TabBarActionPreview />
 </ComponentPreview>
 
-`action` coloca a ação principal da tela ao lado da barra, em um [Fab](/components/mobile/fab) com `position="static"`. A barra estreita para abrir espaço, e o botão fica fora do `<nav>`, depois dele na ordem do Tab. Fique em quatro itens, para cada um manter pelo menos 44px de largura em uma tela de 320px. Com uma ação, o `className` vai para o elemento que contém os dois.
+`action` coloca a ação principal da tela ao lado da barra, em um [Fab](/components/mobile/fab) com `position="static"`. A barra estreita para abrir espaço, e o botão fica fora do `<nav>`, depois dele na ordem do Tab. A cápsula e a pílula têm 64px de altura, a mesma do botão. Fique em quatro itens, para cada um manter pelo menos 44px de largura em uma tela de 320px. Com uma ação, o `className` vai para o elemento que contém os dois.
 
 ## Posicionamento
 

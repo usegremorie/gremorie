@@ -83,12 +83,12 @@ const PLUS = SVG('<path d="M5 12h14"/><path d="M12 5v14"/>');
 const phone = (bar: string) => `
   <div class="relative h-[560px] w-[375px] overflow-hidden rounded-[2.5rem] border border-border bg-background">
     <div class="space-y-3 p-6">
-      <div class="h-20 rounded-xl bg-muted"></div>
-      <div class="h-20 rounded-xl bg-muted"></div>
-      <div class="h-20 rounded-xl bg-muted"></div>
-      <div class="h-20 rounded-xl bg-muted"></div>
-      <div class="h-20 rounded-xl bg-muted"></div>
-      <div class="h-20 rounded-xl bg-muted"></div>
+      <div class="h-20 rounded-xl bg-(--chart-1)"></div>
+      <div class="h-20 rounded-xl bg-(--chart-2)"></div>
+      <div class="h-20 rounded-xl bg-(--chart-3)"></div>
+      <div class="h-20 rounded-xl bg-(--chart-4)"></div>
+      <div class="h-20 rounded-xl bg-(--chart-5)"></div>
+      <div class="h-20 rounded-xl bg-(--chart-1)"></div>
     </div>
     ${bar}
   </div>
@@ -129,6 +129,15 @@ export const Floating: Story = { args: { variant: 'floating' }, render: demo };
 /** Only the active item shows its label. */
 export const ActiveLabelOnly: Story = {
   args: { variant: 'material', labels: 'active' },
+  render: demo,
+};
+
+/**
+ * Icons only, in any look: each label becomes the accessible name and a
+ * tooltip.
+ */
+export const IconsOnly: Story = {
+  args: { variant: 'ios', labels: 'never' },
   render: demo,
 };
 

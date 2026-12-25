@@ -95,6 +95,21 @@ describe('TabBar', () => {
     expect(items(root)[1].getAttribute('aria-label')).toBe('Inbox, 3 new');
   });
 
+  it('shows only icons with labels="never" in any variant, and keeps the names', () => {
+    const { fixture, root, host } = render();
+    host.labels.set('never');
+    for (const variant of ['material', 'ios'] as const) {
+      host.variant.set(variant);
+      fixture.detectChanges();
+      expect(root.querySelector('[data-slot="tab-bar-label"]')).toBeNull();
+      expect(items(root).map((el) => el.getAttribute('aria-label'))).toEqual([
+        'Home',
+        'Inbox, 3 new',
+        'Profile',
+      ]);
+    }
+  });
+
   it('shows only the active label with labels="active"', () => {
     const { fixture, root, host } = render();
     host.labels.set('active');

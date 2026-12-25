@@ -18,6 +18,7 @@ type DemoArgs = {
   title: string;
   back: boolean;
   actions: boolean;
+  iconsOnly?: boolean;
 };
 
 const SVG = (paths: string) =>
@@ -28,6 +29,15 @@ const SEARCH = SVG(
 const MORE = SVG(
   '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
 );
+
+/** Coloured content, so the translucent bar has something to show through. */
+const TILES = [
+  'bg-(--chart-1)',
+  'bg-(--chart-2)',
+  'bg-(--chart-3)',
+  'bg-(--chart-4)',
+  'bg-(--chart-5)',
+];
 
 /**
  * # App Bar
@@ -66,14 +76,19 @@ const meta: Meta<DemoArgs> = {
     actions: true,
   },
   render: (args) => ({
-    props: { ...args, rows: Array.from({ length: 12 }, (_, i) => i) },
+    props: {
+      iconsOnly: false,
+      ...args,
+      tiles: TILES,
+      rows: Array.from({ length: 12 }, (_, i) => i),
+    },
     template: `
       <div class="h-[560px] w-[375px] overflow-y-auto rounded-[2.5rem] border border-border bg-background" data-testid="phone" tabindex="0">
         <gr-app-bar [large]="large" [collapseAt]="collapseAt" [expandAt]="expandAt">
           @if (back) {
             <button gr-app-bar-back label="Back to folders"></button>
           }
-          <gr-app-bar-title>{{ title }}</gr-app-bar-title>
+          <gr-app-bar-title [class]="iconsOnly ? 'sr-only' : ''">{{ title }}</gr-app-bar-title>
           @if (actions) {
             <gr-app-bar-actions>
               <ai-button ariaLabel="Search" size="icon" variant="ghost" class="size-10">${SEARCH}</ai-button>
@@ -83,7 +98,7 @@ const meta: Meta<DemoArgs> = {
         </gr-app-bar>
         <div class="space-y-3 px-4 pb-6">
           @for (row of rows; track row) {
-            <div class="h-20 rounded-xl bg-muted"></div>
+            <div class="h-20 rounded-xl" [class]="tiles[row % 5]"></div>
           }
         </div>
       </div>
@@ -114,4 +129,9 @@ export const NoActions: Story = { args: { actions: false } };
 /** A long title is cut with an ellipsis; the actions keep their size. */
 export const LongTitle: Story = {
   args: { back: true, title: 'Everything to pack for the winter trip' },
+};
+
+/** Icons only: the title stays as the page's h1, for screen readers. */
+export const IconsOnly: Story = {
+  args: { large: false, back: true, title: 'Photo', iconsOnly: true },
 };

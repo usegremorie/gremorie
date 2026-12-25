@@ -15,13 +15,24 @@ type DemoProps = AppBarProps & {
   title?: string;
   back?: boolean;
   actions?: boolean;
+  iconsOnly?: boolean;
 };
+
+/** Coloured content, so the translucent bar has something to show through. */
+const TILES = [
+  'bg-(--chart-1)',
+  'bg-(--chart-2)',
+  'bg-(--chart-3)',
+  'bg-(--chart-4)',
+  'bg-(--chart-5)',
+];
 
 /** A phone-sized scrolling frame: the bar follows its scroll. */
 function Demo({
   title = 'Notes',
   back = false,
   actions = true,
+  iconsOnly = false,
   ...args
 }: DemoProps) {
   return (
@@ -32,7 +43,9 @@ function Demo({
     >
       <AppBar {...args}>
         {back ? <AppBarBack label="Back to folders" /> : null}
-        <AppBarTitle>{title}</AppBarTitle>
+        <AppBarTitle className={iconsOnly ? 'sr-only' : undefined}>
+          {title}
+        </AppBarTitle>
         {actions ? (
           <AppBarActions>
             <Button aria-label="Search" size="icon-lg" variant="ghost">
@@ -46,7 +59,7 @@ function Demo({
       </AppBar>
       <div className="space-y-3 px-4 pb-6">
         {Array.from({ length: 12 }, (_, i) => (
-          <div key={i} className="h-20 rounded-xl bg-muted" />
+          <div key={i} className={`h-20 rounded-xl ${TILES[i % 5]}`} />
         ))}
       </div>
     </div>
@@ -125,4 +138,9 @@ export const NoActions: Story = { args: { actions: false } };
 /** A long title is cut with an ellipsis; the actions keep their size. */
 export const LongTitle: Story = {
   args: { back: true, title: 'Everything to pack for the winter trip' },
+};
+
+/** Icons only: the title stays as the page's h1, for screen readers. */
+export const IconsOnly: Story = {
+  args: { large: false, back: true, title: 'Photo', iconsOnly: true },
 };

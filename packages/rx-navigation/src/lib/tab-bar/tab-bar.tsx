@@ -26,6 +26,10 @@ import {
  *   floating   compact floating pill, icons only (labels become the
  *              accessible name and a tooltip)
  *
+ * `labels="never"` shows only the icons in any look: each label becomes the
+ * item's accessible name and a tooltip. The capsule and the pill are as tall as
+ * the Fab beside them (64px).
+ *
  * The floating looks paint with the floating-surface tokens
  * (`--surface-opacity`, `--surface-backdrop`), so a solid theme gets a solid
  * bar. Items are destinations, so the root is a `<nav>` and the active item
@@ -100,7 +104,7 @@ const tabBarListVariants = cva('flex items-stretch', {
       material: 'mx-auto h-20 max-w-2xl',
       ios: 'pointer-events-auto mx-auto h-16 max-w-md rounded-full border border-border bg-popover-surface p-1 shadow-lg',
       floating:
-        'pointer-events-auto gap-1 rounded-full border border-border bg-popover-surface p-1.5 shadow-lg',
+        'pointer-events-auto h-16 gap-1 rounded-full border border-border bg-popover-surface p-1.5 shadow-lg',
     },
   },
 });
@@ -119,7 +123,10 @@ interface TabBarProps extends Omit<
 > {
   /** The look: full-width bar, floating capsule, or icon-only pill. */
   variant?: TabBarVariant;
-  /** When item labels show. `floating` always hides them visually. */
+  /**
+   * When item labels show. `never` is icons only: the label stays as the
+   * accessible name and a tooltip. `floating` is always icons only.
+   */
   labels?: TabBarLabels;
   /** Controlled active item. */
   value?: string;
@@ -232,7 +239,7 @@ const tabBarItemVariants = cva(
           'min-w-0 flex-1 flex-col gap-1 rounded-md data-[active=true]:text-foreground',
         ios: 'min-w-0 flex-1 flex-col gap-0.5 rounded-full data-[active=true]:bg-accent data-[active=true]:text-primary',
         floating:
-          'size-11 rounded-full data-[active=true]:bg-accent data-[active=true]:text-foreground',
+          'w-12.5 min-w-11 rounded-full data-[active=true]:bg-accent data-[active=true]:text-foreground',
       },
     },
   },

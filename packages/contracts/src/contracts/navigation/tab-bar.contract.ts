@@ -26,7 +26,7 @@ export const tabBar = defineContract({
       type: 'string',
       default: 'always',
       options: ['always', 'active', 'never'],
-      desc: 'TabBar: when item labels show. floating always hides them visually.',
+      desc: 'TabBar: when item labels show. never is icons only (the label stays as accessible name and tooltip), as floating always is.',
     },
     {
       name: 'value',
@@ -86,6 +86,7 @@ export const tabBar = defineContract({
     rules: [
       'Three to five items; each item is a destination, not an action. The one main action goes in the action slot, as a fab.',
       'With an action keep to four items, so each stays at least 44px wide on a 320px screen.',
+      'The ios capsule and the floating pill are 64px tall, the same as the fab beside them.',
       'The root is a nav and the active item carries aria-current="page".',
       'Hidden labels still give each item its accessible name and a tooltip.',
     ],

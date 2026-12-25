@@ -40,7 +40,7 @@ import { TabBar, TabBarItem, type TabBarProps } from './tab-bar';
  * | Prop | Type | Default | Description |
  * | --- | --- | --- | --- |
  * | `variant` | `"material" \| "ios" \| "floating"` | `"material"` | The look. |
- * | `labels` | `"always" \| "active" \| "never"` | `"always"` | When labels show; `floating` hides them. |
+ * | `labels` | `"always" \| "active" \| "never"` | `"always"` | When labels show; `never` is icons only, as `floating` always is. |
  * | `value` / `defaultValue` | `string` | — | Active item. |
  * | `onValueChange` | `(value) => void` | — | Item chosen. |
  * | `action` | `ReactNode` | — | The screen's main action, a static Fab beside the bar. |
@@ -73,13 +73,22 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+/** Coloured content, so the translucent bar has something to show through. */
+const TILES = [
+  'bg-(--chart-1)',
+  'bg-(--chart-2)',
+  'bg-(--chart-3)',
+  'bg-(--chart-4)',
+  'bg-(--chart-5)',
+];
+
 /** A phone-sized frame so the fixed bar sits inside the story. */
 function Phone({ children }: { children: ReactNode }) {
   return (
     <div className="relative h-[560px] w-[375px] overflow-hidden rounded-[2.5rem] border border-border bg-background">
       <div className="space-y-3 p-6">
         {Array.from({ length: 6 }, (_, i) => (
-          <div key={i} className="h-20 rounded-xl bg-muted" />
+          <div key={i} className={`h-20 rounded-xl ${TILES[i % 5]}`} />
         ))}
       </div>
       {children}
@@ -132,6 +141,15 @@ export const Floating: Story = {
 /** Only the active item shows its label. */
 export const ActiveLabelOnly: Story = {
   args: { variant: 'material', labels: 'active' },
+  render: (args) => <Demo {...args} />,
+};
+
+/**
+ * Icons only, in any look: each label becomes the accessible name and a
+ * tooltip.
+ */
+export const IconsOnly: Story = {
+  args: { variant: 'ios', labels: 'never' },
   render: (args) => <Demo {...args} />,
 };
 

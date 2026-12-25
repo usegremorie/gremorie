@@ -17,7 +17,8 @@
  *
  * Inside a popover surface, accent (item hover/highlight) and muted (tracks,
  * subtle fills) become translucent foreground: an opaque fill
- * close to the popover color would vanish over whatever sits behind.
+ * close to the popover color would vanish over whatever sits behind. Inside a
+ * docked bar, accent (hover, the active tab) does the same.
  */
 html {
   --surface-opacity: 70%;
@@ -56,4 +57,5 @@ html {
   );
   -webkit-backdrop-filter: var(--surface-backdrop);
   backdrop-filter: var(--surface-backdrop);
+  --accent: color-mix(in oklab, var(--foreground) 10%, transparent);
 }
