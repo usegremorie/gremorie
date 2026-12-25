@@ -14,7 +14,10 @@ export function PhoneScreen({ header }: { header: ReactNode }) {
   return (
     // The frame clips, the inner element scrolls: a blurred bar inside one
     // element that does both paints over the rounded corners.
-    <div className="isolate h-[480px] w-full max-w-[375px] overflow-hidden rounded-[2.5rem] border border-border bg-background">
+    <div
+      data-phone
+      className="isolate h-[480px] w-full max-w-[375px] overflow-hidden rounded-[2.5rem] border border-border bg-background max-sm:max-w-none max-sm:rounded-none max-sm:border-0"
+    >
       <div
         aria-label="Example screen"
         className="h-full overflow-y-auto"

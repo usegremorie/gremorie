@@ -31,8 +31,12 @@ export function ComponentPreview({
 
   return (
     <Tabs className="not-prose" items={['Preview', 'Code']}>
-      <Tab value="Preview">
-        <div className="rounded-lg border p-6">{children}</div>
+      {/* On a phone the paddings would squeeze a phone-sized example to about
+          half the screen, so those examples take the full width. */}
+      <Tab className="max-sm:has-data-[phone]:p-0" value="Preview">
+        <div className="rounded-lg border p-6 max-sm:has-data-[phone]:border-0 max-sm:has-data-[phone]:p-0">
+          {children}
+        </div>
       </Tab>
       <Tab className="my-0 [&_figure]:my-0" value="Code">
         <DynamicCodeBlock code={source.trimEnd()} lang="tsx" />
