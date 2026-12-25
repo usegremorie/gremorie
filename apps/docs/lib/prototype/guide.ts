@@ -18,7 +18,7 @@ const PAGE = `One HTML file, no build step. One module has every component, Reac
 <link rel="stylesheet" href="${FONT.replaceAll('&', '&amp;')}">
 <link rel="stylesheet" href="${BROWSER_STYLES}">
 <style>
-  .page { display: grid; gap: 16px; max-width: 480px; margin: 0 auto; padding: 24px; }
+  .page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 480px; margin: 0 auto; padding: 24px; }
 </style>
 </head>
 <body>
@@ -125,7 +125,7 @@ ${PAGE}
 2. **Translate the examples.** They are JSX that imports from \`@gremorie/react\`. In a single page, import from the module above and write \`html\` templates.
 3. **Write the layout in your own CSS** with grid, flex and gap. The stylesheet has only the classes the components use, so utility classes you add may do nothing. To resize a component, pass it a \`className\` of yours and style that class, for example \`.revenue { aspect-ratio: auto; height: 280px; }\` on a chart. Never style what is inside or around it with \`> *\`: components also render hidden parts.
 4. **Colors and corners come from tokens:** \`var(--background)\`, \`var(--foreground)\`, \`var(--card)\`, \`var(--muted)\`, \`var(--muted-foreground)\`, \`var(--primary)\`, \`var(--primary-foreground)\`, \`var(--border)\`, \`var(--ring)\`, \`var(--radius)\`. No hex values.
-5. **It works in light and dark, on a computer and on a phone.** At 390px wide nothing scrolls sideways: columns stack or become one at a time, and wide tables scroll inside their own container (\`overflow-x: auto\`, and \`min-width: 0\` on grid and flex children).
+5. **It works in light and dark, on a computer and on a phone.** At 390px wide nothing scrolls sideways: columns stack or become one at a time, and wide tables scroll inside their own container (\`overflow-x: auto\`). Write every grid column as \`minmax(0, 1fr)\`, never \`1fr\` alone, and give flex children \`min-width: 0\`.
 6. **It responds.** Selecting, typing, sending, opening and closing all change the screen. Include the loading, empty and error states of the main flow.
 7. **Real content**, in the person's language. No lorem ipsum.
 8. **Icons** are inline SVG, 16px, \`stroke="currentColor"\`, with an \`aria-label\` on buttons that have only an icon.
