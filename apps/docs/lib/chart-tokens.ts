@@ -1,6 +1,6 @@
 /**
  * Chart token data — manually transcribed from
- * `packages/gremorie/src/styles/tokens/chart/*.css`.
+ * the stylesheets in `packages/tokens`.
  */
 
 export interface ChartTokenRow {

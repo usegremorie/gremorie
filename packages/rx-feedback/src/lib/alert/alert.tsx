@@ -14,9 +14,7 @@ import { cn } from '@gremorie/rx-core';
  * `lucide-react`) rather than introducing more variants - keeps
  * the visual surface consistent and the API minimal.
  *
- * Per ADR-012, this primitive ships under
- * `@gremorie/ui/feedback/alert` with `cn` imported by relative
- * path. Variants are token-driven (`bg-card`, `text-destructive`).
+ * Variants are token-driven (`bg-card`, `text-destructive`).
  *
  * Use `<AlertTitle>` for the headline and `<AlertDescription>` for
  * the body. The grid layout reserves a column for an SVG sibling -
