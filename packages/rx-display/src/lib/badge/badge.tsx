@@ -12,8 +12,6 @@ import { cn } from '@gremorie/rx-core';
  * Badge as a static label primitive - interactive selection-style
  * chips belong to `ToggleGroup` (Phase 4).
  *
- * Per ADR-012, this primitive ships under
- * `@gremorie/ui/display/badge` with `cn` imported by relative path.
  * Variants are token-driven (`bg-primary`, `bg-destructive`,
  * `border-border`) so theme changes flow through automatically.
  *

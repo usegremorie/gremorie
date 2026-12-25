@@ -20,7 +20,7 @@ import { Toaster as Sonner, toast, type ToasterProps } from 'sonner';
  *
  * Sonner is for transient feedback ("Salvo", "Convite enviado",
  * "Falhou - tentar novamente"). For persistent in-flow messages
- * use `Alert` (`@gremorie/ui/feedback/alert`). For critical errors
+ * use `Alert`. For critical errors
  * that need acknowledgment, use `AlertDialog`.
  *
  * Theme follows the document's `.dark` class - the Gremorie dark-mode

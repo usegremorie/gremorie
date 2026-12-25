@@ -66,7 +66,7 @@ export async function highlightCode(
     : [];
 
   // Theme choice rationale:
-  //   - `github-light-default` (accessibility audit upgrade) replaces
+  //   - `github-light-default` replaces
   //     `github-light`. github-light still missed AA on a handful of
   //     punctuation / operator tokens against #fff (the 15 axe-core
   //     "serious" hits). github-light-default ships GitHub's current

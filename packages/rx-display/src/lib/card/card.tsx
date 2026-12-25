@@ -13,9 +13,6 @@ import type { ComponentPropsWithoutRef } from 'react';
  * Common use cases: dashboard tiles, marketing feature cards, KPI
  * surfaces, chart wrappers (header for title + description, content
  * for the chart, footer for a trend caption + period).
- *
- * Imports the `cn` helper relative - keeps the primitive zero-leak
- * for downstream consumers of `@gremorie/ui/display/card`.
  */
 
 export type CardProps = ComponentPropsWithoutRef<'div'>;
