@@ -13,6 +13,7 @@ export * from './lib/number-field';
 export * from './lib/field';
 export * from './lib/form';
 export * from './lib/input-otp';
+export * from './lib/question';
 export * from './lib/radio-group';
 export * from './lib/slider';
 export * from './lib/switch';

@@ -109,6 +109,29 @@ export {
 } from './lib/color-picker';
 // NumberField
 export { NumberField } from './lib/number-field';
+export {
+  Question,
+  QuestionHeader,
+  QuestionPrompt,
+  QuestionDescription,
+  QuestionOptions,
+  QuestionOption,
+  QuestionOther,
+  QuestionInput,
+  QuestionActions,
+  QuestionSubmit,
+  QuestionReceipt,
+  QUESTION_IMPORTS,
+  QuestionFlow,
+  type QuestionFlowLabels,
+  type QuestionResponse,
+  type QuestionSelectionMode,
+  type QuestionShortcuts,
+  type QuestionValue,
+  type QuestionAnswers,
+  type QuestionOptionSpec,
+  type QuestionStep,
+} from './lib/question';
 // Field
 export {
   Field,

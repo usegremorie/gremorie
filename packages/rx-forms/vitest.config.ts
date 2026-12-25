@@ -14,6 +14,9 @@ export default defineConfig({
       '@gremorie/headless/color-picker': fileURLToPath(
         new URL('../headless/src/color-picker/index.ts', import.meta.url),
       ),
+      '@gremorie/headless/question': fileURLToPath(
+        new URL('../headless/src/question/index.ts', import.meta.url),
+      ),
     },
   },
   test: {

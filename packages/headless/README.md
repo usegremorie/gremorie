@@ -25,3 +25,13 @@ import { parseColor, formatColor } from '@gremorie/headless/color-picker';
 const c = parseColor('#3366cc');
 formatColor(c!, 'oklch'); // "oklch(0.5325 0.1679 262.29)"
 ```
+
+## `@gremorie/headless/question`
+
+The logic behind Question and QuestionFlow:
+
+- Selection for single or multiple choice, with `min` and `max`.
+- The free-text "Other" answer: in single choice it replaces the picked option, in multiple choice it adds up.
+- When an answer can be sent (`canSubmit`) and the answer sent (`toResponse`).
+- Letter (A, B, C) or number (1, 2, 3) shortcuts, ignored while typing.
+- Question flow steps (`QuestionStep`, serializable so a model can write them), branching (`nextStepId`) and progress.

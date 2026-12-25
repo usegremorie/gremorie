@@ -13,10 +13,8 @@ import { cn } from '@gremorie/rx-core';
  * AT (`role="separator"` with `aria-orientation`) or hidden as
  * presentational (`role="none"`).
  *
- * Per ADR-012, this primitive ships under
- * `@gremorie/ui/display/separator` with the `cn` helper imported
- * by relative path. Visual is token-driven (`bg-border`) - the
- * separator picks up the active Gremorie theme automatically.
+ * Visual is token-driven (`bg-border`) - the
+ * separator picks up the active theme automatically.
  *
  * The default `decorative={true}` is the right choice in the vast
  * majority of cases. Only set `decorative={false}` when the

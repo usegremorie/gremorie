@@ -1,3 +1,4 @@
+import { DEPLOYMENT_URL } from '@/lib/site';
 import { source } from '@/lib/source';
 
 /**
@@ -17,6 +18,13 @@ export function GET() {
   lines.push('');
   lines.push(
     '> The AI-native design system for React and Angular. Copy-paste components served through a registry + MCP, and versioned npm packages for projects that want updates.',
+  );
+  lines.push('');
+
+  lines.push('## Build a prototype');
+  lines.push('');
+  lines.push(
+    `Asked for a prototype, screen, mockup or artifact with Gremorie? Read ${DEPLOYMENT_URL}/prototype.md and follow it. It works in a single HTML page, with nothing to install.`,
   );
   lines.push('');
 

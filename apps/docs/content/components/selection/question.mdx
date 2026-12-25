@@ -1,0 +1,247 @@
+---
+title: Question
+description: A question with options, a recommended pick, letter shortcuts and a free-text answer. For a model asking the person and for surveys.
+---
+
+import { QuestionPreview } from '@/components/preview/forms/question';
+import { QuestionMultiplePreview } from '@/components/preview/forms/question-multiple';
+import { QuestionTextPreview } from '@/components/preview/forms/question-text';
+import { QuestionNumbersPreview } from '@/components/preview/forms/question-numbers';
+
+## Overview
+
+`Question` asks one thing and waits for the answer. It is the card a model shows when it needs the person to choose before going on (human in the loop), and it is also one question of a survey or an onboarding.
+
+Each option is a row with a shortcut key (**A**, **B**, **C**), a title, an optional description and an optional **Recommended** badge. Under the options, `QuestionOther` lets the person write an answer the options don't cover. Single choice is a radio group; multiple choice is a group of checkboxes with `min` and `max`.
+
+With `submitOnSelect`, the answer is sent as soon as an option is clicked or its key is pressed, so a quick pick takes one keystroke.
+
+## Preview
+
+<ComponentPreview name="forms/question">
+  <QuestionPreview />
+</ComponentPreview>
+
+## Anatomy
+
+```text
+Question                         the form; owns the value and the rules
+├─ QuestionHeader
+│  ├─ QuestionPrompt             the question; names the options
+│  └─ QuestionDescription        context
+├─ QuestionOptions               radiogroup (single) or group (multiple)
+│  └─ QuestionOption             a label row
+│     ├─ key                     A / B / C or 1 / 2 / 3, hidden from screen readers
+│     ├─ label + badge           title and "Recommended"
+│     ├─ description
+│     └─ RadioGroupItem | Checkbox   an arrow instead of the radio with submitOnSelect
+├─ QuestionOther                 free-text row; can hold QuestionSubmit
+├─ QuestionInput                 text-only answer (short or long)
+├─ QuestionActions
+│  └─ QuestionSubmit
+└─ QuestionReceipt               the question after it was answered
+```
+
+## Installation
+
+<Tabs items={['npm', 'pnpm', 'yarn', 'bun']}>
+  <Tab value="npm">
+
+```bash
+npx gremorie@latest add rx-question
+```
+
+</Tab>
+  <Tab value="pnpm">
+
+```bash
+pnpm dlx gremorie@latest add rx-question
+```
+
+  </Tab>
+  <Tab value="yarn">
+
+```bash
+yarn dlx gremorie@latest add rx-question
+```
+
+  </Tab>
+  <Tab value="bun">
+
+```bash
+bunx --bun gremorie@latest add rx-question
+```
+
+  </Tab>
+</Tabs>
+
+## Usage
+
+<Tabs items={['React', 'Angular']}>
+<Tab value="React">
+```tsx
+import {
+  Question,
+  QuestionHeader,
+  QuestionOption,
+  QuestionOptions,
+  QuestionOther,
+  QuestionPrompt,
+  QuestionSubmit,
+} from "@gremorie/rx-forms";
+
+export function Example() {
+  return (
+    <Question submitOnSelect onSubmit={(answer) => console.log(answer)}>
+      <QuestionHeader>
+        <QuestionPrompt>Which browser should I use?</QuestionPrompt>
+      </QuestionHeader>
+      <QuestionOptions>
+        <QuestionOption value="b1" label="Browser 1" />
+        <QuestionOption value="b2" label="Browser 2" recommended />
+      </QuestionOptions>
+      <QuestionOther>
+        <QuestionSubmit size="icon" />
+      </QuestionOther>
+    </Question>
+  );
+}
+```
+</Tab>
+<Tab value="Angular">
+```bash
+npx gremorie@latest add ng-question
+```
+
+<AngularSetup />
+
+```ts
+import { Component } from '@angular/core';
+import { QUESTION_IMPORTS, type QuestionResponse } from '@gremorie/ng-forms';
+
+@Component({
+  selector: 'app-example',
+  imports: [...QUESTION_IMPORTS],
+  template: `
+    <gr-question submitOnSelect (answer)="send($event)">
+      <gr-question-header>
+        <gr-question-prompt>Which browser should I use?</gr-question-prompt>
+      </gr-question-header>
+      <gr-question-options>
+        <gr-question-option value="b1" label="Browser 1" />
+        <gr-question-option value="b2" label="Browser 2" recommended />
+      </gr-question-options>
+      <gr-question-other>
+        <gr-question-submit size="icon" />
+      </gr-question-other>
+    </gr-question>
+  `,
+})
+export class Example {
+  send(answer: QuestionResponse) {
+    console.log(answer);
+  }
+}
+```
+
+</Tab>
+</Tabs>
+
+The answer is `{ selectedValues: string[]; text?: string }`. `text` is there only when something was typed.
+
+### With a model
+
+Have the model call a tool such as `ask_user` with the question and its options, draw `Question` from the tool input, and send the answer back as the tool result. After the answer, replace the card with `QuestionReceipt` so the conversation stays short. To ask several questions in one call, use [Question flow](/components/selection/question-flow).
+
+## API
+
+### `<Question>`
+
+| Prop             | Type                                   | Default     | Description                                                           |
+| ---------------- | -------------------------------------- | ----------- | --------------------------------------------------------------------- |
+| `selectionMode`  | `'single' \| 'multiple'`               | `'single'`  | Radio or checkbox choice.                                             |
+| `value`          | `QuestionValue`                        | -           | Controlled value: `{ selectedValues; text }`.                         |
+| `defaultValue`   | `QuestionValue`                        | empty       | Initial value when uncontrolled.                                      |
+| `onValueChange`  | `(value: QuestionValue) => void`       | -           | Every change of the options or the text.                              |
+| `onSubmit`       | `(response: QuestionResponse) => void` | -           | The answer, when it is sent.                                          |
+| `min`            | `number`                               | -           | Fewest options to pick (multiple). The "Other" text counts as one.    |
+| `max`            | `number`                               | -           | Most options to pick (multiple). The other options lock at the limit. |
+| `required`       | `boolean`                              | `true`      | When `false`, an empty answer can be sent.                            |
+| `submitOnSelect` | `boolean`                              | `false`     | Single choice: send as soon as an option is picked. Arrows only move. |
+| `shortcuts`      | `'letters' \| 'numbers' \| 'none'`     | `'letters'` | Keys shown on the options.                                            |
+| `disabled`       | `boolean`                              | `false`     | Disables the options, the text and the send button.                   |
+
+### `<QuestionOption>`
+
+| Prop               | Type        | Default         | Description                            |
+| ------------------ | ----------- | --------------- | -------------------------------------- |
+| `value`            | `string`    | -               | The value sent. Required.              |
+| `label`            | `ReactNode` | `children`      | Title of the option.                   |
+| `description`      | `ReactNode` | -               | Second line under the title.           |
+| `recommended`      | `boolean`   | `false`         | Shows the badge.                       |
+| `recommendedLabel` | `ReactNode` | `'Recommended'` | Text of the badge (translate it here). |
+| `disabled`         | `boolean`   | `false`         | Disables this option.                  |
+
+### Other parts
+
+| Part              | Notes                                                                                   |
+| ----------------- | --------------------------------------------------------------------------------------- |
+| `QuestionOther`   | Free-text row. `placeholder`; children go after the field (a `QuestionSubmit`).         |
+| `QuestionInput`   | Text-only answer. `variant="short"` (one line, Enter sends) or `"long"` (default).      |
+| `QuestionSubmit`  | Disabled until the answer meets the rules. With `size="icon"` and no children, shows ↵. |
+| `QuestionReceipt` | `prompt` and `answer`, for after the question was answered.                             |
+
+In Angular, every part is `gr-question-*`, `value` is a two-way `model` (`[(value)]`) and `onSubmit` is the `(answer)` output. `QUESTION_IMPORTS` imports them all.
+
+## Variations
+
+### Multiple choice
+
+`selectionMode="multiple"` with `min` and `max`. When `max` is reached, the options not picked are disabled until one is unpicked.
+
+<ComponentPreview name="forms/question-multiple">
+  <QuestionMultiplePreview />
+</ComponentPreview>
+
+### Open question
+
+Only `QuestionInput`, no options.
+
+<ComponentPreview name="forms/question-text">
+  <QuestionTextPreview />
+</ComponentPreview>
+
+### Number keys and a disabled option
+
+`shortcuts="numbers"` shows 1, 2, 3. A disabled option keeps its place and its number.
+
+<ComponentPreview name="forms/question-numbers">
+  <QuestionNumbersPreview />
+</ComponentPreview>
+
+## Behavior
+
+- **"Other" in single choice** replaces the picked option: typing clears the option, picking an option clears the text. Only one answer is sent.
+- **"Other" in multiple choice** adds to the picked options.
+- **Shortcuts** work while focus is anywhere in the question, except while typing in a text field.
+
+## Accessibility
+
+- The options are a `radiogroup` (single) or a `group` (multiple), named by `QuestionPrompt`.
+- Each control is named by the option title and described by its description. The shortcut key is hidden from screen readers.
+- With `submitOnSelect` the radio is visually hidden but keeps focus; the row shows the focus ring.
+
+| Key                | Action                                                                |
+| ------------------ | --------------------------------------------------------------------- |
+| `Tab`              | Into the options, then the text and the send button                   |
+| Arrows             | Move between options (single choice selects as it moves, never sends) |
+| `Space`            | Pick or unpick the focused option                                     |
+| `Enter`            | Send (with `submitOnSelect`, send the focused option)                 |
+| `A`…`Z` or `1`…`9` | Pick that option (with `submitOnSelect`, send it)                     |
+
+## Related
+
+- [Question flow](/components/selection/question-flow) - several questions, one at a time
+- [Radio Group](/components/selection/radio-group) - a choice inside a larger form
+- [Checkbox](/components/selection/checkbox)
+- [Confirmation](/components/chatbot/confirmation) - approve or reject a tool call

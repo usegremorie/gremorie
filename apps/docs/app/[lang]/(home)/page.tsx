@@ -74,12 +74,12 @@ export default async function LandingPage({
         <FeaturesGrid />
         <ComponentsShowcase lang={lang} />
         <PrototypeSection lang={lang} />
-        {/* Blocks gallery: hidden for now, 2026-09-22. The section and
+        {/* Blocks gallery: hidden since 2026-09-22. The section and
             its component are untouched - uncomment this line and the import
             above to bring it back. */}
         {/* <BlocksGallery lang={lang} /> */}
         <ArtifactsSpotlight lang={lang} />
-        {/* Theme playground: hidden for now, 2026-09-22, alongside the
+        {/* Theme playground: hidden since 2026-09-22, alongside the
             blocks gallery. Both come back when we work on them again. */}
         {/* <ThemePlayground lang={lang} /> */}
         <FinalCta lang={lang} />
