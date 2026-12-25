@@ -20,7 +20,7 @@ import { BlockPreview } from '@/components/preview/blocks';
 import { PropsTable } from '@/components/props-table';
 
 /**
- * Global MDX components for the KDS docs site.
+ * Global MDX components for the Gremorie docs site.
  *
  * Extends Fumadocs' default MDX components with the rich-content
  * primitives we use across corpus, platform and UI pages — tabs, steps,

@@ -1,7 +1,0 @@
-{
-  "root": true,
-  "title": "AI",
-  "description": "AI primitives for KDS.",
-  "icon": "Sparkles",
-  "pages": ["index", "chatbot", "code", "workflow", "utilities"]
-}

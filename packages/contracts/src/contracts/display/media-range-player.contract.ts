@@ -7,7 +7,7 @@ import { defineContract } from '../../types';
  * is the component instance (`#player`, then `player.seek(t)`).
  *
  * Storybook only, on purpose: no page on the docs site, no registry entry, no
- * workbench nav (Kal, 2026-11-13). Both editions live in their Storybooks.
+ * workbench nav (2026-11-13). Both editions live in their Storybooks.
  * Ask before adding docs for it.
  */
 export const mediaRangePlayer = defineContract({

@@ -1,6 +1,6 @@
 /**
- * Spacing, radius, shadow and motion token data — manually
- * transcribed from `packages/kds/src/styles/tokens/primitive/*.css`.
+ * Spacing, radius, shadow and motion token data — manually transcribed from
+ * the stylesheets in `packages/tokens`.
  */
 
 export interface SpacingRow {

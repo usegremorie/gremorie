@@ -1,6 +1,6 @@
 /**
  * Typography token data — manually transcribed from
- * `packages/kds/src/styles/tokens/primitive/typography.css`.
+ * the stylesheets in `packages/tokens`.
  * Small, stable scale; not worth a generator.
  */
 

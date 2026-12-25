@@ -46,7 +46,7 @@ const legalLinks = [
 ];
 
 /**
- * Footer - expanded per Odo audit.
+ * Footer - expanded after an accessibility audit.
  *
  * The previous single-line footer felt like a placeholder. New version
  * is a 3-column footer with a brand column, a resources column, and a

@@ -24,8 +24,7 @@ const LOCALE_PREFIX = new RegExp(`^/(${i18n.languages.join('|')})(/|$)`);
  * - Telemetry: one structured JSON log line per high-signal request (the
  *   machine-readable index, registry fetches, MCP/search, onboarding docs),
  *   tagged with whether the caller looks like an AI agent. Read in Vercel
- *   Observability / `vercel logs`. Layer 2 of the onboarding monitoring loop
- *   (Kalvnor vault: missions/kal/gremorie/onboarding-evals).
+ *   Observability / `vercel logs`. Layer 2 of the onboarding monitoring loop.
  */
 
 const AI_UA =

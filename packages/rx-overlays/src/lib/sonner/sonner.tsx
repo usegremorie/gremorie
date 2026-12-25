@@ -13,17 +13,17 @@ import { Toaster as Sonner, toast, type ToasterProps } from 'sonner';
 /**
  * Toaster - root mount for transient toast notifications.
  *
- * Wraps `sonner` (by emil kowalski) with KDS tokens. Mount this
+ * Wraps `sonner` (by emil kowalski) with Gremorie tokens. Mount this
  * component **once** at the root of the app (typically in
  * `app/layout.tsx`) so any descendent can fire `toast()` without
  * an additional provider.
  *
  * Sonner is for transient feedback ("Salvo", "Convite enviado",
  * "Falhou - tentar novamente"). For persistent in-flow messages
- * use `Alert` (`@kalvner/kds/feedback/alert`). For critical errors
+ * use `Alert`. For critical errors
  * that need acknowledgment, use `AlertDialog`.
  *
- * Theme follows the document's `.dark` class - the KDS dark-mode
+ * Theme follows the document's `.dark` class - the Gremorie dark-mode
  * convention. Pass a `theme` prop explicitly when mounting outside
  * a themed context.
  */
