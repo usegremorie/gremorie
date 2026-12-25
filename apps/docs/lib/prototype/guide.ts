@@ -97,7 +97,7 @@ mount(App);
 
 1. **Read before you write.** Open the page of every component you will use, whole, from the list below. Names, parts and props come from there.
 2. **Translate the examples.** They are JSX that imports from \`@gremorie/react\`. In a single page, import from the module above and write \`html\` templates.
-3. **Write the layout in your own CSS** with grid, flex and gap. The stylesheet has only the classes the components use, so utility classes you add may do nothing.
+3. **Write the layout in your own CSS** with grid, flex and gap. The stylesheet has only the classes the components use, so utility classes you add may do nothing. To resize a component, pass it a \`className\` of yours and style that class, for example \`.revenue { aspect-ratio: auto; height: 280px; }\` on a chart. Never style what is inside or around it with \`> *\`: components also render hidden parts.
 4. **Colors and corners come from tokens:** \`var(--background)\`, \`var(--foreground)\`, \`var(--card)\`, \`var(--muted)\`, \`var(--muted-foreground)\`, \`var(--primary)\`, \`var(--primary-foreground)\`, \`var(--border)\`, \`var(--ring)\`, \`var(--radius)\`. No hex values.
 5. **It works in light and dark, on a computer and on a phone.** At 390px wide nothing scrolls sideways: columns stack or become one at a time, and wide tables scroll inside their own container (\`overflow-x: auto\`, and \`min-width: 0\` on grid and flex children).
 6. **It responds.** Selecting, typing, sending, opening and closing all change the screen. Include the loading, empty and error states of the main flow.

@@ -153,31 +153,33 @@ interface TooltipRow {
       }
     </div>
 
-    <table class="sr-only">
-      <caption>
-        {{
-          ariaLabel()
-        }}
-      </caption>
-      <thead>
-        <tr>
-          <th>{{ xKey() }}</th>
-          @for (s of series(); track s.key) {
-            <th>{{ s.label }}</th>
-          }
-        </tr>
-      </thead>
-      <tbody>
-        @for (row of data(); track $index) {
+    <div class="sr-only">
+      <table>
+        <caption>
+          {{
+            ariaLabel()
+          }}
+        </caption>
+        <thead>
           <tr>
-            <td>{{ row[xKey()] }}</td>
+            <th>{{ xKey() }}</th>
             @for (s of series(); track s.key) {
-              <td>{{ row[s.key] }}</td>
+              <th>{{ s.label }}</th>
             }
           </tr>
-        }
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          @for (row of data(); track $index) {
+            <tr>
+              <td>{{ row[xKey()] }}</td>
+              @for (s of series(); track s.key) {
+                <td>{{ row[s.key] }}</td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
   `,
 })
 export class BarChart {
