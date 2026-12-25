@@ -49,7 +49,7 @@ mount(App);
 </html>
 \`\`\`
 
-- \`html\`: a component opens with \`<\${Name}>\` and closes with \`<//>\`. Props are \`name=\${value}\` or \`name="text"\`, spread is \`...\${props}\`. Attributes are React's: \`className\`, \`onClick\`, \`htmlFor\`.
+- \`html\`: a component opens with \`<\${Name}>\` and closes with \`<//>\`. Props are \`name=\${value}\` or \`name="text"\`, spread is \`...\${props}\`. Attributes are React's: \`className\`, \`onClick\`, \`htmlFor\`, \`style=\${{ marginTop: 8 }}\`.
 - \`mount(App)\` renders into \`#root\` and follows the viewer's light or dark mode.
 - The module also exports \`createPortal\`, \`createRoot\` and \`Recharts\` (every export of recharts, for a custom chart inside \`ChartContainer\`: \`\${Recharts.Line}\`). Do not load React from anywhere else: a second copy breaks the components.`;
 
@@ -70,6 +70,9 @@ Next: open \`${siteUrl}/prototype/<name>.md\` for every component you will use, 
 `;
 }
 
+/** Name of the page that says what each component is for. */
+export const LIST_PAGE = 'all-components';
+
 /** First sentence, enough to choose a component from the list. */
 function summary(description: string): string {
   return /^.*?[.!?](?=\s|$)/.exec(description)?.[0] ?? description;
@@ -85,28 +88,24 @@ export function prototypeGuide(
   siteUrl: string,
 ): string {
   const list = categories
-    .map(({ title, components }) =>
-      [
-        `### ${title}`,
-        '',
-        ...components.map(
-          ({ name, title: component, description }) =>
-            `- [${component}](${siteUrl}/prototype/${name}.md): ${summary(description)}`,
-        ),
-      ].join('\n'),
+    .map(
+      ({ title, components }) =>
+        `- **${title}:** ${components.map(({ name }) => name).join(', ')}`,
     )
-    .join('\n\n');
+    .join('\n');
 
   return `# Build a prototype with Gremorie
 
 Instructions for AI assistants. Follow them when someone asks for a prototype, screen, mockup or artifact made with the Gremorie design system. That person is often a product designer who does not write code: build it and show it, do not hand over setup steps.
 
-**Read these pages whole.** If your page reader returns a summary or an answer instead of the text, the code gets lost and the prototype comes out blank. When you can run commands, download them with \`curl\`. When you cannot, open these short pages one by one and ask for their code verbatim:
+## Steps
 
-- The page to start from: ${siteUrl}/prototype/${TEMPLATE_PAGE}.md
-- One page per component: \`${siteUrl}/prototype/<name>.md\`, for example ${siteUrl}/prototype/button.md
+1. Open ${siteUrl}/prototype/${TEMPLATE_PAGE}.md and copy its code. It is the page to start from: which files to load, how to write \`html\` templates, and \`mount(App)\`.
+2. Choose the components from the list at the end of this guide, and open \`${siteUrl}/prototype/<name>.md\` for each one, for example ${siteUrl}/prototype/button.md. Names, parts and props come from there.
+3. Write the screen following the rules below.
+4. Show it. If it is blank, compare it with the template and fix it.
 
-Never guess how to load the module, a component name or a prop. Open its page.
+Read those pages as text. If your page reader answers with a summary, ask for the code verbatim, or download the page with \`curl\` if you can run commands. Never guess how to load the module, a component name or a prop.
 
 Use the real components. Never redraw a Gremorie component in HTML and CSS, and never guess a color.
 
@@ -122,7 +121,7 @@ ${PAGE}
 
 ## Rules
 
-1. **Read before you write.** Open the page of every component you will use, whole, from the list below. Names, parts and props come from there.
+1. **Read before you write.** Open the page of every component you will use, whole.
 2. **Translate the examples.** They are JSX that imports from \`@gremorie/react\`. In a single page, import from the module above and write \`html\` templates.
 3. **Write the layout in your own CSS** with grid, flex and gap. The stylesheet has only the classes the components use, so utility classes you add may do nothing. To resize a component, pass it a \`className\` of yours and style that class, for example \`.revenue { aspect-ratio: auto; height: 280px; }\` on a chart. Never style what is inside or around it with \`> *\`: components also render hidden parts.
 4. **Colors and corners come from tokens:** \`var(--background)\`, \`var(--foreground)\`, \`var(--card)\`, \`var(--muted)\`, \`var(--muted-foreground)\`, \`var(--primary)\`, \`var(--primary-foreground)\`, \`var(--border)\`, \`var(--ring)\`, \`var(--radius)\`. No hex values.
@@ -138,6 +137,28 @@ Say in one or two lines what the prototype does and what you made that is not in
 
 ## Components
 
+Each name has a page at \`${siteUrl}/prototype/<name>.md\`. What each one is for: ${siteUrl}/prototype/${LIST_PAGE}.md
+
 ${list}
 `;
+}
+
+/** /prototype/all-components.md: every component, with what it is for. */
+export function componentList(
+  categories: PrototypeCategory[],
+  siteUrl: string,
+): string {
+  const list = categories
+    .map(({ title, components }) =>
+      [
+        `## ${title}`,
+        '',
+        ...components.map(
+          ({ name, title: component, description }) =>
+            `- [${component}](${siteUrl}/prototype/${name}.md): ${summary(description)}`,
+        ),
+      ].join('\n'),
+    )
+    .join('\n\n');
+  return `# Gremorie components\n\n${list}\n`;
 }
