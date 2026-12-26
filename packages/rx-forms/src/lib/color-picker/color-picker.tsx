@@ -949,7 +949,7 @@ function ColorPickerChannelInput({
         onKeyDown?.(event);
       }}
       className={cn(
-        'h-8 w-full min-w-0 rounded-sm border border-transparent bg-field px-3 py-1 font-mono text-sm tabular-nums transition-[color,box-shadow] outline-none selection:bg-primary selection:text-primary-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50',
+        'h-(--control-height) w-full min-w-0 rounded-sm border border-transparent bg-field px-3 py-1 font-mono text-sm tabular-nums transition-[color,box-shadow] outline-none selection:bg-primary selection:text-primary-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50',
         'focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50',
         'aria-invalid:border-destructive aria-invalid:ring-destructive/20',
         className,
@@ -1120,7 +1120,7 @@ function ColorPickerSaveTrigger({
       }}
       className={cn(
         variant === 'icon'
-          ? buttonVariants({ variant: 'ghost', size: 'icon-sm' })
+          ? buttonVariants({ variant: 'ghost', size: 'icon' })
           : 'inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-dashed border-border text-muted-foreground transition-colors outline-offset-2 hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-3.5',
         className,
       )}
@@ -1452,7 +1452,7 @@ function ColorPickerChannelFields({
         data-format={format}
         aria-invalid={invalid || undefined}
         className={cn(
-          'flex h-8 min-w-0 flex-1 divide-x divide-border overflow-hidden rounded-sm border border-border bg-field transition-[color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20',
+          'flex h-(--control-height) min-w-0 flex-1 divide-x divide-border overflow-hidden rounded-sm border border-border bg-field transition-[color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20',
           disabled && 'pointer-events-none opacity-50',
           className,
         )}
@@ -1570,7 +1570,7 @@ function ColorPickerCloseTrigger({
         onClick?.(event);
       }}
       className={cn(
-        buttonVariants({ variant: 'ghost', size: 'icon-sm' }),
+        buttonVariants({ variant: 'ghost', size: 'icon' }),
         className,
       )}
       {...props}

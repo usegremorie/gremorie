@@ -9,7 +9,7 @@ import {
  * The visitor's appearance choice for the site: accent colour (one of the DS
  * colours or a custom one), translucency and tonal, plus the colours they
  * saved. It lives in localStorage and shows as attributes on <html>
- * (data-accent, data-translucency, data-tonal) and, for a custom colour, the
+ * (data-accent, data-translucency, data-tonal, data-control-height) and, for a custom colour, the
  * --seed variable that the token layer reads. The default writes nothing.
  */
 
@@ -34,6 +34,8 @@ export type Appearance = {
   seed: string;
   translucency: Translucency;
   tonal: boolean;
+  /** Buttons, fields and selects 36px tall instead of 32px. */
+  tall: boolean;
   /** Colours the visitor saved in the picker, newest first. */
   saved: string[];
 };
@@ -53,6 +55,7 @@ export const DEFAULT_APPEARANCE: Appearance = {
   seed: '',
   translucency: 'subtle',
   tonal: false,
+  tall: false,
   saved: [],
 };
 
@@ -113,6 +116,7 @@ function parse(raw: string | null): Appearance {
       seed: custom ? (v.seed as string) : '',
       translucency: v.translucency as Translucency,
       tonal: v.tonal === true,
+      tall: v.tall === true,
       saved: validSaved(v.saved),
     };
   } catch {
@@ -160,6 +164,7 @@ export function applyAppearance(
   else root.style.removeProperty('--seed');
   set('data-translucency', a.translucency === 'subtle' ? null : a.translucency);
   set('data-tonal', a.tonal && accent !== 'neutral' ? 'on' : null);
+  set('data-control-height', a.tall ? '36' : null);
 }
 
 /**
@@ -170,4 +175,4 @@ export const APPEARANCE_SCRIPT = `try{var v=JSON.parse(localStorage.getItem(${JS
   APPEARANCE_KEY,
 )})||'null');if(v&&${JSON.stringify([...ACCENTS, 'custom'])}.indexOf(v.accent)>=0&&${JSON.stringify(
   TRANSLUCENCIES,
-)}.indexOf(v.translucency)>=0){var r=document.documentElement,a=v.accent;if(a==='custom'){if(typeof v.seed==='string'&&${SEED_PATTERN.toString()}.test(v.seed))r.style.setProperty('--seed',v.seed);else a='neutral';}if(a!=='neutral')r.setAttribute('data-accent',a);if(v.translucency!=='subtle')r.setAttribute('data-translucency',v.translucency);if(v.tonal===true&&a!=='neutral')r.setAttribute('data-tonal','on');}}catch(e){}`;
+)}.indexOf(v.translucency)>=0){var r=document.documentElement,a=v.accent;if(a==='custom'){if(typeof v.seed==='string'&&${SEED_PATTERN.toString()}.test(v.seed))r.style.setProperty('--seed',v.seed);else a='neutral';}if(a!=='neutral')r.setAttribute('data-accent',a);if(v.translucency!=='subtle')r.setAttribute('data-translucency',v.translucency);if(v.tonal===true&&a!=='neutral')r.setAttribute('data-tonal','on');if(v.tall===true)r.setAttribute('data-control-height','36');}}catch(e){}`;

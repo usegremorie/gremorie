@@ -9,13 +9,13 @@ import { Input } from './input';
  * Single-line text field. Renders a styled native
  * `<input>` that adopts every HTML `type` (text, email, password, number,
  * search, tel, url, file…). Visual states are token-driven: a filled field
- * (`bg-field`, transparent border, no shadow, `h-8`) by default,
+ * (`bg-field`, transparent border, no shadow, 32px tall) by default,
  * `ring-ring/50` on focus, `border-destructive` on `aria-invalid`.
  *
  * ## Anatomy
  *
  * ```text
- * Input   single styled native <input> element (leaf primitive), filled, h-8
+ * Input   single styled native <input> element (leaf primitive), filled, 32px tall
  * ```
  *
  * ## Props

@@ -338,7 +338,12 @@ const COMPACT_SELECT_TRIGGER =
         <gr-tooltip-provider>
           <gr-tooltip>
             <gr-tooltip-trigger>
-              <ai-button variant="ghost" size="icon" ariaLabel="Sources">
+              <ai-button
+                variant="ghost"
+                size="icon"
+                class="size-8"
+                ariaLabel="Sources"
+              >
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -362,7 +367,12 @@ const COMPACT_SELECT_TRIGGER =
         <gr-tooltip-provider>
           <gr-tooltip>
             <gr-tooltip-trigger>
-              <ai-button variant="ghost" size="icon" ariaLabel="Share">
+              <ai-button
+                variant="ghost"
+                size="icon"
+                class="size-8"
+                ariaLabel="Share"
+              >
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -395,6 +405,7 @@ const COMPACT_SELECT_TRIGGER =
                 <ai-button
                   variant="ghost"
                   size="icon"
+                  class="size-8"
                   ariaLabel="More actions"
                   [attr.aria-expanded]="overflowMenuOpen()"
                   (pressedChange)="toggleOverflowMenu()"

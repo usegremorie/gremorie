@@ -149,7 +149,7 @@ Adjacent controls in a row must share the same height step. Pick the step, then 
 | 32px (`h-8`)  | default or `size="sm"` | `size="icon"` or `size="icon-sm"` (`size-8`) | default or `size="sm"` | default |
 | 40px (`h-10`) | `size="lg"`            | `size="icon-lg"`                             | -                      | -       |
 
-**Never override a control's height with a `className` when a size variant exists.** The variant owns the height (Select applies it via `data-[size=...]` selectors), so a manual `h-10` on a trigger loses to the variant's `h-8` and the row misaligns by 8px. The default step is 32px: a default `Button`, an `icon` or `icon-sm` button, any `SelectTrigger` and an `Input` all line up with no size prop.
+**Never override a control's height with a `className` when a size variant exists.** The variant owns the height (Select applies it via `data-[size=...]` selectors), so a manual `h-10` on a trigger loses to the variant's `h-8` and the row misaligns by 8px. The default step is 32px: a default `Button`, an `icon` or `icon-sm` button, any `SelectTrigger` and an `Input` all line up with no size prop. The theme can make the default step 36px, see [Control height](/tokens/theming#control-height): the `sm` sizes stay at 32px, so keep the whole row on the default size.
 
 ```tsx
 // Wrong: manual height fights the size variant and loses

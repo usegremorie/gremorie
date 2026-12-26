@@ -205,7 +205,7 @@ export const CodeBlockCopyButton = ({
             className={cn('shrink-0', className)}
             onClick={copyToClipboard}
             onPointerDown={(e) => e.preventDefault()}
-            size="icon"
+            size="icon-sm"
             variant="ghost"
             {...props}
           >

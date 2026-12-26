@@ -18,6 +18,8 @@ type Copy = {
   tonalHint: string;
   /** Why tonal is off while the accent is neutral. */
   tonalNeedsColor: string;
+  tall: string;
+  tallHint: string;
   mode: string;
   themes: Record<'light' | 'dark' | 'system', string>;
   reset: string;
@@ -35,7 +37,7 @@ type Copy = {
 
 const en: Copy = {
   appearance: 'Appearance',
-  appearanceHint: 'Color, translucency and mode of the site.',
+  appearanceHint: 'Color, translucency, control height and mode of the site.',
   close: 'Close',
   color: 'Color',
   custom: 'Custom',
@@ -60,6 +62,8 @@ const en: Copy = {
   tonal: 'Tonal',
   tonalHint: 'Grays take a hint of the accent color.',
   tonalNeedsColor: 'Needs a color',
+  tall: 'Taller controls',
+  tallHint: 'Buttons, fields and selects go from 32 to 36px.',
   mode: 'Mode',
   themes: { light: 'Light', dark: 'Dark', system: 'System' },
   reset: 'Restore defaults',
@@ -95,7 +99,7 @@ const en: Copy = {
 
 const pt: Copy = {
   appearance: 'Aparência',
-  appearanceHint: 'Cor, translucidez e modo do site.',
+  appearanceHint: 'Cor, translucidez, altura dos controles e modo do site.',
   close: 'Fechar',
   color: 'Cor',
   custom: 'Personalizada',
@@ -117,6 +121,8 @@ const pt: Copy = {
   tonal: 'Tonal',
   tonalHint: 'Os cinzas ganham um leve tom da cor de destaque.',
   tonalNeedsColor: 'Precisa de uma cor',
+  tall: 'Controles mais altos',
+  tallHint: 'Botões, campos e selects passam de 32 para 36px.',
   mode: 'Modo',
   themes: { light: 'Claro', dark: 'Escuro', system: 'Sistema' },
   reset: 'Restaurar padrão',

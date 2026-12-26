@@ -36,7 +36,12 @@ describe('AppearanceControls', () => {
     mobile = false;
     mockMedia();
     localStorage.clear();
-    for (const a of ['data-accent', 'data-translucency', 'data-tonal']) {
+    for (const a of [
+      'data-accent',
+      'data-translucency',
+      'data-tonal',
+      'data-control-height',
+    ]) {
       document.documentElement.removeAttribute(a);
     }
     document.documentElement.style.removeProperty('--seed');
@@ -213,6 +218,20 @@ describe('AppearanceControls', () => {
       /^oklch\(0\.64 [\d.]+ 359\)$/,
     );
     expect(pill('Color')!.textContent).toContain('Custom');
+  });
+
+  it('makes the controls 36px tall and goes back to 32px', () => {
+    const root = document.documentElement;
+    render();
+    openPanel();
+    const sw =
+      pill('Taller controls')!.querySelector<HTMLButtonElement>(
+        '[role="switch"]',
+      )!;
+    act(() => sw.click());
+    expect(root.getAttribute('data-control-height')).toBe('36');
+    act(() => sw.click());
+    expect(root.getAttribute('data-control-height')).toBeNull();
   });
 
   it('keeps tonal off and says why while the accent is neutral', () => {

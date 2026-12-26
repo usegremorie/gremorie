@@ -204,6 +204,8 @@ export class ContextTrigger {
         variant: 'ghost',
         size: this.display() === 'compact' ? 'icon' : 'default',
       }),
+      // 32px, like the prompt's buttons it sits with.
+      this.display() === 'compact' ? 'size-8' : 'h-8',
       this.display() === 'auto' && '@max-sm:w-8 @max-sm:px-0',
       this.class(),
     ),

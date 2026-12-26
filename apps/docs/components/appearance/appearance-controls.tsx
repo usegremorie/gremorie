@@ -38,6 +38,7 @@ import {
   BlendIcon,
   ChevronsUpDownIcon,
   RotateCcwIcon,
+  RulerDimensionLineIcon,
   SunMoonIcon,
   SwatchBookIcon,
   XIcon,
@@ -96,7 +97,8 @@ const PILL =
  *
  *   panel (non-modal bottom drawer: the page stays visible and live above it)
  *   ├─ translucency   three cards with a scene each (solid · subtle · immersive)
- *   ├─ settings       pills: colour (picker in a popover) · tonal · mode
+ *   ├─ settings       pills: colour (picker in a popover) · tonal · control
+ *   │                 height · mode
  *   └─ reset          back to the defaults, keeping the saved colours
  *
  * The page is not dimmed and stays scrollable, so the visitor can look while
@@ -111,6 +113,7 @@ export function AppearanceControls({ lang }: { lang: string }) {
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
   const tonalId = useId();
+  const tallId = useId();
 
   // vaul keeps a non-modal drawer open on outside presses, so the outside
   // click is handled here. A click counts only when the press also started
@@ -205,6 +208,7 @@ export function AppearanceControls({ lang }: { lang: string }) {
     state.accent === DEFAULT_APPEARANCE.accent &&
     state.translucency === DEFAULT_APPEARANCE.translucency &&
     !state.tonal &&
+    !state.tall &&
     (themeChoice === undefined || themeChoice === 'system');
 
   const reset = () => {
@@ -288,9 +292,9 @@ export function AppearanceControls({ lang }: { lang: string }) {
             </p>
           </div>
 
-          {/* Settings: colour, tonal and mode, one pill each. */}
+          {/* Settings: colour, tonal, control height and mode, one pill each. */}
           <div
-            className="grid gap-2 sm:grid-cols-3"
+            className="grid gap-2 sm:grid-cols-2"
             data-slot="appearance-settings"
           >
             <Popover>
@@ -430,6 +434,29 @@ export function AppearanceControls({ lang }: { lang: string }) {
                 </label>
               </TooltipTrigger>
               <TooltipContent>{t.tonalHint}</TooltipContent>
+            </Tooltip>
+
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <label className={cn(PILL, 'cursor-pointer')} htmlFor={tallId}>
+                  <RulerDimensionLineIcon
+                    aria-hidden="true"
+                    className="size-4 shrink-0 text-muted-foreground"
+                  />
+                  <span className="font-medium">{t.tall}</span>
+                  <span className="sr-only" id={`${tallId}-hint`}>
+                    {t.tallHint}
+                  </span>
+                  <Switch
+                    aria-describedby={`${tallId}-hint`}
+                    checked={state.tall}
+                    className="ml-auto"
+                    id={tallId}
+                    onCheckedChange={(tall) => update({ tall })}
+                  />
+                </label>
+              </TooltipTrigger>
+              <TooltipContent>{t.tallHint}</TooltipContent>
             </Tooltip>
 
             <Select
