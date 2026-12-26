@@ -192,6 +192,24 @@ export const ITEMS: ItemConfig[] = [
     registryDependencies: [],
   },
   {
+    name: 'ng-empty',
+    framework: 'ng',
+    title: 'Empty (Angular)',
+    description:
+      'Empty state for a list, table or screen with nothing in it yet - Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription, EmptyActions, EmptyContent. Icon tile or free media, a real heading at the level you choose (as), and one or two actions. Mirrors React Empty from @gremorie/rx-feedback.',
+    categories: ['feedback', 'primitives'],
+    packageRoot: 'packages/ng-feedback',
+    sourceFiles: ['src/lib/empty/empty.ts', 'src/lib/empty/index.ts'],
+    targetPrefix: 'src/app/gremorie/empty',
+    srcStrip: 'src/lib/empty/',
+    dependencies: [
+      '@angular/core',
+      '@angular/common',
+      'class-variance-authority',
+    ],
+    registryDependencies: ['ng-utils'],
+  },
+  {
     name: 'ng-alert',
     framework: 'ng',
     title: 'Alert (Angular)',
@@ -2370,6 +2388,20 @@ export const ITEMS: ItemConfig[] = [
     targetPrefix: 'src/components/gremorie/feedback/skeleton',
     srcStrip: 'src/lib/skeleton/',
     dependencies: [],
+    registryDependencies: ['rx-utils'],
+  },
+  {
+    name: 'rx-empty',
+    framework: 'rx',
+    title: 'Empty (React)',
+    description:
+      'Empty state for a list, table or screen with nothing in it yet - Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription, EmptyActions, EmptyContent. Icon tile or free media, a real heading at the level you choose (as), and one or two actions.',
+    categories: ['feedback'],
+    packageRoot: 'packages/rx-feedback',
+    sourceFiles: ['src/lib/empty/empty.tsx'],
+    targetPrefix: 'src/components/gremorie/feedback/empty',
+    srcStrip: 'src/lib/empty/',
+    dependencies: ['class-variance-authority'],
     registryDependencies: ['rx-utils'],
   },
   {

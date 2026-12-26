@@ -11,7 +11,11 @@ export default [
       '@nx/dependency-checks': [
         'error',
         {
-          ignoredFiles: ['{projectRoot}/eslint.config.{js,cjs,mjs,ts,cts,mts}'],
+          ignoredFiles: [
+            '{projectRoot}/eslint.config.{js,cjs,mjs,ts,cts,mts}',
+            '{projectRoot}/vite.config.{js,cjs,mjs,ts,cts,mts}',
+            '{projectRoot}/src/test-setup.ts',
+          ],
         },
       ],
     },
@@ -34,7 +38,13 @@ export default [
         'error',
         {
           type: 'element',
-          prefix: ['gr-spinner', 'gr-alert', 'gr-progress', 'gr-skeleton'],
+          prefix: [
+            'gr-spinner',
+            'gr-alert',
+            'gr-empty',
+            'gr-progress',
+            'gr-skeleton',
+          ],
           style: 'kebab-case',
         },
       ],

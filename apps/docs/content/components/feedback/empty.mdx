@@ -1,0 +1,213 @@
+---
+title: Empty
+description: 'What a list, a table or a whole screen shows when there is nothing in it yet: an icon, a title, a line of text and up to two actions.'
+---
+
+import { EmptyPreview } from '@/components/preview/feedback/empty';
+import { EmptyNoResultsPreview } from '@/components/preview/feedback/empty-no-results';
+import { EmptyOutlinePreview } from '@/components/preview/feedback/empty-outline';
+
+## Overview
+
+`Empty` fills the place of the content that is not there. It says why the place is empty and what to do next, with an icon, a title, one sentence and one or two actions.
+
+Use it when a list, a table or a screen has no data yet, or when a filter returns nothing. While the data is loading use [Skeleton](/components/feedback/skeleton); when something failed use [Alert](/components/feedback/alert).
+
+## Preview
+
+<ComponentPreview name="feedback/empty">
+  <EmptyPreview />
+</ComponentPreview>
+
+## Anatomy
+
+```text
+Empty                  centered column, fills the space it is given
+├─ EmptyHeader         media, title and description, close together
+│  ├─ EmptyMedia       optional: an icon, an avatar, an illustration
+│  ├─ EmptyTitle       a heading, h2 unless as says otherwise
+│  └─ EmptyDescription one sentence on why, or on what to do
+├─ EmptyActions        optional: one or two buttons, the main one first
+└─ EmptyContent        optional: anything else, such as a search field
+```
+
+## Installation
+
+<Tabs items={['npm', 'pnpm', 'yarn', 'bun']}>
+  <Tab value="npm">
+
+```bash
+npx gremorie@latest add rx-empty
+```
+
+</Tab>
+  <Tab value="pnpm">
+
+```bash
+pnpm dlx gremorie@latest add rx-empty
+```
+
+</Tab>
+  <Tab value="yarn">
+
+```bash
+yarn dlx gremorie@latest add rx-empty
+```
+
+</Tab>
+  <Tab value="bun">
+
+```bash
+bunx --bun gremorie@latest add rx-empty
+```
+
+</Tab>
+</Tabs>
+
+## Usage
+
+<Tabs items={['React', 'Angular']}>
+<Tab value="React">
+
+```tsx
+import {
+  Empty,
+  EmptyActions,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from '@gremorie/rx-feedback';
+import { Button } from '@gremorie/rx-forms';
+import { FolderIcon } from 'lucide-react';
+
+export function NoProjects({ onCreate }: { onCreate: () => void }) {
+  return (
+    <Empty>
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          <FolderIcon aria-hidden="true" />
+        </EmptyMedia>
+        <EmptyTitle as="h2">No projects yet</EmptyTitle>
+        <EmptyDescription>
+          Create your first project to invite people and share files.
+        </EmptyDescription>
+      </EmptyHeader>
+      <EmptyActions>
+        <Button onClick={onCreate}>Create project</Button>
+        <Button variant="outline">Import project</Button>
+      </EmptyActions>
+    </Empty>
+  );
+}
+```
+
+</Tab>
+<Tab value="Angular">
+
+```bash
+npx gremorie@latest add ng-empty
+```
+
+<AngularSetup />
+
+```ts
+import { Component } from '@angular/core';
+import { Button } from '@gremorie/ng-core';
+import {
+  Empty,
+  EmptyActions,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from '@gremorie/ng-feedback';
+
+@Component({
+  selector: 'app-no-projects',
+  standalone: true,
+  imports: [
+    Button,
+    Empty,
+    EmptyActions,
+    EmptyDescription,
+    EmptyHeader,
+    EmptyMedia,
+    EmptyTitle,
+  ],
+  template: `
+    <gr-empty>
+      <gr-empty-header>
+        <gr-empty-media variant="icon">
+          <svg aria-hidden="true"><!-- folder icon --></svg>
+        </gr-empty-media>
+        <gr-empty-title as="h2">No projects yet</gr-empty-title>
+        <gr-empty-description>
+          Create your first project to invite people and share files.
+        </gr-empty-description>
+      </gr-empty-header>
+      <gr-empty-actions>
+        <ai-button>Create project</ai-button>
+        <ai-button variant="outline">Import project</ai-button>
+      </gr-empty-actions>
+    </gr-empty>
+  `,
+})
+export class NoProjectsComponent {}
+```
+
+</Tab>
+</Tabs>
+
+## API
+
+### `<EmptyMedia>`
+
+| Prop      | Type                  | Default     | Description                                                                                                 |
+| --------- | --------------------- | ----------- | ----------------------------------------------------------------------------------------------------------- |
+| `variant` | `"default" \| "icon"` | `"default"` | `icon` puts a glyph on a small tile. `default` leaves the media as it is, for an avatar or an illustration. |
+
+### `<EmptyTitle>`
+
+| Prop | Type                                                    | Default | Description                                      |
+| ---- | ------------------------------------------------------- | ------- | ------------------------------------------------ |
+| `as` | `"h1" \| "h2" \| "h3" \| "h4" \| "h5" \| "h6" \| "div"` | `"h2"`  | The element to render. The look does not change. |
+
+`Empty`, `EmptyHeader`, `EmptyDescription`, `EmptyActions` and `EmptyContent` take the props of a `div`. Every part takes `className` (Angular: `class`).
+
+## Variations
+
+### No results
+
+<ComponentPreview name="feedback/empty-no-results">
+  <EmptyNoResultsPreview />
+</ComponentPreview>
+
+Nothing yet and nothing found are different states. In the first, offer to create; in the second, offer to clear the filters.
+
+### With a frame
+
+<ComponentPreview name="feedback/empty-outline">
+  <EmptyOutlinePreview />
+</ComponentPreview>
+
+`Empty` has no frame of its own. Add `className="border"` (Angular: `class="border"`) for a dashed one that marks where the content will be. Leave the actions out when there is nothing the person can do.
+
+## Placement
+
+- It is centered in the space it is given. To fill a screen, put it in a flex column that has a height, such as `flex min-h-dvh flex-col`; it grows on its own. In Angular, the same applies to `gr-empty`.
+- Put the main action first. Use `variant="outline"` or `"ghost"` on the second, so that one stands out.
+- On a narrow screen the actions wrap when they do not fit side by side.
+
+## Accessibility
+
+- `EmptyTitle` is a real heading. Pick the level that follows the one above it: `as="h1"` when it is the title of the screen, `as="h3"` inside a section with an `h2`. Use `as="div"` when it should not be a heading.
+- The icon is decoration. Give it `aria-hidden="true"`; the title already says what is missing.
+- When a search or a filter empties the list while the person is on the page, announce it: keep an element with `role="status"` around the results.
+
+## Related
+
+- [Skeleton](/components/feedback/skeleton) - the data is still loading.
+- [Alert](/components/feedback/alert) - something failed and the person must know why.
+- [Conversation](/components/chatbot/conversation) - has its own empty state, for a chat with no messages.
+- [Loading, empty, error states](/corpus/states/loading-empty-error) - how to design the four states together.

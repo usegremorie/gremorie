@@ -1,6 +1,6 @@
 {
   "title": "Feedback",
   "icon": "MessageCircle",
-  "description": "Status and progress — alert, progress bar, skeleton loaders, spinner.",
-  "pages": ["alert", "progress", "skeleton", "spinner"]
+  "description": "Status and progress — alert, empty state, progress bar, skeleton loaders, spinner.",
+  "pages": ["alert", "empty", "progress", "skeleton", "spinner"]
 }

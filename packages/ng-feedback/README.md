@@ -1,6 +1,6 @@
 # @gremorie/ng-feedback
 
-Feedback primitives for Angular: Spinner, Alert, Progress, and Skeleton. A
+Feedback primitives for Angular: Spinner, Alert, Empty, Progress, and Skeleton. A
 companion to Spartan-ng that fills the gap for the Spinner and wraps the
 Spartan brain Progress idiomatically. Part of Gremorie, an AI native design
 system.
@@ -59,6 +59,8 @@ export class ExampleComponent {}
 - `Alert` (selector: `gr-alert`) with `AlertTitle` (`gr-alert-title`) and
   `AlertDescription` (`gr-alert-description`), plus `alertVariants` and the
   `AlertVariant` type.
+- `Empty` (selector: `gr-empty`) with `EmptyHeader`, `EmptyMedia`,
+  `EmptyTitle`, `EmptyDescription`, `EmptyActions`, and `EmptyContent`.
 - `Progress` (selector: `gr-progress`).
 - `Skeleton` (selector: `gr-skeleton`).
 

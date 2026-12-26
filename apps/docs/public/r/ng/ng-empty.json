@@ -1,0 +1,73 @@
+{
+  "$schema": "https://gremorie.com/schema/registry-item.json",
+  "name": "ng-empty",
+  "type": "registry:block",
+  "framework": "ng",
+  "title": "Empty (Angular)",
+  "description": "Empty state for a list, table or screen with nothing in it yet - Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription, EmptyActions, EmptyContent. Icon tile or free media, a real heading at the level you choose (as), and one or two actions. Mirrors React Empty from @gremorie/rx-feedback.",
+  "categories": [
+    "feedback",
+    "primitives"
+  ],
+  "dependencies": [
+    "@angular/core",
+    "@angular/common",
+    "class-variance-authority",
+    "@gremorie/ng-core"
+  ],
+  "devDependencies": [],
+  "registryDependencies": [
+    "ng-utils"
+  ],
+  "files": [
+    {
+      "path": "src/lib/empty/empty.ts",
+      "content": "import { NgTemplateOutlet } from '@angular/common';\nimport {\n  ChangeDetectionStrategy,\n  Component,\n  computed,\n  input,\n  ViewEncapsulation,\n} from '@angular/core';\nimport { cn } from '@gremorie/ng-core';\nimport { cva, type VariantProps } from 'class-variance-authority';\n\n/**\n * Empty - what a list, a table or a whole screen shows when there is nothing\n * in it yet: why it is empty and what to do next. Mirrors React `Empty` from\n * `@gremorie/rx-feedback`.\n *\n * Anatomy: `gr-empty` (centered column, fills the space it is given)\n * → `gr-empty-header` (media, title and description, close together)\n *   → `gr-empty-media` (optional: an icon, an avatar, an illustration)\n *   → `gr-empty-title` (a heading, h2 unless `as` says otherwise)\n *   → `gr-empty-description`\n * → `gr-empty-actions` (optional: one or two buttons, the main one first)\n * → `gr-empty-content` (optional: anything else, such as a search field).\n *\n * It has no frame of its own. Add `class=\"border\"` for a dashed one.\n *\n * @example\n * ```html\n * <gr-empty>\n *   <gr-empty-header>\n *     <gr-empty-media variant=\"icon\"><svg>…</svg></gr-empty-media>\n *     <gr-empty-title as=\"h3\">No projects yet</gr-empty-title>\n *     <gr-empty-description>Create your first one.</gr-empty-description>\n *   </gr-empty-header>\n *   <gr-empty-actions>\n *     <ai-button>Create project</ai-button>\n *   </gr-empty-actions>\n * </gr-empty>\n * ```\n */\n@Component({\n  selector: 'gr-empty',\n  standalone: true,\n  encapsulation: ViewEncapsulation.None,\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `<ng-content />`,\n  host: { 'data-slot': 'empty', '[class]': 'hostClass()' },\n})\nexport class Empty {\n  readonly class = input<string>('');\n  protected readonly hostClass = computed(() =>\n    cn(\n      'flex min-w-0 flex-1 flex-col items-center justify-center gap-6 rounded-lg border-dashed p-6 text-center text-balance md:p-12',\n      this.class(),\n    ),\n  );\n}\n\n/** EmptyHeader - keeps the media, the title and the description together. */\n@Component({\n  selector: 'gr-empty-header',\n  standalone: true,\n  encapsulation: ViewEncapsulation.None,\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `<ng-content />`,\n  host: { 'data-slot': 'empty-header', '[class]': 'hostClass()' },\n})\nexport class EmptyHeader {\n  readonly class = input<string>('');\n  protected readonly hostClass = computed(() =>\n    cn('flex max-w-sm flex-col items-center gap-2 text-center', this.class()),\n  );\n}\n\nexport const emptyMediaVariants = cva(\n  'mb-2 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0',\n  {\n    variants: {\n      variant: {\n        default: 'bg-transparent',\n        icon: \"size-10 rounded-lg bg-muted text-foreground [&_svg:not([class*='size-'])]:size-6\",\n      },\n    },\n    defaultVariants: { variant: 'default' },\n  },\n);\n\nexport type EmptyMediaVariant = NonNullable<\n  VariantProps<typeof emptyMediaVariants>['variant']\n>;\n\n/** EmptyMedia - an icon, an avatar or an illustration above the title. */\n@Component({\n  selector: 'gr-empty-media',\n  standalone: true,\n  encapsulation: ViewEncapsulation.None,\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `<ng-content />`,\n  host: {\n    'data-slot': 'empty-media',\n    '[attr.data-variant]': 'variant()',\n    '[class]': 'hostClass()',\n  },\n})\nexport class EmptyMedia {\n  /** `icon` puts a glyph on a small tile; `default` leaves the media as it is. */\n  readonly variant = input<EmptyMediaVariant>('default');\n  readonly class = input<string>('');\n  protected readonly hostClass = computed(() =>\n    cn(emptyMediaVariants({ variant: this.variant() }), this.class()),\n  );\n}\n\nexport type EmptyTitleElement = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'div';\n\n/** EmptyTitle - says what is missing, as a real heading. */\n@Component({\n  selector: 'gr-empty-title',\n  standalone: true,\n  imports: [NgTemplateOutlet],\n  encapsulation: ViewEncapsulation.None,\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `\n    <ng-template #content><ng-content /></ng-template>\n    @switch (tag()) {\n      @case ('h1') {\n        <h1 data-slot=\"empty-title\" [class]=\"titleClass()\">\n          <ng-container [ngTemplateOutlet]=\"content\" />\n        </h1>\n      }\n      @case ('h2') {\n        <h2 data-slot=\"empty-title\" [class]=\"titleClass()\">\n          <ng-container [ngTemplateOutlet]=\"content\" />\n        </h2>\n      }\n      @case ('h3') {\n        <h3 data-slot=\"empty-title\" [class]=\"titleClass()\">\n          <ng-container [ngTemplateOutlet]=\"content\" />\n        </h3>\n      }\n      @case ('h4') {\n        <h4 data-slot=\"empty-title\" [class]=\"titleClass()\">\n          <ng-container [ngTemplateOutlet]=\"content\" />\n        </h4>\n      }\n      @case ('h5') {\n        <h5 data-slot=\"empty-title\" [class]=\"titleClass()\">\n          <ng-container [ngTemplateOutlet]=\"content\" />\n        </h5>\n      }\n      @case ('h6') {\n        <h6 data-slot=\"empty-title\" [class]=\"titleClass()\">\n          <ng-container [ngTemplateOutlet]=\"content\" />\n        </h6>\n      }\n      @default {\n        <div data-slot=\"empty-title\" [class]=\"titleClass()\">\n          <ng-container [ngTemplateOutlet]=\"content\" />\n        </div>\n      }\n    }\n  `,\n  host: { class: 'contents' },\n})\nexport class EmptyTitle {\n  /** The element to render. Pick the level that follows the heading above it. */\n  readonly as = input<EmptyTitleElement>('h2');\n  readonly class = input<string>('');\n  // `as` is a keyword in templates, so the template reads this one.\n  protected readonly tag = this.as;\n  protected readonly titleClass = computed(() =>\n    cn('text-lg font-medium tracking-tight', this.class()),\n  );\n}\n\n/** EmptyDescription - one sentence on why it is empty or what to do. */\n@Component({\n  selector: 'gr-empty-description',\n  standalone: true,\n  encapsulation: ViewEncapsulation.None,\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `<ng-content />`,\n  host: { 'data-slot': 'empty-description', '[class]': 'hostClass()' },\n})\nexport class EmptyDescription {\n  readonly class = input<string>('');\n  protected readonly hostClass = computed(() =>\n    cn(\n      'block text-sm/relaxed text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary',\n      this.class(),\n    ),\n  );\n}\n\n/** EmptyActions - one or two buttons, the main one first. */\n@Component({\n  selector: 'gr-empty-actions',\n  standalone: true,\n  encapsulation: ViewEncapsulation.None,\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `<ng-content />`,\n  host: { 'data-slot': 'empty-actions', '[class]': 'hostClass()' },\n})\nexport class EmptyActions {\n  readonly class = input<string>('');\n  protected readonly hostClass = computed(() =>\n    cn(\n      'flex w-full max-w-sm min-w-0 flex-wrap items-center justify-center gap-2',\n      this.class(),\n    ),\n  );\n}\n\n/** EmptyContent - anything else below, such as a search field. */\n@Component({\n  selector: 'gr-empty-content',\n  standalone: true,\n  encapsulation: ViewEncapsulation.None,\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `<ng-content />`,\n  host: { 'data-slot': 'empty-content', '[class]': 'hostClass()' },\n})\nexport class EmptyContent {\n  readonly class = input<string>('');\n  protected readonly hostClass = computed(() =>\n    cn(\n      'flex w-full max-w-sm min-w-0 flex-col items-center gap-4 text-sm text-balance',\n      this.class(),\n    ),\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/app/gremorie/empty/empty.ts"
+    },
+    {
+      "path": "src/lib/empty/index.ts",
+      "content": "export {\n  Empty,\n  EmptyActions,\n  EmptyContent,\n  EmptyDescription,\n  EmptyHeader,\n  EmptyMedia,\n  EmptyTitle,\n  emptyMediaVariants,\n  type EmptyMediaVariant,\n  type EmptyTitleElement,\n} from './empty';\n",
+      "type": "registry:lib",
+      "target": "src/app/gremorie/empty/index.ts"
+    }
+  ],
+  "cssVars": {},
+  "usage": {
+    "whenToUse": "Communicating system state to the user — loading (Spinner, Skeleton), progress (Progress), nothing to show yet (Empty) and persistent inline messages (Alert). Companion to Spartan-ng — fills the Spinner gap and wraps Spartan brain Progress idiomatically.",
+    "whenNotToUse": "Transient floating notifications belong to a Toast/Sonner primitive. Page-spanning announcements belong to a Banner.",
+    "bestPractices": [
+      "Pick the right loading affordance: Spinner for unknown duration, Progress for known percent, Skeleton when you need to reserve layout for content shape.",
+      "Pair Skeleton-using regions with aria-busy='true' and aria-live='polite' so screen readers announce the loading state.",
+      "Convey Alert intent through the leading icon (Info, CheckCircle2, AlertTriangle) rather than introducing new variants."
+    ],
+    "antipatterns": [
+      "Using Skeleton when the geometry of the real content is unknown — the whole point of Skeleton is to prevent layout shift.",
+      "Silent Progress bars without a value or label — users do not know the actual state.",
+      "Stacking multiple Spinners on one screen — pick one anchored to the slowest operation."
+    ],
+    "examples": [
+      {
+        "title": "Inline loading",
+        "code": "<button [disabled]=\"loading()\">\n  @if (loading()) { <gr-spinner size=\"sm\" /> }\n  Save\n</button>\n"
+      },
+      {
+        "title": "Determinate upload progress",
+        "code": "<gr-progress [value]=\"uploadPct()\" />\n<span>{{ uploadPct() }}%</span>\n"
+      },
+      {
+        "title": "Inline alert",
+        "code": "<gr-alert variant=\"destructive\">\n  <gr-alert-title>Saved with errors</gr-alert-title>\n  <gr-alert-description>2 rows failed validation.</gr-alert-description>\n</gr-alert>\n"
+      },
+      {
+        "title": "Empty list",
+        "code": "<gr-empty>\n  <gr-empty-header>\n    <gr-empty-title as=\"h3\">No projects yet</gr-empty-title>\n    <gr-empty-description>Create your first one to get started.</gr-empty-description>\n  </gr-empty-header>\n  <gr-empty-actions><ai-button>Create project</ai-button></gr-empty-actions>\n</gr-empty>\n"
+      },
+      {
+        "title": "Skeleton placeholder",
+        "code": "<div aria-busy=\"true\" aria-live=\"polite\">\n  <gr-skeleton class=\"h-4 w-32\" />\n  <gr-skeleton class=\"h-4 w-48 mt-2\" />\n</div>\n"
+      }
+    ]
+  }
+}

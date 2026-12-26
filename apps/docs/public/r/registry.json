@@ -133,6 +133,20 @@
       "registryDependencies": []
     },
     {
+      "name": "ng-empty",
+      "type": "registry:block",
+      "framework": "ng",
+      "title": "Empty (Angular)",
+      "description": "Empty state for a list, table or screen with nothing in it yet - Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription, EmptyActions, EmptyContent. Icon tile or free media, a real heading at the level you choose (as), and one or two actions. Mirrors React Empty from @gremorie/rx-feedback.",
+      "categories": [
+        "feedback",
+        "primitives"
+      ],
+      "registryDependencies": [
+        "ng-utils"
+      ]
+    },
+    {
       "name": "ng-alert",
       "type": "registry:block",
       "framework": "ng",
@@ -1884,6 +1898,19 @@
       "framework": "rx",
       "title": "Skeleton (React)",
       "description": "Placeholder block for loading states - a pulsing rectangle that reserves layout space so there is no shift when data arrives. Honors `prefers-reduced-motion` automatically.",
+      "categories": [
+        "feedback"
+      ],
+      "registryDependencies": [
+        "rx-utils"
+      ]
+    },
+    {
+      "name": "rx-empty",
+      "type": "registry:block",
+      "framework": "rx",
+      "title": "Empty (React)",
+      "description": "Empty state for a list, table or screen with nothing in it yet - Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription, EmptyActions, EmptyContent. Icon tile or free media, a real heading at the level you choose (as), and one or two actions.",
       "categories": [
         "feedback"
       ],

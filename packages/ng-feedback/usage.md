@@ -1,5 +1,5 @@
 ---
-whenToUse: 'Communicating system state to the user — loading (Spinner, Skeleton), progress (Progress) and persistent inline messages (Alert). Companion to Spartan-ng — fills the Spinner gap and wraps Spartan brain Progress idiomatically.'
+whenToUse: 'Communicating system state to the user — loading (Spinner, Skeleton), progress (Progress), nothing to show yet (Empty) and persistent inline messages (Alert). Companion to Spartan-ng — fills the Spinner gap and wraps Spartan brain Progress idiomatically.'
 whenNotToUse: 'Transient floating notifications belong to a Toast/Sonner primitive. Page-spanning announcements belong to a Banner.'
 bestPractices:
   - 'Pick the right loading affordance: Spinner for unknown duration, Progress for known percent, Skeleton when you need to reserve layout for content shape.'
@@ -26,6 +26,15 @@ examples:
         <gr-alert-title>Saved with errors</gr-alert-title>
         <gr-alert-description>2 rows failed validation.</gr-alert-description>
       </gr-alert>
+  - title: 'Empty list'
+    code: |
+      <gr-empty>
+        <gr-empty-header>
+          <gr-empty-title as="h3">No projects yet</gr-empty-title>
+          <gr-empty-description>Create your first one to get started.</gr-empty-description>
+        </gr-empty-header>
+        <gr-empty-actions><ai-button>Create project</ai-button></gr-empty-actions>
+      </gr-empty>
   - title: 'Skeleton placeholder'
     code: |
       <div aria-busy="true" aria-live="polite">
@@ -37,6 +46,6 @@ examples:
 # Feedback
 
 Feedback primitives for the Angular edition — Spinner (Spartan-ng gap),
-Alert (3 sub-components), Progress (wraps Spartan brain) and Skeleton.
+Alert (3 sub-components), Empty (7 sub-components), Progress (wraps Spartan brain) and Skeleton.
 All mirror their React counterparts in `@gremorie/rx-feedback` so the
 visual surface stays consistent across editions.

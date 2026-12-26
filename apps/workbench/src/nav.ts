@@ -222,7 +222,7 @@ export const NAV: NavSection[] = [
         key: 'feedback',
         label: 'Feedback',
         icon: MessageCircle,
-        items: ['alert', 'progress', 'skeleton'],
+        items: ['alert', 'empty', 'progress', 'skeleton'],
       },
     ],
   },
