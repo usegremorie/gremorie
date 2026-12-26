@@ -1,7 +1,7 @@
 {
   "name": "@gremorie/rx-feedback",
   "version": "0.13.1",
-  "description": "React feedback primitives for Gremorie - Alert, Progress, Skeleton.",
+  "description": "React feedback primitives for Gremorie - Alert, Empty, Progress, Skeleton, Spinner.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -13,6 +13,7 @@
     "ui",
     "feedback",
     "alert",
+    "empty",
     "progress",
     "skeleton",
     "spinner"

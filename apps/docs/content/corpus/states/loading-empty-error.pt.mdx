@@ -83,14 +83,18 @@ O skeleton espelha o layout de linha com avatar + duas linhas que o usuário est
 
 ```tsx
 <Empty>
-  <EmptyIcon>
-    <InboxIcon />
-  </EmptyIcon>
-  <EmptyTitle>No projects yet</EmptyTitle>
-  <EmptyDescription>
-    Create your first project to invite members and start tracking time.
-  </EmptyDescription>
-  <Button>Create project</Button>
+  <EmptyHeader>
+    <EmptyMedia variant="icon">
+      <InboxIcon />
+    </EmptyMedia>
+    <EmptyTitle>No projects yet</EmptyTitle>
+    <EmptyDescription>
+      Create your first project to invite members and start tracking time.
+    </EmptyDescription>
+  </EmptyHeader>
+  <EmptyActions>
+    <Button>Create project</Button>
+  </EmptyActions>
 </Empty>
 ```
 

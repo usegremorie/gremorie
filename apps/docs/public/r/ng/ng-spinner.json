@@ -31,7 +31,7 @@
   ],
   "cssVars": {},
   "usage": {
-    "whenToUse": "Communicating system state to the user — loading (Spinner, Skeleton), progress (Progress) and persistent inline messages (Alert). Companion to Spartan-ng — fills the Spinner gap and wraps Spartan brain Progress idiomatically.",
+    "whenToUse": "Communicating system state to the user — loading (Spinner, Skeleton), progress (Progress), nothing to show yet (Empty) and persistent inline messages (Alert). Companion to Spartan-ng — fills the Spinner gap and wraps Spartan brain Progress idiomatically.",
     "whenNotToUse": "Transient floating notifications belong to a Toast/Sonner primitive. Page-spanning announcements belong to a Banner.",
     "bestPractices": [
       "Pick the right loading affordance: Spinner for unknown duration, Progress for known percent, Skeleton when you need to reserve layout for content shape.",
@@ -55,6 +55,10 @@
       {
         "title": "Inline alert",
         "code": "<gr-alert variant=\"destructive\">\n  <gr-alert-title>Saved with errors</gr-alert-title>\n  <gr-alert-description>2 rows failed validation.</gr-alert-description>\n</gr-alert>\n"
+      },
+      {
+        "title": "Empty list",
+        "code": "<gr-empty>\n  <gr-empty-header>\n    <gr-empty-title as=\"h3\">No projects yet</gr-empty-title>\n    <gr-empty-description>Create your first one to get started.</gr-empty-description>\n  </gr-empty-header>\n  <gr-empty-actions><ai-button>Create project</ai-button></gr-empty-actions>\n</gr-empty>\n"
       },
       {
         "title": "Skeleton placeholder",

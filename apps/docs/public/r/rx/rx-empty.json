@@ -1,0 +1,34 @@
+{
+  "$schema": "https://gremorie.com/schema/registry-item.json",
+  "name": "rx-empty",
+  "type": "registry:block",
+  "framework": "rx",
+  "title": "Empty (React)",
+  "description": "Empty state for a list, table or screen with nothing in it yet - Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription, EmptyActions, EmptyContent. Icon tile or free media, a real heading at the level you choose (as), and one or two actions.",
+  "categories": [
+    "feedback"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "@gremorie/rx-core"
+  ],
+  "devDependencies": [],
+  "registryDependencies": [
+    "rx-utils"
+  ],
+  "files": [
+    {
+      "path": "src/lib/empty/empty.tsx",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\nimport * as React from 'react';\n\nimport { cn } from '@gremorie/rx-core';\n\n/**\n * Empty - what a list, a table or a whole screen shows when there is nothing\n * in it yet: why it is empty and what to do next.\n *\n *   <Empty>                   centered column, fills the space it is given\n *   ├─ <EmptyHeader>          media, title and description, close together\n *   │  ├─ <EmptyMedia />      optional: an icon, an avatar, an illustration\n *   │  ├─ <EmptyTitle />      a heading, h2 unless `as` says otherwise\n *   │  └─ <EmptyDescription />\n *   ├─ <EmptyActions />       optional: one or two buttons, the main one first\n *   └─ <EmptyContent />       optional: anything else, such as a search field\n *\n * It has no frame of its own. Add `className=\"border\"` for a dashed one.\n */\nfunction Empty({ className, ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"empty\"\n      className={cn(\n        'flex min-w-0 flex-1 flex-col items-center justify-center gap-6 rounded-lg border-dashed p-6 text-center text-balance md:p-12',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction EmptyHeader({ className, ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"empty-header\"\n      className={cn(\n        'flex max-w-sm flex-col items-center gap-2 text-center',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nconst emptyMediaVariants = cva(\n  'mb-2 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0',\n  {\n    variants: {\n      variant: {\n        default: 'bg-transparent',\n        icon: \"size-10 rounded-lg bg-muted text-foreground [&_svg:not([class*='size-'])]:size-6\",\n      },\n    },\n    defaultVariants: { variant: 'default' },\n  },\n);\n\nexport type EmptyMediaVariant = NonNullable<\n  VariantProps<typeof emptyMediaVariants>['variant']\n>;\n\ninterface EmptyMediaProps extends React.ComponentProps<'div'> {\n  /** `icon` puts a glyph on a small tile; `default` leaves the media as it is. */\n  variant?: EmptyMediaVariant;\n}\n\nfunction EmptyMedia({\n  className,\n  variant = 'default',\n  ...props\n}: EmptyMediaProps) {\n  return (\n    <div\n      data-slot=\"empty-media\"\n      data-variant={variant}\n      className={cn(emptyMediaVariants({ variant }), className)}\n      {...props}\n    />\n  );\n}\n\ninterface EmptyTitleProps extends React.ComponentProps<'h2'> {\n  /** The element to render. Pick the level that follows the heading above it. */\n  as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'div';\n}\n\nfunction EmptyTitle({ className, as: Comp = 'h2', ...props }: EmptyTitleProps) {\n  return (\n    <Comp\n      data-slot=\"empty-title\"\n      className={cn('text-lg font-medium tracking-tight', className)}\n      {...props}\n    />\n  );\n}\n\nfunction EmptyDescription({\n  className,\n  ...props\n}: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"empty-description\"\n      className={cn(\n        'text-sm/relaxed text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction EmptyActions({ className, ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"empty-actions\"\n      className={cn(\n        'flex w-full max-w-sm min-w-0 flex-wrap items-center justify-center gap-2',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction EmptyContent({ className, ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"empty-content\"\n      className={cn(\n        'flex w-full max-w-sm min-w-0 flex-col items-center gap-4 text-sm text-balance',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport {\n  Empty,\n  EmptyHeader,\n  EmptyMedia,\n  EmptyTitle,\n  EmptyDescription,\n  EmptyActions,\n  EmptyContent,\n  emptyMediaVariants,\n};\nexport type { EmptyMediaProps, EmptyTitleProps };\n",
+      "type": "registry:component",
+      "target": "src/components/gremorie/feedback/empty/empty.tsx"
+    }
+  ],
+  "cssVars": {},
+  "usage": {
+    "whenToUse": "TBD - document when to use rx-empty.",
+    "whenNotToUse": "TBD - document when to reach for something else.",
+    "bestPractices": [],
+    "antipatterns": []
+  }
+}

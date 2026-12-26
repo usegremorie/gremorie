@@ -1,7 +1,8 @@
 # @gremorie/rx-feedback
 
 React feedback primitives for Gremorie, an AI native design system. Alerts,
-progress bars, and skeletons for communicating status and loading states.
+empty states, progress bars, skeletons, and spinners for communicating status
+and loading states.
 
 ## Install
 
@@ -47,8 +48,10 @@ export function SavedNotice() {
 ## Components
 
 - `Alert`
+- `Empty`
 - `Progress`
 - `Skeleton`
+- `Spinner`
 
 ## License
 

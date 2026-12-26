@@ -83,14 +83,18 @@ The skeleton mirrors the avatar + two-line row layout the user is about to see.
 
 ```tsx
 <Empty>
-  <EmptyIcon>
-    <InboxIcon />
-  </EmptyIcon>
-  <EmptyTitle>No projects yet</EmptyTitle>
-  <EmptyDescription>
-    Create your first project to invite members and start tracking time.
-  </EmptyDescription>
-  <Button>Create project</Button>
+  <EmptyHeader>
+    <EmptyMedia variant="icon">
+      <InboxIcon />
+    </EmptyMedia>
+    <EmptyTitle>No projects yet</EmptyTitle>
+    <EmptyDescription>
+      Create your first project to invite members and start tracking time.
+    </EmptyDescription>
+  </EmptyHeader>
+  <EmptyActions>
+    <Button>Create project</Button>
+  </EmptyActions>
 </Empty>
 ```
 
