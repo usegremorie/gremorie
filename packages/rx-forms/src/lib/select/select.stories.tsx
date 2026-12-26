@@ -45,7 +45,7 @@ import {
  *
  * | Prop (SelectTrigger) | Type | Default | Description |
  * | --- | --- | --- | --- |
- * | `size` | `"sm" \| "default"` | `"default"` | Both are `h-8` (32px). |
+ * | `size` | `"sm" \| "default"` | `"default"` | Both are 32px tall. `default` follows the theme's `--control-height`. |
  * | `variant` | `"default" \| "outline" \| "secondary"` | `"default"` | `default` is the filled field; `outline` / `secondary` sit on a filled surface. |
  *
  * ## Subcomponents

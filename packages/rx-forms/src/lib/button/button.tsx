@@ -31,11 +31,11 @@ const buttonVariants = cva(
         link: 'text-primary underline-offset-4 hover:underline',
       },
       size: {
-        default: 'h-8 px-3 has-[>svg]:px-2.5',
+        default: 'h-(--control-height) px-3 has-[>svg]:px-2.5',
         xs: "h-6 gap-1 rounded-sm px-2 text-xs has-[>svg]:px-1.5 [&_svg:not([class*='size-'])]:size-3",
         sm: 'h-8 gap-1.5 rounded-sm px-3 has-[>svg]:px-2.5',
         lg: 'h-10 rounded-sm px-6 has-[>svg]:px-4',
-        icon: 'size-8',
+        icon: 'size-(--control-height)',
         'icon-xs': "size-6 rounded-sm [&_svg:not([class*='size-'])]:size-3",
         'icon-sm': 'size-8',
         'icon-lg': 'size-10',

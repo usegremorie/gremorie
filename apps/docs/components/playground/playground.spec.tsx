@@ -55,6 +55,7 @@ describe('Playground', () => {
         seed: '',
         translucency: 'subtle',
         tonal: false,
+        tall: false,
         saved: [],
       }),
     );
