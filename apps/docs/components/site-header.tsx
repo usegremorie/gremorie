@@ -50,11 +50,11 @@ import { MobileNav } from '@/components/mobile-nav';
  */
 
 const NAV: { text: string; path: string; icon: LucideIcon }[] = [
+  { text: 'Showcase', path: '/showcase', icon: LayoutDashboardIcon },
   { text: 'Components', path: '/components', icon: ComponentIcon },
   { text: 'Blocks', path: '/blocks', icon: BlocksIcon },
   { text: 'Tokens', path: '/tokens', icon: PaletteIcon },
   { text: 'Corpus', path: '/corpus', icon: LibraryIcon },
-  { text: 'Showcase', path: '/showcase', icon: LayoutDashboardIcon },
 ];
 
 function IconAction({
