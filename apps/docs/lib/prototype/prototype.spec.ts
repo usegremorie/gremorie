@@ -120,6 +120,21 @@ describe('the guide', () => {
     expect(names).not.toContain(LIST_PAGE);
   });
 
+  it('names only tokens that the theme defines', () => {
+    const theme = readFileSync(
+      path.join(REPO, 'packages/tokens/styles/theme.css'),
+      'utf8',
+    );
+    const defined = new Set(
+      [...theme.matchAll(/^\s*(--[\w-]+):/gm)].map(([, name]) => name),
+    );
+    const used = [...guide.matchAll(/var\((--[\w-]+)\)/g)].map(
+      ([, name]) => name,
+    );
+    expect(used.length).toBeGreaterThan(0);
+    expect(used.filter((name) => !defined.has(name))).toEqual([]);
+  });
+
   it('links only to pages that exist', () => {
     const names = new Set([
       TEMPLATE_PAGE,
