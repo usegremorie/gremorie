@@ -33,7 +33,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '@/lib/site';
  *   4. Parity proof (React | Angular tabs over the same Button)
  *   5. Features grid (own the code, parity, tokens, AI-native)
  *   6. Components showcase (8 categories with counts)
- *   7. Prototype (designer steps + the starting prompt)
+ *   7. Prototype (one tab per AI tool: steps + an example prompt)
  *   8. Blocks gallery (5 production blocks) - currently hidden
  *   9. Artifacts spotlight (real ChartArtifact + its code)
  *  10. Theme playground (token sliders) - currently hidden

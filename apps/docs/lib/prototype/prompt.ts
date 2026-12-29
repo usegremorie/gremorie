@@ -1,8 +1,9 @@
 import { DEPLOYMENT_URL } from '@/lib/site';
 
 /**
- * What a designer says to start a prototype, in any AI tool. One source for
- * the home section and the "Prototype with AI" page, so the two never drift.
+ * What a designer says to start a prototype, in any AI tool, on the "Prototype
+ * with AI" page. The example screens are shared with the home section, which
+ * writes a prompt for each tool (see tools.ts).
  *
  * It is one sentence on purpose. Everything the assistant needs to know lives
  * at PROTOTYPE_GUIDE_URL, which the sentence names: by name alone, assistants
