@@ -35,7 +35,7 @@ const LABELS = {
 
 /**
  * The one sentence that starts a prototype, for a chosen example screen, with
- * a button that copies it. Shared by the home and the "Prototype with AI" page.
+ * a button that copies it. Used by the "Prototype with AI" page.
  */
 export function PrototypePrompt({
   lang = 'en',
