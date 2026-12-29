@@ -34,8 +34,9 @@ describe('prototype tools', () => {
   it('ends every prompt with the guide', () => {
     for (const tool of PROTOTYPE_TOOLS) {
       for (const lang of languages) {
-        expect(examplePrompt(lang, tool, 'a page')).toMatch(
-          new RegExp(`${PROTOTYPE_GUIDE_URL}$`),
+        const prompt = examplePrompt(lang, tool, 'a page');
+        expect(prompt.slice(-PROTOTYPE_GUIDE_URL.length)).toBe(
+          PROTOTYPE_GUIDE_URL,
         );
       }
     }
