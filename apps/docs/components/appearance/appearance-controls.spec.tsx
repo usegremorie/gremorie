@@ -4,6 +4,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
+import { AppearanceButton } from './appearance-button';
 import { AppearanceControls } from './appearance-controls';
 
 import { APPEARANCE_KEY } from '@/lib/appearance';
@@ -125,6 +126,34 @@ describe('AppearanceControls', () => {
     click(translucencyRadios()[0]!);
     expect(panel()).not.toBeNull();
     click(host);
+    expect(panel()).toBeNull();
+  });
+
+  it('opens and closes from the icon button elsewhere on the page', () => {
+    act(() =>
+      root.render(
+        <TooltipProvider>
+          <AppearanceControls lang="en" />
+          <div data-slot="hero">
+            <AppearanceButton lang="en" />
+          </div>
+        </TooltipProvider>,
+      ),
+    );
+    const heroButton = document.querySelector<HTMLButtonElement>(
+      '[data-slot="hero"] button[aria-label="Appearance"]',
+    )!;
+    const panel = () =>
+      document.querySelector('[data-slot="appearance-panel"]');
+    const click = (el: Element) =>
+      act(() => {
+        el.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }));
+        el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      });
+    click(heroButton);
+    expect(panel()).not.toBeNull();
+    expect(heroButton.getAttribute('aria-expanded')).toBe('true');
+    click(heroButton);
     expect(panel()).toBeNull();
   });
 

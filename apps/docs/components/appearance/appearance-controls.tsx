@@ -45,6 +45,11 @@ import {
 import { useTheme } from 'next-themes';
 import { useEffect, useId, useRef, useState } from 'react';
 
+import {
+  APPEARANCE_OPENER,
+  setAppearanceOpen,
+  useAppearanceOpen,
+} from './appearance-open';
 import { copyFor } from './copy';
 import { TranslucencyIllustration } from './translucency-illustration';
 
@@ -109,7 +114,23 @@ export function AppearanceControls({ lang }: { lang: string }) {
   const { theme, setTheme } = useTheme();
   const [state, setState] = useState<Appearance>(DEFAULT_APPEARANCE);
   const [mounted, setMounted] = useState(false);
-  const [open, setOpen] = useState(false);
+  const open = useAppearanceOpen();
+  const setOpen = setAppearanceOpen;
+  // The open state outlives this component: close it when the top bar goes
+  // (a route change), or the panel would come back open on return.
+  useEffect(() => () => setAppearanceOpen(false), []);
+
+  // The dialog under vaul blocks pointer events on <body> when it opens, and
+  // vaul lifts that block for a non-modal drawer only when its own trigger
+  // opened it. Opened from elsewhere (the hero button), the page would stay
+  // unclickable, so lift it here too, the way vaul does: on the next frame.
+  useEffect(() => {
+    if (!open) return;
+    const frame = requestAnimationFrame(() => {
+      document.body.style.pointerEvents = 'auto';
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [open]);
   const tonalId = useId();
 
   // vaul keeps a non-modal drawer open on outside presses, so the outside
@@ -121,7 +142,7 @@ export function AppearanceControls({ lang }: { lang: string }) {
     const inside = (target: EventTarget | null) =>
       target instanceof Element &&
       target.closest(
-        '[data-slot="appearance-panel"], [data-slot="appearance-trigger"], [data-radix-popper-content-wrapper]',
+        `[data-slot="appearance-panel"], [data-slot="appearance-trigger"], [${APPEARANCE_OPENER}], [data-radix-popper-content-wrapper]`,
       ) !== null;
     let pressedOutside = false;
     const onPointerDown = (e: PointerEvent) => {
@@ -137,7 +158,7 @@ export function AppearanceControls({ lang }: { lang: string }) {
       document.removeEventListener('pointerdown', onPointerDown, true);
       document.removeEventListener('click', onClick, true);
     };
-  }, [open]);
+  }, [open, setOpen]);
 
   // The pre-paint script already applied the saved choice to <html>. After
   // hydration the controls read it back and apply it again, in case React

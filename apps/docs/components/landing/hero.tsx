@@ -2,6 +2,7 @@ import { Badge } from '@gremorie/rx-display';
 import { Button } from '@gremorie/rx-forms';
 import Link from 'next/link';
 
+import { AppearanceButton } from '@/components/appearance/appearance-button';
 import { gremorieVersion } from '@/lib/version';
 
 /**
@@ -18,8 +19,10 @@ import { gremorieVersion } from '@/lib/version';
  * The pill's version is derived (see `@/lib/version`), never typed: a release
  * lands and the hero follows it.
  *
- * Two CTAs, not three, and neither carries an icon. `Get started` leads
- * because the install box above has already answered "is this real" - the next
+ * Two CTAs, not three, and neither carries an icon. Beside them sits one
+ * icon button that opens the appearance panel (the same panel as the top-bar
+ * control), so the visitor can restyle the site from the hero. `Get started`
+ * leads because the install box above has already answered "is this real" - the next
  * question is how to begin, not what exists. GitHub is not repeated here; it
  * sits in the navbar on every page, and a third button only flattened the
  * hierarchy.
@@ -72,6 +75,7 @@ export function Hero({ lang }: { lang: string }) {
           <Button variant="secondary" asChild>
             <Link href={`/${lang}/components`}>View components</Link>
           </Button>
+          <AppearanceButton lang={lang} />
         </div>
       </div>
     </section>
