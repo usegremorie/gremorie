@@ -26,12 +26,17 @@ const INSTRUCTIONS = {
   },
 } as const;
 
-/** The AI tools of the home section, each with the link that opens it with the prompt written. */
+/**
+ * The AI tools of the home section. `prefills` says whether the link opens the
+ * tool with the prompt already written. Where it does not, the button copies
+ * the prompt first, so the person only has to paste it.
+ */
 export const PROTOTYPE_TOOLS = [
   {
     id: 'claude',
     name: 'Claude',
     instructions: 'guide',
+    prefills: true,
     href: (prompt: string) =>
       `https://claude.ai/new?q=${encodeURIComponent(prompt)}`,
   },
@@ -39,13 +44,32 @@ export const PROTOTYPE_TOOLS = [
     id: 'claude-code',
     name: 'Claude Code',
     instructions: 'guide',
+    prefills: true,
     href: (prompt: string) =>
-      `https://claude.ai/code/new?q=${encodeURIComponent(prompt)}`,
+      `https://claude.ai/code?prompt=${encodeURIComponent(prompt)}`,
+  },
+  {
+    id: 'chatgpt',
+    name: 'ChatGPT',
+    instructions: 'guide',
+    prefills: true,
+    // With search on, ChatGPT opens the link to the guide.
+    href: (prompt: string) =>
+      `https://chatgpt.com/?hints=search&prompt=${encodeURIComponent(prompt)}`,
+  },
+  {
+    id: 'gemini',
+    name: 'Gemini',
+    instructions: 'guide',
+    // Gemini ignores a prompt in the address.
+    prefills: false,
+    href: () => 'https://gemini.google.com/app',
   },
   {
     id: 'figma-make',
     name: 'Figma Make',
     instructions: 'install',
+    prefills: true,
     // Figma Make reads the prompt compressed, not percent-encoded.
     href: (prompt: string) =>
       `https://www.figma.com/make/new#prompt=${compressToEncodedURIComponent(prompt)}`,
@@ -54,6 +78,7 @@ export const PROTOTYPE_TOOLS = [
     id: 'lovable',
     name: 'Lovable',
     instructions: 'install',
+    prefills: true,
     href: (prompt: string) =>
       `https://lovable.dev/#prompt=${encodeURIComponent(prompt)}`,
   },

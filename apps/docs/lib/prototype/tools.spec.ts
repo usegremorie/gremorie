@@ -14,12 +14,13 @@ function promptIn(id: string, href: string): string | null {
   }
   return (
     url.searchParams.get('q') ??
+    url.searchParams.get('prompt') ??
     decodeURIComponent(url.hash.replace('#prompt=', ''))
   );
 }
 
 describe('prototype tools', () => {
-  it.each(PROTOTYPE_TOOLS)(
+  it.each(PROTOTYPE_TOOLS.filter(({ prefills }) => prefills))(
     '$name opens with the prompt that is on screen',
     (tool) => {
       for (const lang of languages) {
@@ -43,11 +44,13 @@ describe('prototype tools', () => {
   });
 
   it('tells the tools that build a project to install the package', () => {
-    const [claude, , figmaMake] = PROTOTYPE_TOOLS;
-    expect(examplePrompt('en', claude, 'a settings page')).toBe(
+    const tool = (id: string) =>
+      PROTOTYPE_TOOLS.find((candidate) => candidate.id === id) ??
+      PROTOTYPE_TOOLS[0];
+    expect(examplePrompt('en', tool('claude'), 'a settings page')).toBe(
       `Create a prototype of this screen: A settings page.\n\nBuild it with the Gremorie design system and follow ${PROTOTYPE_GUIDE_URL}`,
     );
-    expect(examplePrompt('en', figmaMake, 'a settings page')).toBe(
+    expect(examplePrompt('en', tool('figma-make'), 'a settings page')).toBe(
       `Create a prototype of this screen: A settings page.\n\nInstall @gremorie/react from npm and build it with its components. Guide, if you can open links: ${PROTOTYPE_GUIDE_URL}`,
     );
   });
