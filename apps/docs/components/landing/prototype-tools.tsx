@@ -11,6 +11,8 @@ import {
 import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { type ReactNode, useEffect, useId, useState } from 'react';
 
+import { ToolIcon } from './tool-icon';
+
 import { PROTOTYPE_SCREENS, type PromptLanguage } from '@/lib/prototype/prompt';
 import {
   CLAUDE_DESIGN_SYSTEM_URL,
@@ -30,6 +32,7 @@ const LABELS = {
     copy: 'Copy prompt',
     copied: 'Copied',
     open: (tool: string) => `Open in ${tool}`,
+    copyAndOpen: (tool: string) => `Copy and open ${tool}`,
     designSystem: 'Open the design system',
     ready: {
       title: 'See one ready',
@@ -45,6 +48,7 @@ const LABELS = {
     copy: 'Copiar prompt',
     copied: 'Copiado',
     open: (tool: string) => `Abrir no ${tool}`,
+    copyAndOpen: (tool: string) => `Copiar e abrir o ${tool}`,
     designSystem: 'Abrir o design system',
     ready: {
       title: 'Veja um pronto',
@@ -82,10 +86,30 @@ const START: Record<
         {
           title: 'Try the example',
           description:
-            'Open Claude Code with the prompt written and send it. It saves the prototype as a page that opens in your browser.',
+            'Open Claude Code with the prompt written, choose No repository and send it. It saves the prototype as a page that opens in your browser.',
         },
       ],
       plan: 'Needs a paid Claude plan. The free one does not include Claude Code.',
+    },
+    chatgpt: {
+      steps: [
+        {
+          title: 'Try the example',
+          description:
+            'Open ChatGPT with the prompt written and send it. It answers with the prototype as a page: preview it there, or save it and open it in your browser.',
+        },
+      ],
+      plan: 'Works on the free plan, with a limit of messages.',
+    },
+    gemini: {
+      steps: [
+        {
+          title: 'Try the example',
+          description:
+            'Copy the prompt and open Gemini. Paste it, choose Canvas and send it. The prototype opens next to the conversation.',
+        },
+      ],
+      plan: 'Works on the free plan, with a Google account.',
     },
     'figma-make': {
       steps: [
@@ -130,10 +154,30 @@ const START: Record<
         {
           title: 'Teste o exemplo',
           description:
-            'Abra o Claude Code com o prompt escrito e envie. Ele salva o protótipo em uma página que abre no navegador.',
+            'Abra o Claude Code com o prompt escrito, escolha No repository e envie. Ele salva o protótipo em uma página que abre no navegador.',
         },
       ],
       plan: 'Precisa de um plano pago do Claude. O gratuito não inclui o Claude Code.',
+    },
+    chatgpt: {
+      steps: [
+        {
+          title: 'Teste o exemplo',
+          description:
+            'Abra o ChatGPT com o prompt escrito e envie. Ele responde com o protótipo em uma página: veja ali mesmo, ou salve e abra no navegador.',
+        },
+      ],
+      plan: 'Funciona no plano gratuito, com um limite de mensagens.',
+    },
+    gemini: {
+      steps: [
+        {
+          title: 'Teste o exemplo',
+          description:
+            'Copie o prompt e abra o Gemini. Cole, escolha Canvas e envie. O protótipo abre ao lado da conversa.',
+        },
+      ],
+      plan: 'Funciona no plano gratuito, com uma conta Google.',
     },
     'figma-make': {
       steps: [
@@ -214,6 +258,7 @@ export function PrototypeTools({ lang }: { lang: PromptLanguage }) {
               key={tool.id}
               value={tool.id}
             >
+              <ToolIcon tool={tool.id} />
               {tool.name}
             </TabsTrigger>
           ))}
@@ -371,13 +416,17 @@ function ExamplePrompt({
         </div>
 
         <div className="flex flex-wrap gap-2">
-          <Button asChild>
+          <Button asChild variant="outline">
             <a
               href={tool.href(prompt)}
+              onClick={tool.prefills ? undefined : copy}
               rel="noopener noreferrer"
               target="_blank"
             >
-              {labels.open(tool.name)}
+              <ToolIcon tool={tool.id} />
+              {tool.prefills
+                ? labels.open(tool.name)
+                : labels.copyAndOpen(tool.name)}
               <ArrowUpRight aria-hidden="true" />
             </a>
           </Button>
