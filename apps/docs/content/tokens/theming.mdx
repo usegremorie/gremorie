@@ -210,14 +210,15 @@ popover colour would vanish over whatever sits behind the panel.
 
 ## Appearance
 
-Three optional settings on `<html>`, made only by remapping semantic tokens.
-Without the attributes nothing changes: neutral, subtle translucency, no tint.
+Four optional settings on `<html>`, made only by remapping semantic tokens.
+Without the attributes nothing changes: neutral, subtle translucency, no tint, 32px controls.
 
-| Attribute           | Values                                                                                    |
-| ------------------- | ----------------------------------------------------------------------------------------- |
-| `data-accent`       | `neutral` (default), `violet`, `blue`, `teal`, `green`, `orange`, `rose`, `red`, `custom` |
-| `data-translucency` | `solid`, `subtle` (default), `immersive`                                                  |
-| `data-tonal`        | `on`                                                                                      |
+| Attribute             | Values                                                                                    |
+| --------------------- | ----------------------------------------------------------------------------------------- |
+| `data-accent`         | `neutral` (default), `violet`, `blue`, `teal`, `green`, `orange`, `rose`, `red`, `custom` |
+| `data-translucency`   | `solid`, `subtle` (default), `immersive`                                                  |
+| `data-tonal`          | `on`                                                                                      |
+| `data-control-height` | `36`                                                                                      |
 
 The chosen colour becomes `--seed` and its scale `--seed-50` to `--seed-950`
 (the colour's own primitive scale, or one derived from `--seed` with `custom`).
@@ -251,6 +252,31 @@ every surface solid. `data-menu="solid"` keeps working as an alias of
 ```
 
 The custom scale keeps its own lightness per step and takes hue and chroma from `--seed`. Keep the seed's chroma within what sRGB shows at mid lightness: past that the screen clips the colour. The button text needs no care: it is black or white, whichever contrasts more with the primary, so it stays at 4.5:1 or more on any seed. The site's accent menu pairs the DS colours with a [Color Picker](/components/selection/color-picker) for hue and intensity, and stops the intensity where the screen would clip.
+
+### Control height
+
+`--control-height` is the default height of the controls that share a row: 32px. Add `data-control-height="36"` to get 36px, or set the token to any other value. It works the same in React and Angular.
+
+```html
+<html data-control-height="36"></html>
+```
+
+```css
+/* Or any other height */
+:root {
+  --control-height: calc(var(--spacing) * 9);
+}
+```
+
+| Follows the setting                                                | Keeps its own height                                      |
+| ------------------------------------------------------------------ | --------------------------------------------------------- |
+| Button and Toggle, `default` size, and Button `icon`               | The `xs`, `sm` and `lg` sizes, and `icon-xs` to `icon-lg` |
+| Input, InputGroup and NumberField                                  | Textarea, which grows with its text                       |
+| Select, `default` size                                             | Input OTP and Question, always 36px                       |
+| Color Picker fields and buttons                                    | Sidebar and calendar days, always 32px                    |
+| What is made of them, such as Date Picker, Pagination and Combobox | Prompt Input controls and Context trigger, always 32px    |
+
+A row that mixes a `default` control with an `sm` one lines up at 32px only. With another height, use the `default` size on the whole row.
 
 ## See also
 

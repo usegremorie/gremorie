@@ -214,14 +214,15 @@ do painel.
 
 ## Aparência
 
-Três ajustes opcionais no `<html>`, feitos só remapeando tokens semânticos.
-Sem os atributos nada muda: neutro, translucidez sutil, sem tom.
+Quatro ajustes opcionais no `<html>`, feitos só remapeando tokens semânticos.
+Sem os atributos nada muda: neutro, translucidez sutil, sem tom, controles de 32px.
 
-| Atributo            | Valores                                                                                  |
-| ------------------- | ---------------------------------------------------------------------------------------- |
-| `data-accent`       | `neutral` (padrão), `violet`, `blue`, `teal`, `green`, `orange`, `rose`, `red`, `custom` |
-| `data-translucency` | `solid`, `subtle` (padrão), `immersive`                                                  |
-| `data-tonal`        | `on`                                                                                     |
+| Atributo              | Valores                                                                                  |
+| --------------------- | ---------------------------------------------------------------------------------------- |
+| `data-accent`         | `neutral` (padrão), `violet`, `blue`, `teal`, `green`, `orange`, `rose`, `red`, `custom` |
+| `data-translucency`   | `solid`, `subtle` (padrão), `immersive`                                                  |
+| `data-tonal`          | `on`                                                                                     |
+| `data-control-height` | `36`                                                                                     |
 
 A cor escolhida vira `--seed` e a escala dela, `--seed-50` a `--seed-950` (a
 escala primitiva da própria cor, ou uma derivada de `--seed` com `custom`).
@@ -255,6 +256,31 @@ funcionando como alias de `data-translucency="solid"`.
 ```
 
 A escala custom mantém a própria claridade em cada passo e tira matiz e intensidade do `--seed`. Mantenha a intensidade da semente dentro do que o sRGB mostra em claridade média: além disso a tela corta a cor. O texto dos botões não pede cuidado: fica preto ou branco, o que contrastar mais com o primary, então fica em 4,5:1 ou mais com qualquer semente. O menu de cor de destaque do site junta as cores do DS com um [Color Picker](/components/selection/color-picker) de matiz e intensidade, e para a intensidade onde a tela cortaria a cor.
+
+### Altura dos controles
+
+`--control-height` é a altura padrão dos controles que dividem uma linha: 32px. Use `data-control-height="36"` para ter 36px, ou defina o token com qualquer outro valor. Funciona igual em React e Angular.
+
+```html
+<html data-control-height="36"></html>
+```
+
+```css
+/* Ou qualquer outra altura */
+:root {
+  --control-height: calc(var(--spacing) * 9);
+}
+```
+
+| Segue o ajuste                                               | Mantém a própria altura                                     |
+| ------------------------------------------------------------ | ----------------------------------------------------------- |
+| Button e Toggle no tamanho `default`, e Button `icon`        | Os tamanhos `xs`, `sm` e `lg`, e de `icon-xs` a `icon-lg`   |
+| Input, InputGroup e NumberField                              | Textarea, que cresce com o texto                            |
+| Select no tamanho `default`                                  | Input OTP e Question, sempre 36px                           |
+| Campos e botões do Color Picker                              | Sidebar e dias do calendário, sempre 32px                   |
+| O que é feito deles, como Date Picker, Pagination e Combobox | Controles do Prompt Input e gatilho do Context, sempre 32px |
+
+Uma linha que mistura um controle `default` com um `sm` só se alinha em 32px. Com outra altura, use o tamanho `default` na linha toda.
 
 ## Veja também
 

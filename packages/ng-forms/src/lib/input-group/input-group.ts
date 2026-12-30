@@ -68,7 +68,7 @@ export class InputGroup {
   protected readonly computedClass = computed(() =>
     cn(
       'group/input-group border-transparent bg-field relative flex w-full items-center rounded-sm border outline-none transition-[color,box-shadow]',
-      'h-8 has-[>textarea]:h-auto has-[>gr-input-group-textarea]:h-auto',
+      'h-(--control-height) has-[>textarea]:h-auto has-[>gr-input-group-textarea]:h-auto',
       'has-[>[data-align=inline-start]]:[&>input]:pl-2',
       'has-[>[data-align=inline-end]]:[&>input]:pr-2',
       'has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3',
@@ -331,7 +331,7 @@ export class InputGroupInput implements ControlValueAccessor {
   // class string (see `gr-input`) followed by the group overrides.
   protected readonly computedClass = computed(() =>
     cn(
-      'h-8 w-full min-w-0 rounded-sm border border-transparent bg-field px-3 py-1 text-base transition-[color,box-shadow] outline-none selection:bg-primary selection:text-primary-foreground file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
+      'h-(--control-height) w-full min-w-0 rounded-sm border border-transparent bg-field px-3 py-1 text-base transition-[color,box-shadow] outline-none selection:bg-primary selection:text-primary-foreground file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
       'focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50',
       'aria-invalid:border-destructive aria-invalid:ring-destructive/20',
       'flex-1 rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0 disabled:opacity-100',

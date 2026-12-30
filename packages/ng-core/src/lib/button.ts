@@ -34,10 +34,10 @@ const buttonVariants = cva(
       size: {
         // Same scale as React Button: text-sm everywhere, tighter padding when
         // an icon sits beside the label.
-        default: 'h-8 px-3 has-[>svg]:px-2.5',
+        default: 'h-(--control-height) px-3 has-[>svg]:px-2.5',
         sm: 'h-8 gap-1.5 rounded-sm px-3 has-[>svg]:px-2.5',
         lg: 'h-10 rounded-sm px-6 has-[>svg]:px-4',
-        icon: 'size-8',
+        icon: 'size-(--control-height)',
       },
     },
     defaultVariants: {

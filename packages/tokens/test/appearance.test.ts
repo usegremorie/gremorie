@@ -131,6 +131,17 @@ describe('appearance: neutral seed', () => {
   });
 });
 
+describe('appearance: control height', () => {
+  it('is 32px by default and 36px with the attribute, on the spacing scale', () => {
+    expect(css).toMatch(
+      /\nhtml \{\n {2}--control-height: calc\(var\(--spacing\) \* 8\);/,
+    );
+    expect(
+      decl(block(":root[data-control-height='36']"), '--control-height'),
+    ).toBe('calc(var(--spacing) * 9)');
+  });
+});
+
 describe('appearance: translucency', () => {
   it('solid paints floating surfaces opaque, without blur', () => {
     const body = block(":root[data-translucency='solid']");

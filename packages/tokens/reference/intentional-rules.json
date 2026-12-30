@@ -17,7 +17,7 @@
   {
     "file": "theme.css",
     "rule": "html",
-    "reason": "Defaults of the floating surface tokens (--surface-opacity, --surface-backdrop), on html so a consumer :root override always wins."
+    "reason": "Defaults of the floating surface tokens (--surface-opacity, --surface-backdrop) and of --control-height, on html so a consumer :root override always wins."
   },
   {
     "file": "theme.css",
@@ -118,5 +118,10 @@
     "file": "theme.css",
     "rule": ":where(:root)",
     "reason": "Appearance: neutral seeds from gray (zero specificity), so --seed-* always resolves."
+  },
+  {
+    "file": "theme.css",
+    "rule": ":root[data-control-height='36']",
+    "reason": "Appearance: controls 36px tall (--control-height) instead of 32px."
   }
 ]

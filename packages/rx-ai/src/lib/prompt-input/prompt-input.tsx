@@ -1511,7 +1511,8 @@ export type PromptInputSelectTriggerProps = ComponentProps<
 /**
  * `ghost` (default) is the quiet look: no surface until hover. On a
  * filled prompt, `outline` or `secondary` draw the trigger like the other
- * controls, through the Select's own variants.
+ * controls, through the Select's own variants. The height stays 32px, like the
+ * prompt's buttons, whatever the theme's `--control-height`.
  */
 export const PromptInputSelectTrigger = ({
   className,
@@ -1523,7 +1524,7 @@ export const PromptInputSelectTrigger = ({
   variant === 'ghost' ? (
     <SelectTrigger
       className={cn(
-        'border-none bg-transparent font-medium text-secondary-foreground shadow-none transition-colors',
+        'border-none bg-transparent font-medium text-secondary-foreground shadow-none transition-colors data-[size=default]:h-8',
         'hover:bg-accent aria-expanded:bg-accent',
         className,
       )}
@@ -1533,7 +1534,7 @@ export const PromptInputSelectTrigger = ({
     <SelectTrigger
       variant={variant}
       className={cn(
-        'font-medium',
+        'font-medium data-[size=default]:h-8',
         variant === 'outline' && 'aria-expanded:bg-accent',
         className,
       )}

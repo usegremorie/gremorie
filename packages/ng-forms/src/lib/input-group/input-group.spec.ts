@@ -64,7 +64,7 @@ describe('InputGroup', () => {
 
   it('has the height and border of gr-input', () => {
     const group = render().querySelector('[data-slot="input-group"]')!;
-    expect(group.classList).toContain('h-8');
+    expect(group.classList).toContain('h-(--control-height)');
     expect(group.classList).toContain('border-transparent');
     expect(group.className).not.toContain('shadow-xs');
   });

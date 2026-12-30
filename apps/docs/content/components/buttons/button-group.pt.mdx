@@ -149,7 +149,7 @@ Controles adjacentes em uma row precisam compartilhar o mesmo passo de altura. E
 | 32px (`h-8`)  | default ou `size="sm"` | `size="icon"` ou `size="icon-sm"` (`size-8`) | default ou `size="sm"` | default |
 | 40px (`h-10`) | `size="lg"`            | `size="icon-lg"`                             | -                      | -       |
 
-**Nunca sobrescreva a altura de um controle com uma `className` quando existe uma size variant.** A variant é dona da altura (o Select a aplica via seletores `data-[size=...]`), então um `h-10` manual em um trigger perde para o `h-8` da variant e a row desalinha em 8px. O passo padrão é 32px: um `Button` default, um botão `icon` ou `icon-sm`, qualquer `SelectTrigger` e um `Input` se alinham sem prop de size.
+**Nunca sobrescreva a altura de um controle com uma `className` quando existe uma size variant.** A variant é dona da altura (o Select a aplica via seletores `data-[size=...]`), então um `h-10` manual em um trigger perde para o `h-8` da variant e a row desalinha em 8px. O passo padrão é 32px: um `Button` default, um botão `icon` ou `icon-sm`, qualquer `SelectTrigger` e um `Input` se alinham sem prop de size. O tema pode deixar o passo padrão em 36px, veja [Altura dos controles](/tokens/theming#altura-dos-controles): os tamanhos `sm` continuam em 32px, então mantenha a linha toda no tamanho default.
 
 ```tsx
 // Wrong: manual height fights the size variant and loses

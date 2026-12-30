@@ -259,7 +259,7 @@ describe('ColorPickerChannelFields', () => {
     );
     const box = q('[data-slot="color-picker-channel-fields"]');
     expect(box.className).toContain('bg-field');
-    expect(box.className).toContain('h-8');
+    expect(box.className).toContain('h-(--control-height)');
     expect(box.className).toContain('rounded-sm');
     // The soft line runs around the group, not only between fields.
     expect(box.className).toContain('border-border');

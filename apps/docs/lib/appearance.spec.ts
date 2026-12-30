@@ -56,6 +56,7 @@ const VIOLET: Appearance = {
   seed: '',
   translucency: 'immersive',
   tonal: true,
+  tall: true,
   saved: [],
 };
 
@@ -128,6 +129,7 @@ describe('appearance state', () => {
       seed: '',
       translucency: 'solid',
       tonal: true,
+      tall: false,
       saved: [],
     });
   });
@@ -197,13 +199,14 @@ describe('appearance state', () => {
   });
 
   /* eslint-enable @typescript-eslint/no-implied-eval, @typescript-eslint/no-unsafe-call */
-  it('sets the three attributes, and none for the default', () => {
+  it('sets the attributes, and none for the default', () => {
     const root = fakeRoot();
     applyAppearance(VIOLET, root);
     expect(Object.fromEntries(root.attrs)).toEqual({
       'data-accent': 'violet',
       'data-translucency': 'immersive',
       'data-tonal': 'on',
+      'data-control-height': '36',
     });
     applyAppearance(DEFAULT_APPEARANCE, root);
     expect(root.attrs.size).toBe(0);

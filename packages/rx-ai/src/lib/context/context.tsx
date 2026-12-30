@@ -157,7 +157,9 @@ export const ContextTrigger = ({
       {children ?? (
         <Button
           aria-label={usageLabel}
+          // 32px, like the prompt's buttons it sits with.
           className={cn(
+            display === 'compact' ? 'size-8' : 'h-8',
             display === 'auto' && '@max-sm:w-8 @max-sm:px-0',
             className,
           )}
