@@ -119,6 +119,18 @@ export function AppearanceControls({ lang }: { lang: string }) {
   // The open state outlives this component: close it when the top bar goes
   // (a route change), or the panel would come back open on return.
   useEffect(() => () => setAppearanceOpen(false), []);
+
+  // The dialog under vaul blocks pointer events on <body> when it opens, and
+  // vaul lifts that block for a non-modal drawer only when its own trigger
+  // opened it. Opened from elsewhere (the hero button), the page would stay
+  // unclickable, so lift it here too, the way vaul does: on the next frame.
+  useEffect(() => {
+    if (!open) return;
+    const frame = requestAnimationFrame(() => {
+      document.body.style.pointerEvents = 'auto';
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [open]);
   const tonalId = useId();
 
   // vaul keeps a non-modal drawer open on outside presses, so the outside
