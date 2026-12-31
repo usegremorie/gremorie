@@ -19,7 +19,7 @@ import { SITE_DESCRIPTION, SITE_NAME } from '@/lib/site';
  * - Maskable icons (Android adaptive shapes): the white symbol on a full-bleed
  *   black square, scaled so its farthest point stays inside the safe circle
  *   (80% of the side, radius 40%). Rendered from
- *   public/brand/gremorie-symbol-white.svg; 512px: symbol radius 193 of 205.
+ *   public/brand/gremorie-symbol-white.svg; 512px: symbol radius 192 of 205.
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
